@@ -7,7 +7,7 @@ export const SERVICES_CONFIG = {
    * Google Analytics 4: "ID de medición" (G-XXXXXXXXXX).
    * analytics.google.com → Administrar → Flujos de datos → Web.
    */
-  gaMeasurementId: '',
+  gaMeasurementId: 'G-7YHTJHB5Q4',
 
   /**
    * Microsoft Clarity (gratis): mapas de calor y grabaciones de sesión.
