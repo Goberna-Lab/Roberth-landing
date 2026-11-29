@@ -28,6 +28,7 @@ import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
 import { Comments } from './shared/Comments.tsx'
 import { CommentThread } from './shared/CommentThread.tsx'
+import { onArticleLinkClick } from './shared/articleLink.ts'
 import { COMMENTS_DEMO } from './config.ts'
 import { HeroSignature } from './shared/HeroSignature.tsx'
 import { QuoteModal } from './shared/QuoteModal.tsx'
@@ -895,12 +896,12 @@ function Blog() {
               className="blog__card"
               style={{ left: 200 + i * 519, transitionDelay: `${i * 120}ms` }}
             >
-              <a href={href} className="blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
+              <a href={href} onClick={onArticleLinkClick} className="blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
                 <img src={article.card ?? article.image} alt="" loading="lazy" style={{ objectPosition: article.cardPosition }} />
               </a>
               <p className="blog__day">{article.day}</p>
               <h3 className={`blog__card-title${article.cardCompact ? ' blog__card-title--compact' : ''}`}>
-                <a href={href}>
+                <a href={href} onClick={onArticleLinkClick}>
                   {article.title[0]}
                   {article.title[1] && (
                     <>
@@ -914,7 +915,7 @@ function Blog() {
               <span className="blog__rule" />
               <p className="blog__date">{article.dateLong}</p>
               <ShareMenu article={article} className="blog__share" />
-              <a href={href} className="blog__more">
+              <a href={href} onClick={onArticleLinkClick} className="blog__more">
                 {BLOG.cta}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -1013,7 +1014,7 @@ function DesktopApp() {
 
 /**
  * Escritorio (lienzo de 1920px) desde 1024px; por debajo, la versión mobile.
- * Un hash #/blog/<slug> abre ese artículo en lugar de la landing.
+ * La ruta /blog/<slug>/ (o el hash viejo #/blog/<slug>) abre ese artículo en lugar de la landing.
  */
 export default function App() {
   const article = useArticleRoute()

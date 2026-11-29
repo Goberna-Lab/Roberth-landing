@@ -4,6 +4,7 @@ import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
 import { Comments } from '../../shared/Comments.tsx'
 import { CommentThread } from '../../shared/CommentThread.tsx'
+import { onArticleLinkClick } from '../../shared/articleLink.ts'
 import { COMMENTS_DEMO } from '../../config.ts'
 import { IconArrowRight } from '../icons.tsx'
 import '../blog.css'
@@ -40,7 +41,7 @@ export function Blog() {
             const href = articleHref(article.slug)
             return (
               <li key={article.slug} className="m-blog__card" data-reveal>
-                <a href={href} className="m-blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
+                <a href={href} onClick={onArticleLinkClick} className="m-blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
                   <img
                     src={article.card ?? article.imageMobile}
                     alt=""
@@ -50,13 +51,13 @@ export function Blog() {
                 </a>
                 <p className="m-blog__day">{article.day}</p>
                 <h3 className="m-blog__title">
-                  <a href={href}>{article.title.filter(Boolean).join(' ')}</a>
+                  <a href={href} onClick={onArticleLinkClick}>{article.title.filter(Boolean).join(' ')}</a>
                 </h3>
                 <p className="m-blog__lead">{article.excerpt}</p>
                 <div className="m-blog__foot">
                   <span className="m-blog__date">{article.dateLong}</span>
                   <ShareMenu article={article} className="m-blog__share" />
-                  <a href={href} className="m-blog__more">
+                  <a href={href} onClick={onArticleLinkClick} className="m-blog__more">
                     {BLOG.cta}
                     <IconArrowRight size={18} />
                   </a>
