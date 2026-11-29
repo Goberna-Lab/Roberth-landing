@@ -24,3 +24,11 @@ export const SERVICES_CONFIG = {
   /** URL pública con la que Disqus identifica cada artículo. */
   siteUrl: 'https://roberthestratega.com/',
 }
+
+/**
+ * Vista previa del hilo de comentarios del XD con comentarios de muestra.
+ * Solo en desarrollo (`npm run dev`) y con `?demo=comentarios` en la URL; en el
+ * sitio publicado siempre es false, así nunca salen comentarios inventados.
+ */
+export const COMMENTS_DEMO =
+  import.meta.env.DEV && new URLSearchParams(location.search).get('demo') === 'comentarios'

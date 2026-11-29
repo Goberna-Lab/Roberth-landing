@@ -1,0 +1,660 @@
+/*
+ * Hilo de comentarios por artículo (XD "blog" › "La conversación continúa").
+ * Escritorio a 1920px (el lienzo se escala solo, ver scale.ts); en mobile se
+ * apila con `.thread--mobile`. Colores y tipografías: paleta del XD.
+ */
+.thread {
+  --t-navy: #0a2346;
+  --t-navy-strong: #011f53;
+  --t-text: #283b55;
+  --t-muted: #66788e;
+  --t-line: #dfe5ec;
+  --t-soft: #e6ebf0;
+  --t-chip: #eff4f8;
+  --t-gold: #a9803c;
+
+  padding: 96px 0 116px;
+  background: var(--paper);
+  color: var(--t-navy);
+  font-family: var(--font-body);
+}
+
+.thread__inner {
+  display: grid;
+  grid-template-columns: 542px 1fr;
+  width: 1510px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------ columna izquierda */
+
+.thread__intro {
+  padding-right: 64px;
+}
+
+.thread__eyebrow {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--t-gold);
+}
+
+.thread__eyebrow::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  margin-top: 14px;
+  background: var(--t-gold);
+}
+
+.thread__title {
+  margin-top: 54px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 58px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--t-navy);
+}
+
+.thread__lead {
+  max-width: 390px;
+  margin-top: 40px;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--t-text);
+}
+
+.thread__question {
+  width: 100%;
+  max-width: 418px;
+  margin-top: 96px;
+  padding: 34px 36px 36px;
+  border: 1px solid var(--t-line);
+  border-left: 5px solid var(--t-gold);
+  background: #fff;
+}
+
+.thread__question-label {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--t-gold);
+}
+
+.thread__question-text {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.32;
+  color: var(--t-navy);
+}
+
+.thread__question-note {
+  margin-top: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--t-muted);
+}
+
+.thread__rules {
+  margin-top: 92px;
+}
+
+.thread__rules-label {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--t-navy);
+}
+
+.thread__rules-text {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--t-muted);
+}
+
+/* ------------------------------------------------------------- columna derecha */
+
+.thread__main {
+  min-width: 0;
+  padding-left: 96px;
+  border-left: 1px solid var(--t-line);
+}
+
+.thread__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.thread__count {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--t-navy);
+}
+
+.thread__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--t-muted);
+}
+
+.thread__select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.thread__select select {
+  appearance: none;
+  padding: 12px 42px 12px 18px;
+  border: 1px solid var(--t-line);
+  border-radius: 8px;
+  background: #fff;
+  font: 700 15px var(--font-body);
+  color: var(--t-navy);
+  cursor: pointer;
+}
+
+.thread__select svg {
+  position: absolute;
+  right: 16px;
+  pointer-events: none;
+  color: var(--t-navy);
+}
+
+/* ----------------------------------------------------------------- cuadro */
+
+.thread__composer {
+  margin-top: 28px;
+  padding: 30px 32px;
+  border: 1px solid var(--t-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.thread__composer-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: text;
+}
+
+.thread__composer-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--t-navy);
+}
+
+.thread__composer-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--t-muted);
+}
+
+.thread__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 24px;
+  margin-top: 28px;
+}
+
+.thread__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.thread__field--wide {
+  grid-column: 1 / -1;
+}
+
+.thread__field > span {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--t-navy);
+}
+
+.thread__field input,
+.thread__field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--t-line);
+  border-radius: 8px;
+  background: #fff;
+  font: 400 16px/1.5 var(--font-body);
+  color: var(--t-navy);
+}
+
+.thread__field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.thread__field input:focus,
+.thread__field textarea:focus {
+  outline: 2px solid var(--t-gold);
+  outline-offset: 1px;
+  border-color: var(--t-gold);
+}
+
+.thread__notice {
+  margin-top: 22px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--t-gold);
+  border-radius: 0 6px 6px 0;
+  background: var(--t-chip);
+  font-size: 15px;
+  color: var(--t-navy);
+}
+
+.thread__composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--t-soft);
+}
+
+.thread__respect {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--t-muted);
+}
+
+.thread__publish {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 38px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--t-navy);
+  font: 700 17px var(--font-body);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.thread__publish:hover {
+  background: var(--t-navy-strong);
+}
+
+/* -------------------------------------------------------------- aportes */
+
+.thread__list-label {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 46px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--t-muted);
+}
+
+.thread__list-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--t-line);
+}
+
+.thread__list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thread__item {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--t-soft);
+}
+
+.thread__featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: var(--t-text);
+}
+
+.thread__featured svg {
+  color: var(--t-gold);
+}
+
+.thread__entry {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+}
+
+.thread__avatar {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+.thread__avatar--light {
+  background: var(--t-line);
+  color: var(--t-navy);
+}
+
+.thread__avatar--author {
+  background: var(--t-navy);
+  color: #fff;
+  font-size: 15px;
+}
+
+.thread__composer-head .thread__avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+}
+
+.thread__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.thread__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--t-navy);
+}
+
+.thread__badge {
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--t-line);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--t-navy);
+}
+
+.thread__when {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--t-muted);
+}
+
+.thread__text {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--t-text);
+  overflow-wrap: anywhere;
+}
+
+.thread__actions {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  margin-top: 24px;
+}
+
+.thread__act {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  color: var(--t-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.thread__act-label {
+  font-weight: 700;
+  color: var(--t-navy);
+}
+
+.thread__act[data-on='true'] svg,
+.thread__act[data-on='true'] .thread__act-count {
+  color: var(--t-navy);
+}
+
+.thread__act:hover .thread__act-label {
+  color: var(--t-gold);
+}
+
+.thread__menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.thread__dots {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--t-muted);
+  cursor: pointer;
+}
+
+.thread__menu-item {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 2;
+  padding: 10px 16px;
+  border: 1px solid var(--t-line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 10px 24px -12px rgb(1 31 83 / 0.3);
+  font: 600 14px var(--font-body);
+  color: var(--t-navy);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.thread__menu-item:disabled {
+  color: var(--t-muted);
+  cursor: default;
+}
+
+/* Respuesta del autor */
+.thread__reply {
+  margin: 28px 0 0 84px;
+  padding: 24px 28px 26px;
+  border-left: 3px solid #91a9bd;
+  border-radius: 0 10px 10px 0;
+  background: var(--t-chip);
+}
+
+.thread__entry--reply {
+  grid-template-columns: 44px 1fr;
+  gap: 18px;
+}
+
+.thread__entry--reply .thread__avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 13px;
+}
+
+.thread__entry--reply .thread__name {
+  font-size: 17px;
+}
+
+.thread__entry--reply .thread__text {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.thread__entry--reply .thread__actions {
+  margin-top: 18px;
+}
+
+.thread__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 13px var(--font-body);
+  letter-spacing: 0.12em;
+  color: var(--t-navy);
+  cursor: pointer;
+}
+
+.thread__more:hover {
+  color: var(--t-gold);
+}
+
+/* ------------------------------------------------------------------ mobile */
+
+.thread--mobile {
+  padding: 56px 0 64px;
+}
+
+.thread--mobile .thread__inner {
+  display: block;
+  width: auto;
+  padding: 0 clamp(20px, 5.6vw, 40px);
+}
+
+.thread--mobile .thread__intro {
+  padding: 0 0 40px;
+  border-bottom: 1px solid var(--t-line);
+}
+
+.thread--mobile .thread__title {
+  margin-top: 32px;
+  font-size: 38px;
+}
+
+.thread--mobile .thread__lead {
+  margin-top: 22px;
+  font-size: 18px;
+}
+
+.thread--mobile .thread__question {
+  margin-top: 32px;
+  max-width: none;
+  padding: 24px 24px 26px;
+}
+
+.thread--mobile .thread__question-text {
+  margin-top: 18px;
+  font-size: 21px;
+}
+
+.thread--mobile .thread__question-note {
+  margin-top: 14px;
+}
+
+.thread--mobile .thread__rules {
+  margin-top: 28px;
+}
+
+.thread--mobile .thread__main {
+  padding: 40px 0 0;
+  border-left: 0;
+}
+
+.thread--mobile .thread__count {
+  font-size: 22px;
+}
+
+.thread--mobile .thread__sort > span:first-child {
+  display: none;
+}
+
+.thread--mobile .thread__composer {
+  padding: 22px 20px;
+}
+
+.thread--mobile .thread__fields {
+  grid-template-columns: 1fr;
+}
+
+.thread--mobile .thread__composer-foot {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.thread--mobile .thread__publish {
+  justify-content: center;
+}
+
+.thread--mobile .thread__entry {
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+}
+
+.thread--mobile .thread__avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+
+.thread--mobile .thread__name {
+  font-size: 17px;
+}
+
+.thread--mobile .thread__text {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.thread--mobile .thread__actions {
+  gap: 4px 18px;
+  flex-wrap: wrap;
+}
+
+.thread--mobile .thread__composer-title {
+  font-size: 18px;
+}
+
+.thread--mobile .thread__act {
+  min-height: 44px;
+}
+
+.thread--mobile .thread__reply {
+  margin-left: 0;
+  padding: 18px 16px 20px;
+}
+
+.thread--mobile .thread__entry--reply {
+  grid-template-columns: 36px 1fr;
+}
+
+.thread--mobile .thread__entry--reply .thread__avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+}
