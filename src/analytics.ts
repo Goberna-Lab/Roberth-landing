@@ -10,7 +10,24 @@ declare global {
   }
 }
 
-const { gaMeasurementId: GA_ID, clarityProjectId: CLARITY_ID } = SERVICES_CONFIG
+const { gaMeasurementId: GA_RESPALDO, clarityProjectId: CLARITY_ID } = SERVICES_CONFIG
+
+/**
+ * ID de GA4 que Bravo (Ajustes → SEO y medición) dejó en el HTML al construir el sitio
+ * (scripts/paginas-articulos.mjs). Si no hay ninguno —o en desarrollo, que no pasa por el
+ * build—, vale el de src/config.ts. Se valida la forma otra vez: llega de un JSON del HTML.
+ */
+function gaIdDeBravo(): string {
+  try {
+    const el = document.getElementById('site-seo')
+    const id = (JSON.parse(el?.textContent ?? '{}') as { ga4_id?: unknown }).ga4_id
+    return typeof id === 'string' && /^G-[A-Z0-9]{4,14}$/.test(id) ? id : ''
+  } catch {
+    return ''
+  }
+}
+
+const GA_ID = gaIdDeBravo() || GA_RESPALDO
 
 function loadScript(src: string) {
   const s = document.createElement('script')
