@@ -3,6 +3,8 @@ import { useArticles } from '../../bravo.ts'
 import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
 import { Comments } from '../../shared/Comments.tsx'
+import { CommentThread } from '../../shared/CommentThread.tsx'
+import { COMMENTS_DEMO } from '../../config.ts'
 import { IconArrowRight } from '../icons.tsx'
 import '../blog.css'
 import '../../shared/tint.css'
@@ -70,6 +72,12 @@ export function Blog() {
 
 /** Página de artículo en mobile: misma estructura que blog.xd, a una columna. */
 export function Article({ article }: { article: ArticleData }) {
+  const back = (
+    <a className="m-blog__more m-post__back" href="#blog">
+      VOLVER AL BLOG
+      <IconArrowRight size={18} />
+    </a>
+  )
   return (
     <article className="m-post">
       <header className="m-post__head">
@@ -103,12 +111,15 @@ export function Article({ article }: { article: ArticleData }) {
             </p>
           ),
         )}
-        <Comments article={article} className="comments--mobile" />
-        <a className="m-blog__more m-post__back" href="#blog">
-          VOLVER AL BLOG
-          <IconArrowRight size={18} />
-        </a>
+        {!COMMENTS_DEMO && <Comments article={article} className="comments--mobile" />}
+        {!COMMENTS_DEMO && back}
       </div>
+      {COMMENTS_DEMO && (
+        <>
+          <CommentThread article={article} className="thread--mobile" />
+          <div className="m-wrap m-post__body">{back}</div>
+        </>
+      )}
     </article>
   )
 }

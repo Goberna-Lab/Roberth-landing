@@ -27,6 +27,8 @@ import { BLOG, articleHref, type Article } from './blog.ts'
 import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
 import { Comments } from './shared/Comments.tsx'
+import { CommentThread } from './shared/CommentThread.tsx'
+import { COMMENTS_DEMO } from './config.ts'
 import { HeroSignature } from './shared/HeroSignature.tsx'
 import { QuoteModal } from './shared/QuoteModal.tsx'
 import { RichText } from './shared/RichText.tsx'
@@ -975,8 +977,9 @@ function ArticlePage({ article }: { article: Article }) {
                 </p>
               ),
             )}
-            <Comments article={article} />
+            {!COMMENTS_DEMO && <Comments article={article} />}
           </div>
+          {COMMENTS_DEMO && <CommentThread article={article} />}
         </article>
         <Contact />
       </main>
