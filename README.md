@@ -94,3 +94,24 @@ IDs en `src/config.ts` (si un campo queda vacío, ese servicio no se carga):
   `disqusShortname`: formulario que envía el comentario al panel de Bravo
   (`origen: "Comentario del blog"`, no se publica). Con él: hilo público de
   **Disqus**, moderado en disqus.com/admin.
+
+## SEO y rastreo
+
+`npm run build` ejecuta `scripts/paginas-articulos.mjs` después de `vite build`:
+
+- **Una página real por nota**: `dist/blog/<slug>/index.html`, con su título, descripción,
+  `canonical`, Open Graph/Twitter y un `BlogPosting` (JSON-LD). Las notas salen de Bravo y de
+  `src/blog.ts` (respaldo). De Bravo se respetan `seo_title`, `seo_description`,
+  `og_image_url`, `canonical_url` y `noindex` (una nota con `noindex` lleva
+  `<meta name="robots" content="noindex, follow">` y no entra al sitemap).
+- **Texto en el HTML**: la portada y cada nota llevan su contenido (h1, resumen, cuerpo,
+  enlaces a notas y libros) dentro de `#root`, en un bloque oculto `#seo-fallback`. Quien no
+  ejecuta JavaScript lo lee; al montar, React lo reemplaza por la página real.
+- **`dist/sitemap.xml` y `dist/robots.txt`** (con `Disallow: /panel/` y la línea `Sitemap`).
+- **Enlaces limpios**: las tarjetas del blog apuntan a `/blog/<slug>/` (URL real y rastreable).
+  Con un clic normal la SPA navega sin recargar (`src/shared/articleLink.ts`); el hash viejo
+  `#/blog/<slug>` se sigue aceptando. En el espejo de GitHub Pages (base distinta de `/`) se
+  usa el hash.
+
+El JSON-LD del libro (preventa de SUSURRO) sigue en `index.html` y se copia a las notas; sus
+fechas y precio se editan a mano.

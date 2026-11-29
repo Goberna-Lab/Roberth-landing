@@ -227,9 +227,17 @@ export const ARTICLES: Article[] = [
   },
 ]
 
-/** Ruta de cada artículo: #/blog/<slug> (no choca con las anclas de la landing). */
+/** Enlaces viejos de artículo con hash (#/blog/<slug>): se siguen aceptando (ver useArticleRoute). */
 export const ARTICLE_PREFIX = '#/blog/'
-export const articleHref = (slug: string) => `${ARTICLE_PREFIX}${slug}`
+
+/**
+ * Enlace de cada artículo: la URL limpia /blog/<slug>/, que es una página real (con su
+ * título, descripción y texto en el HTML) y por eso la pueden rastrear Google y las
+ * vistas previas. En el espejo de GitHub Pages (base distinta de "/") no existe esa
+ * ruta, así que allí se usa el hash.
+ */
+export const articleHref = (slug: string) =>
+  import.meta.env.BASE_URL === '/' ? `/blog/${slug}/` : `${ARTICLE_PREFIX}${slug}`
 
 /** Sección Blog de la landing (textos del XD). */
 export const BLOG = {
