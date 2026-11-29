@@ -80,3 +80,17 @@ npm run comparar    # compara esas capturas píxel a píxel
   reducido. Sale con error si encuentra algo.
 - `capturas` acepta otra referencia base: `npm run capturas -- <rama|commit>`.
 - Las capturas quedan en `qa-shots/` (ignorado por git).
+
+## Comentarios y analítica
+
+IDs en `src/config.ts` (si un campo queda vacío, ese servicio no se carga):
+
+- **Google Analytics 4** (`gaMeasurementId`, `G-…`): visitas, país/ciudad,
+  fuente de tráfico, dispositivo. Los artículos (`/blog/<slug>/`) se envían
+  como vistas de página propias. Eventos: `whatsapp_click`, `book_click`,
+  `social_click`, `quote_submit`, `comment_posted` (`src/analytics.ts`).
+- **Microsoft Clarity** (`clarityProjectId`): mapas de calor y grabaciones.
+- **Comentarios** al final de cada artículo (`src/shared/Comments.tsx`). Sin
+  `disqusShortname`: formulario que envía el comentario al panel de Bravo
+  (`origen: "Comentario del blog"`, no se publica). Con él: hilo público de
+  **Disqus**, moderado en disqus.com/admin.

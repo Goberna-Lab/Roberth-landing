@@ -119,10 +119,27 @@ export async function loadBravoArticles() {
  * el visitante pasa a WhatsApp sin esperar y el envío sobrevive a la navegación.
  */
 export function sendLead(fields: Record<string, string>) {
-  void fetch(`${BRAVO.apiUrl}/v1/public/contact`, {
+  void postContact(fields).catch(() => {})
+}
+
+/**
+ * Mismo POST /v1/public/contact, pero esperando la respuesta: lo usa el formulario
+ * de comentarios del blog para avisar si el envío falló. true = Bravo lo guardó.
+ */
+export async function sendComment(fields: Record<string, string>): Promise<boolean> {
+  try {
+    const res = await postContact(fields)
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
+function postContact(fields: Record<string, string>) {
+  return fetch(`${BRAVO.apiUrl}/v1/public/contact`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ tenant: BRAVO.tenant, ...fields }),
     keepalive: true,
-  }).catch(() => {})
+  })
 }

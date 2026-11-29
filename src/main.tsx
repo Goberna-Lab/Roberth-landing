@@ -12,8 +12,10 @@ import './index.css'
 import App from './App.tsx'
 import { initDesignScale } from './scale.ts'
 import { loadBravoArticles } from './bravo.ts'
+import { initAnalytics } from './analytics.ts'
 
 initDesignScale()
+initAnalytics()
 void loadBravoArticles()
 
 createRoot(document.getElementById('root')!).render(

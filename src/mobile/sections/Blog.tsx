@@ -2,6 +2,7 @@ import { BLOG, articleHref, type Article as ArticleData } from '../../blog.ts'
 import { useArticles } from '../../bravo.ts'
 import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
+import { Comments } from '../../shared/Comments.tsx'
 import { IconArrowRight } from '../icons.tsx'
 import '../blog.css'
 import '../../shared/tint.css'
@@ -102,6 +103,7 @@ export function Article({ article }: { article: ArticleData }) {
             </p>
           ),
         )}
+        <Comments article={article} className="comments--mobile" />
         <a className="m-blog__more m-post__back" href="#blog">
           VOLVER AL BLOG
           <IconArrowRight size={18} />

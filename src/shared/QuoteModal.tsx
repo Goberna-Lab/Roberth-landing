@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { QUOTE, TALKS, WHATSAPP_URL } from '../data.ts'
 import { sendLead } from '../bravo.ts'
+import { track } from '../analytics.ts'
 import './quote-modal.css'
 
 /** Solicitud en texto de WhatsApp (con *negritas*); omite los campos vacíos. */
@@ -101,6 +102,7 @@ export function QuoteModal() {
       origen: 'Cotiza conferencias',
     })
     const text = encodeURIComponent(quoteMessage(data))
+    track('quote_submit')
     window.open(`${WHATSAPP_URL}?text=${text}`, '_blank', 'noopener,noreferrer')
     form.reset()
     setOpen(false)
