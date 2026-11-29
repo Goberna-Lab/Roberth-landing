@@ -6,6 +6,9 @@ export const SERVICES_CONFIG = {
   /**
    * Google Analytics 4: "ID de medición" (G-XXXXXXXXXX).
    * analytics.google.com → Administrar → Flujos de datos → Web.
+   *
+   * Es el RESPALDO: si en Bravo (Ajustes → SEO y medición) hay un ID de GA4, ese gana
+   * (el build lo deja en el HTML). Así el ID se cambia desde el panel, sin código.
    */
   gaMeasurementId: 'G-7YHTJHB5Q4',
 

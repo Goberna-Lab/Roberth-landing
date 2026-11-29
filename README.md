@@ -113,5 +113,26 @@ IDs en `src/config.ts` (si un campo queda vacío, ese servicio no se carga):
   `#/blog/<slug>` se sigue aceptando. En el espejo de GitHub Pages (base distinta de `/`) se
   usa el hash.
 
+### SEO de sitio desde Bravo
+
+Además del SEO de cada nota, el build lee **Ajustes → SEO y medición** de Bravo
+(`GET /v1/public/site-seo?tenant=roberth`, sin borrador: sale con el próximo «Publicar sitio»).
+Todo es opcional; con un campo vacío el sitio queda como estaba, y si Bravo no responde el build
+no falla. Cada valor se vuelve a validar y se escapa al escribirlo en el HTML.
+
+| Campo de Bravo | Efecto en el sitio |
+|---|---|
+| `ga4_id` | ID de Google Analytics 4. Gana sobre `gaMeasurementId` de `src/config.ts`, que queda de respaldo (y es el que usa `npm run dev`). |
+| `gsc_site_verification` | `<meta name="google-site-verification">`: Search Console se verifica sin tocar código. |
+| `site_name` | `og:site_name`, sufijo del `<title>` de las notas y nombre del `WebSite` (JSON-LD). |
+| `locale` | `og:locale`. |
+| `default_og_image_url` | Imagen para compartir de las notas que no traen una propia. |
+| `same_as`, `org_logo_url` | `sameAs` e `image` de la `Person` en el JSON-LD de la portada (junto al `WebSite`). |
+| `canonical_base` | Dominio del `canonical`, de `og:url`, del sitemap y de `robots.txt` (el `site_base_url` del sitio en Bravo). |
+
+`gtm_id` y `meta_pixel_id` los guarda Bravo pero este sitio aún no los carga: el build avisa si
+hay alguno. Para probar sin tocar los datos reales: `BRAVO_API=http://127.0.0.1:<puerto> node
+scripts/paginas-articulos.mjs` contra un Bravo simulado, sobre un `dist/` recién construido.
+
 El JSON-LD del libro (preventa de SUSURRO) sigue en `index.html` y se copia a las notas; sus
 fechas y precio se editan a mano.

@@ -25,12 +25,22 @@ import { resolve } from 'node:path'
 import { runnerImport } from 'vite'
 import sharp from 'sharp'
 
-const SITE = 'https://roberthestratega.com'
-const API = 'https://bravo.goberna.us/v1/public/articles?tenant=roberth'
-const SITE_NAME = 'Roberth Estratega'
+// BRAVO_API permite apuntar a otra API (pruebas con un Bravo simulado); en producción no se define.
+const BRAVO_API = process.env.BRAVO_API ?? 'https://bravo.goberna.us'
+const TENANT = 'roberth'
+const API = `${BRAVO_API}/v1/public/articles?tenant=${TENANT}`
 const AUTOR = 'R.J. Bazan'
 
-const base = readFileSync('dist/index.html', 'utf8')
+// Valores por defecto del sitio. Ajustes → SEO y medición de Bravo los puede reemplazar
+// (ver deSitio y la sección "SEO de sitio" más abajo); si Bravo no responde o no tiene nada
+// guardado, el sitio queda exactamente como estaba.
+const SITE_POR_DEFECTO = 'https://roberthestratega.com'
+let SITE = SITE_POR_DEFECTO
+let SITE_NAME = 'Roberth Estratega'
+let LOCALE = 'es_PE'
+let OG_POR_DEFECTO = ''
+
+const crudo = readFileSync('dist/index.html', 'utf8')
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const limpio = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
@@ -104,6 +114,95 @@ async function deBravo() {
     console.warn(`[paginas-articulos] Bravo no respondió (${e.message}): solo artículos locales`)
     return []
   }
+}
+
+/* ------------------------------------------------------------------- SEO de sitio (Bravo) */
+// Ajustes → SEO y medición de Bravo (ADR 0012): GET /v1/public/site-seo. Se lee AL CONSTRUIR
+// (sin borrador: lo guardado sale con el próximo «Publicar sitio»). Todo puede venir null y
+// entonces el sitio queda como estaba. Bravo ya valida cada campo; aquí se valida de nuevo y se
+// escapa al escribir en el HTML, porque son datos, no código.
+
+const GA4_RE = /^G-[A-Z0-9]{4,14}$/
+const GTM_RE = /^GTM-[A-Z0-9]{4,10}$/
+const PIXEL_RE = /^[0-9]{8,20}$/
+const GSC_RE = /^[A-Za-z0-9_-]{10,128}$/
+const LOCALE_RE = /^[a-z]{2}(_[A-Z]{2})?$/
+const HTTPS_URL_RE = /^https:\/\/[^\s"'<>\\]{1,480}$/
+const TEXTO_SEGURO_RE = /^[^<>"'\\\u0000-\u001f\u007f\u2028\u2029]{1,80}$/
+
+const SEO_VACIO = {
+  site_name: null,
+  locale: null,
+  default_og_image_url: null,
+  org_logo_url: null,
+  same_as: [],
+  ga4_id: null,
+  gtm_id: null,
+  meta_pixel_id: null,
+  canonical_base: null,
+  gsc: null,
+}
+
+async function deSitio() {
+  try {
+    const r = await fetch(`${BRAVO_API}/v1/public/site-seo?tenant=${TENANT}`, { signal: AbortSignal.timeout(15000) })
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    const d = await r.json()
+    const solo = (v, re) => (typeof v === 'string' && re.test(v) ? v : null)
+    return {
+      site_name: solo(d.site_name, TEXTO_SEGURO_RE),
+      locale: solo(d.locale, LOCALE_RE),
+      default_og_image_url: solo(d.default_og_image_url, HTTPS_URL_RE),
+      org_logo_url: solo(d.org_logo_url, HTTPS_URL_RE),
+      same_as: (Array.isArray(d.same_as) ? d.same_as : []).filter((u) => typeof u === 'string' && HTTPS_URL_RE.test(u)).slice(0, 10),
+      ga4_id: solo(d.ga4_id, GA4_RE),
+      gtm_id: solo(d.gtm_id, GTM_RE),
+      meta_pixel_id: solo(d.meta_pixel_id, PIXEL_RE),
+      canonical_base: solo(d.canonical_base, HTTPS_URL_RE),
+      gsc: solo(d.gsc_site_verification, GSC_RE),
+    }
+  } catch (e) {
+    console.warn(`[paginas-articulos] site-seo de Bravo no respondió (${e.message}): se usan los valores del repo`)
+    return SEO_VACIO
+  }
+}
+
+const seo = await deSitio()
+if (seo.canonical_base) SITE = seo.canonical_base.replace(/\/+$/, '')
+if (seo.site_name) SITE_NAME = seo.site_name
+if (seo.locale) LOCALE = seo.locale
+if (seo.default_og_image_url) OG_POR_DEFECTO = seo.default_og_image_url
+
+/** index.html con lo que Bravo define: dominio, nombre, idioma, verificación de Search Console y el ID de GA4. */
+function prepararBase(html) {
+  // Dominio: si Bravo (site_base_url del sitio) es otro, todo el HTML lo sigue.
+  let h = SITE === SITE_POR_DEFECTO ? html : html.replaceAll(SITE_POR_DEFECTO, SITE)
+  h = h
+    .replace(/(<meta\s+property="og:site_name"\s+content=")[^"]*(")/i, `$1${esc(SITE_NAME)}$2`)
+    .replace(/(<meta\s+property="og:locale"\s+content=")[^"]*(")/i, `$1${esc(LOCALE)}$2`)
+  const extras = [
+    seo.gsc ? `<meta name="google-site-verification" content="${esc(seo.gsc)}" />` : '',
+    // El ID de GA4 de Bravo lo lee src/analytics.ts en tiempo de ejecución (si no hay, usa el de config.ts).
+    seo.ga4_id ? `<script id="site-seo" type="application/json">${JSON.stringify({ ga4_id: seo.ga4_id }).replace(/</g, '\\u003c')}</script>` : '',
+  ].filter(Boolean)
+  return extras.length ? h.replace(/<head>/i, `<head>\n    ${extras.join('\n    ')}`) : h
+}
+
+const base = prepararBase(crudo)
+
+/** WebSite + Person de la portada (nombre del sitio, redes y logo de Bravo). El JSON-LD del libro no se toca. */
+function grafoSitio() {
+  const persona = {
+    '@type': 'Person',
+    '@id': `${SITE}/#persona`,
+    name: AUTOR,
+    url: `${SITE}/`,
+    jobTitle: 'Consultor político y asesor legal',
+    ...(seo.same_as.length ? { sameAs: seo.same_as } : {}),
+    ...(seo.org_logo_url ? { image: seo.org_logo_url } : {}),
+  }
+  const web = { '@type': 'WebSite', '@id': `${SITE}/#sitio`, url: `${SITE}/`, name: SITE_NAME, inLanguage: 'es', publisher: { '@id': persona['@id'] } }
+  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [web, persona] }).replace(/</g, '\\u003c')}</script>`
 }
 
 /** El index.html de la portada, sin sus etiquetas de vista previa. */
@@ -181,14 +280,14 @@ const fechaLegible = (iso) => (iso ? new Date(iso).toLocaleDateString('es-PE', {
 function textoArticulo(a) {
   const f = a.fecha ? `<p><time datetime="${esc(String(a.fecha).slice(0, 10))}">${esc(fechaLegible(a.fecha))}</time></p>` : ''
   return `<div id="seo-fallback" style="${OCULTO}">
-<nav aria-label="Principal"><a href="/">${SITE_NAME}</a> · <a href="/#blog">Blog</a></nav>
+<nav aria-label="Principal"><a href="/">${esc(SITE_NAME)}</a> · <a href="/#blog">Blog</a></nav>
 <article>
 <h1>${esc(a.titulo || a.title)}</h1>
 ${f}
 ${a.lead ? `<p><em>${esc(a.lead)}</em></p>` : ''}
 ${cuerpo(a)}
 </article>
-<p><a href="/#blog">Más artículos de ${SITE_NAME}</a></p>
+<p><a href="/#blog">Más artículos de ${esc(SITE_NAME)}</a></p>
 </div>`
 }
 
@@ -241,7 +340,7 @@ function pagina(a, liviana) {
   const url = a.canonical || `${SITE}/blog/${a.slug}/`
   const urlPropia = `${SITE}/blog/${a.slug}/`
   const titulo = `${a.title} | ${SITE_NAME}`
-  const imagen = liviana || (a.image ? absoluta(a.image) : `${SITE}/og-image.jpg`)
+  const imagen = liviana || (a.image ? absoluta(a.image) : OG_POR_DEFECTO || `${SITE}/og-image.jpg`)
   const propias = a.image
   const tags = [
     `<title>${esc(titulo)}</title>`,
@@ -249,8 +348,8 @@ function pagina(a, liviana) {
     a.noindex ? `<meta name="robots" content="noindex, follow" />` : '',
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:type" content="article" />`,
-    `<meta property="og:site_name" content="${SITE_NAME}" />`,
-    `<meta property="og:locale" content="es_PE" />`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
+    `<meta property="og:locale" content="${esc(LOCALE)}" />`,
     `<meta property="og:url" content="${esc(urlPropia)}" />`,
     `<meta property="og:title" content="${esc(titulo)}" />`,
     `<meta property="og:description" content="${esc(a.description)}" />`,
@@ -313,11 +412,29 @@ for (const a of todas) {
 // Portada: mismo index.html, con el texto de respaldo (las páginas de nota ya salieron de `base`).
 const descripcion = /<meta\s+name="description"\s+content="([^"]*)"/i.exec(base)?.[1] ?? ''
 const data = await cargar('src/data.ts')
-writeFileSync('dist/index.html', enRoot(base, textoPortada(todas, data, descripcion.replace(/&amp;/g, '&'))))
+const portada = base.replace(/<\/head>/i, `    ${grafoSitio()}\n  </head>`)
+writeFileSync('dist/index.html', enRoot(portada, textoPortada(todas, data, descripcion.replace(/&amp;/g, '&'))))
 
 writeFileSync('dist/sitemap.xml', sitemap(todas))
 writeFileSync('dist/robots.txt', ROBOTS)
 
+const deBravoUsado = Object.entries({
+  site_name: seo.site_name,
+  locale: seo.locale,
+  default_og_image_url: seo.default_og_image_url,
+  org_logo_url: seo.org_logo_url,
+  same_as: seo.same_as.length ? seo.same_as : null,
+  ga4_id: seo.ga4_id,
+  gsc_site_verification: seo.gsc,
+  canonical_base: seo.canonical_base,
+})
+  .filter(([, v]) => v)
+  .map(([k]) => k)
+console.log(`[paginas-articulos] SEO de sitio de Bravo en uso: ${deBravoUsado.length ? deBravoUsado.join(', ') : 'nada guardado (valores del repo)'}`)
+// El sitio todavía no carga estos dos: se avisa para que nadie crea que ya funcionan.
+for (const k of ['gtm_id', 'meta_pixel_id']) {
+  if (seo[k]) console.warn(`[paginas-articulos] Bravo tiene ${k} pero este sitio aún no lo usa`)
+}
 console.log(
   `[paginas-articulos] ${total} páginas (${remotos.length} de Bravo, ${total - remotos.length} locales), ` +
     `sitemap con ${todas.filter((a) => !a.noindex).length + 1} URLs y robots.txt`,
