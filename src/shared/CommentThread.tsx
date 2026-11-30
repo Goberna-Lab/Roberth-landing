@@ -1,6 +1,12 @@
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Article } from '../blog.ts'
 import { track } from '../analytics.ts'
+import { COMMENTS_DEMO } from '../config.ts'
+import {
+  ComentarioError, MENSAJE_DE_ERROR, configDeComentarios, enviarComentario, entrarConGoogle, guardarSesion,
+  leerSesion, meAporta, montarBotonGoogle, pedirHilo, prepararTurnstile, reportar,
+  type ComentarioApi, type ConfigComentarios, type Sesion,
+} from '../comentarios.ts'
 import { demoThread, initials, timeAgo, type ThreadComment, type ThreadReply } from './comments-demo.ts'
 import './comment-thread.css'
 
@@ -10,22 +16,25 @@ import './comment-thread.css'
  * con el recuento, el cuadro para comentar y los aportes de los lectores
  * (destacados por el autor, "Me aporta", "Responder" y respuestas del autor).
  *
- * Hoy lee comentarios de muestra (solo en desarrollo, ver COMMENTS_DEMO). Cuando
- * Bravo tenga la API de comentarios, `useThread` cargará el hilo del artículo
- * por su `slug` y `publish` enviará el comentario a moderación.
+ * Lee y escribe contra la API de comentarios de Bravo (Contrato 12) por el `slug` del
+ * artículo. Solo se monta cuando Bravo dice que los comentarios están activos (ver
+ * `useHiloActivo`); si no, el sitio sigue con su formulario de siempre. Con
+ * `?demo=comentarios` en desarrollo usa comentarios de muestra (ver COMMENTS_DEMO).
  */
 
 const PAGE = 6
 
 type Sort = 'recientes' | 'votados'
 
-type Publish = { author: string; email: string; text: string }
-
 export function CommentThread({ article, className = '' }: { article: Article; className?: string }) {
-  const { total, comments } = useThread(article.slug)
   const [sort, setSort] = useState<Sort>('recientes')
+  const [session, setSession] = useState<Sesion | null>(() => (COMMENTS_DEMO ? null : leerSesion()))
+  const { total, comments, closed, recargar } = useThread(article.slug, sort, session?.token ?? null)
+  const [config, setConfig] = useState<ConfigComentarios | null>(null)
   const [shown, setShown] = useState(PAGE)
-  const [liked, setLiked] = useState<Set<string>>(new Set())
+  // «Me aporta» del lector: lo que él marcó pesa más que lo que dijo el servidor al cargar.
+  const [likedOverride, setLikedOverride] = useState<Map<string, boolean>>(new Map())
+  const [likeAviso, setLikeAviso] = useState('')
   const [reported, setReported] = useState<Set<string>>(new Set())
   const [menuFor, setMenuFor] = useState<string | null>(null)
 
@@ -33,9 +42,45 @@ export function CommentThread({ article, className = '' }: { article: Article; c
   const [text, setText] = useState('')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
+  // Honeypot: un humano nunca lo ve ni lo llena; un bot sí.
+  const [trap, setTrap] = useState('')
+  const [replyTarget, setReplyTarget] = useState<{ id: string; author: string } | null>(null)
+  const [sent, setSent] = useState<'' | 'pending' | 'approved'>('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const textRef = useRef<HTMLTextAreaElement>(null)
   const composerRef = useRef<HTMLFormElement>(null)
+  const googleRef = useRef<HTMLDivElement>(null)
+  const turnstileRef = useRef<HTMLDivElement>(null)
+  const pedirToken = useRef<(() => Promise<string>) | null>(null)
+
+  useEffect(() => {
+    if (COMMENTS_DEMO) return
+    let vivo = true
+    void configDeComentarios().then((c) => vivo && setConfig(c))
+    return () => { vivo = false }
+  }, [])
+
+  // Los scripts de Google y de Cloudflare se cargan recién cuando la persona abre el cuadro de comentar.
+  useEffect(() => {
+    if (!open || COMMENTS_DEMO || !config) return
+    let vivo = true
+    if (config.turnstile_site_key && turnstileRef.current && !pedirToken.current) {
+      prepararTurnstile(turnstileRef.current, config.turnstile_site_key)
+        .then((f) => { if (vivo) pedirToken.current = f })
+        .catch(() => {})
+    }
+    if (!session && config.google_client_id && googleRef.current) {
+      montarBotonGoogle(googleRef.current, config.google_client_id, (credential) => {
+        entrarConGoogle(credential)
+          .then((s) => { guardarSesion(s); setSession(s); setError('') })
+          .catch((e) => setError(MENSAJE_DE_ERROR[e instanceof ComentarioError ? e.codigo : 'unknown']))
+      }).catch(() => {})
+    }
+    return () => { vivo = false }
+  }, [open, config, session])
+
+  const salir = () => { guardarSesion(null); setSession(null); setLikedOverride(new Map()) }
 
   const ordered = useMemo(() => {
     const list = [...comments]
@@ -46,28 +91,73 @@ export function CommentThread({ article, className = '' }: { article: Article; c
     return [...list.filter((c) => c.featured), ...list.filter((c) => !c.featured)]
   }, [comments, sort])
 
-  const toggleLike = (id: string) =>
-    setLiked((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
+  const isLiked = (e: ThreadComment | ThreadReply) => likedOverride.get(e.id) ?? e.likedByMe ?? false
 
-  const replyTo = (author: string) => {
+  const toggleLike = (e: ThreadComment | ThreadReply) => {
+    const next = !isLiked(e)
+    if (COMMENTS_DEMO) {
+      setLikedOverride((m) => new Map(m).set(e.id, next))
+      return
+    }
+    // Un invitado puede inflar el contador: «Me aporta» es solo con Google.
+    if (!session) {
+      setLikeAviso(MENSAJE_DE_ERROR.google_required)
+      setOpen(true)
+      return
+    }
+    setLikeAviso('')
+    setLikedOverride((m) => new Map(m).set(e.id, next)) // optimista
+    meAporta(e.id, next, session.token).catch((err) => {
+      setLikedOverride((m) => new Map(m).set(e.id, !next)) // revierte
+      if (err instanceof ComentarioError && err.codigo === 'google_required') salir()
+      else setLikeAviso(MENSAJE_DE_ERROR[err instanceof ComentarioError ? err.codigo : 'unknown'])
+    })
+  }
+
+  const replyTo = (id: string, author: string) => {
     setOpen(true)
-    setSent(false)
-    setText(`@${author} `)
+    setSent('')
+    setReplyTarget({ id, author })
     composerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     requestAnimationFrame(() => textRef.current?.focus())
   }
 
-  const publish = (fields: Publish) => {
-    // Aquí irá el envío a la API de Bravo (queda en moderación hasta que el autor lo apruebe).
-    track('comment_posted', { article: article.slug, length: fields.text.length })
-    setSent(true)
-    setOpen(false)
-    setText('')
+  const report = (id: string) => {
+    setReported((prev) => new Set(prev).add(id))
+    setMenuFor(null)
+    if (!COMMENTS_DEMO) void reportar(id, session?.token).catch(() => {})
+  }
+
+  const publish = async (fields: { author: string; email: string; text: string }) => {
+    setError('')
+    if (COMMENTS_DEMO) {
+      setSent('pending'); setOpen(false); setText(''); setReplyTarget(null)
+      return
+    }
+    setBusy(true)
+    try {
+      const token = pedirToken.current ? await pedirToken.current().catch(() => undefined) : undefined
+      const r = await enviarComentario(
+        {
+          slug: article.slug, body: fields.text, parentId: replyTarget?.id,
+          name: session ? undefined : fields.author, email: session ? undefined : fields.email,
+          turnstile: token, website: trap,
+        },
+        session?.token,
+      )
+      track('comment_posted', { article: article.slug, length: fields.text.length, status: r.status })
+      setSent(r.status)
+      setOpen(false)
+      setText('')
+      setReplyTarget(null)
+      if (r.status === 'approved') recargar() // se publicó al instante: se ve en el hilo
+    } catch (e) {
+      const codigo = e instanceof ComentarioError ? e.codigo : 'unknown'
+      setError(MENSAJE_DE_ERROR[codigo])
+      if (codigo === 'banned') salir()
+    } finally {
+      setBusy(false)
+    }
   }
 
   const onSubmit = (e: React.FormEvent) => {
@@ -77,7 +167,8 @@ export function CommentThread({ article, className = '' }: { article: Article; c
       requestAnimationFrame(() => textRef.current?.focus())
       return
     }
-    publish({ author: name.trim(), email: email.trim(), text: text.trim() })
+    if (busy) return
+    void publish({ author: name.trim(), email: email.trim(), text: text.trim() })
   }
 
   return (
@@ -119,10 +210,15 @@ export function CommentThread({ article, className = '' }: { article: Article; c
             </label>
           </header>
 
+          {closed ? (
+            <p className="thread__notice" role="status">
+              {MENSAJE_DE_ERROR.thread_closed}
+            </p>
+          ) : (
           <form className="thread__composer" ref={composerRef} onSubmit={onSubmit} data-open={open}>
-            <button type="button" className="thread__composer-head" onClick={() => { setOpen(true); setSent(false) }} aria-expanded={open}>
+            <button type="button" className="thread__composer-head" onClick={() => { setOpen(true); setSent('') }} aria-expanded={open}>
               <span className="thread__avatar thread__avatar--light" aria-hidden="true">
-                {name.trim() ? initials(name) : 'T'}
+                {session ? initials(session.name) : name.trim() ? initials(name) : 'T'}
               </span>
               <span>
                 <span className="thread__composer-title">Comparte tu perspectiva…</span>
@@ -132,6 +228,12 @@ export function CommentThread({ article, className = '' }: { article: Article; c
 
             {open && (
               <div className="thread__fields">
+                {replyTarget && (
+                  <p className="thread__replying thread__field--wide">
+                    Respondiendo a <strong>{replyTarget.author}</strong>
+                    <button type="button" onClick={() => setReplyTarget(null)} aria-label="Dejar de responder">×</button>
+                  </p>
+                )}
                 <label className="thread__field thread__field--wide">
                   <span>Tu comentario</span>
                   <textarea
@@ -145,20 +247,47 @@ export function CommentThread({ article, className = '' }: { article: Article; c
                     placeholder="Escribe aquí tu opinión, una pregunta o tu experiencia…"
                   />
                 </label>
-                <label className="thread__field">
-                  <span>Nombre</span>
-                  <input type="text" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Tu nombre" />
-                </label>
-                <label className="thread__field">
-                  <span>Correo electrónico</span>
-                  <input type="email" required maxLength={160} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" />
-                </label>
+                {session ? (
+                  <p className="thread__session thread__field--wide">
+                    Comentando como <strong>{session.name}</strong>
+                    <button type="button" onClick={salir}>Salir</button>
+                  </p>
+                ) : (
+                  <>
+                    <label className="thread__field">
+                      <span>Nombre</span>
+                      <input type="text" required maxLength={80} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Tu nombre" />
+                    </label>
+                    <label className="thread__field">
+                      <span>Correo electrónico</span>
+                      <input type="email" required maxLength={160} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@correo.com" />
+                    </label>
+                    {config?.google_client_id && (
+                      <div className="thread__google thread__field--wide">
+                        <span>o comenta con tu cuenta y se publica al instante</span>
+                        <div ref={googleRef} />
+                      </div>
+                    )}
+                  </>
+                )}
+                {/* Honeypot: fuera de la vista y del orden de tabulación. */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                  value={trap} onChange={(e) => setTrap(e.target.value)}
+                  style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               </div>
             )}
+            <div ref={turnstileRef} />
 
             {sent && (
               <p className="thread__notice" role="status">
-                ¡Gracias! Tu comentario se publicará cuando sea aprobado.
+                {sent === 'approved'
+                  ? '¡Gracias! Tu comentario ya está publicado.'
+                  : '¡Gracias! Tu comentario se publicará cuando sea aprobado.'}
+              </p>
+            )}
+            {(error || likeAviso) && (
+              <p className="thread__notice thread__notice--error" role="alert">
+                {error || likeAviso}
               </p>
             )}
 
@@ -167,12 +296,13 @@ export function CommentThread({ article, className = '' }: { article: Article; c
                 <Shield />
                 Mantengamos una conversación respetuosa.
               </p>
-              <button type="submit" className="thread__publish">
-                Publicar
+              <button type="submit" className="thread__publish" disabled={busy}>
+                {busy ? 'Enviando…' : 'Publicar'}
                 <Arrow />
               </button>
             </div>
           </form>
+          )}
 
           <div className="thread__list-label">
             <span>APORTES DE LOS LECTORES</span>
@@ -189,24 +319,22 @@ export function CommentThread({ article, className = '' }: { article: Article; c
                 )}
                 <Entry
                   entry={c}
-                  liked={liked.has(c.id)}
-                  onLike={() => toggleLike(c.id)}
-                  onReply={() => replyTo(c.author)}
+                  liked={isLiked(c)}
+                  onLike={() => toggleLike(c)}
+                  onReply={closed ? undefined : () => replyTo(c.id, c.author)}
                   menuOpen={menuFor === c.id}
                   reported={reported.has(c.id)}
                   onMenu={() => setMenuFor(menuFor === c.id ? null : c.id)}
-                  onReport={() => {
-                    setReported((prev) => new Set(prev).add(c.id))
-                    setMenuFor(null)
-                  }}
+                  onReport={() => report(c.id)}
                 />
                 {c.replies.map((r) => (
                   <div key={r.id} className="thread__reply">
                     <Entry
                       entry={r}
-                      liked={liked.has(r.id)}
-                      onLike={() => toggleLike(r.id)}
-                      onReply={() => replyTo(r.author)}
+                      liked={isLiked(r)}
+                      onLike={() => toggleLike(r)}
+                      // Responder a una respuesta cuelga de la raíz: el servidor lo aplana a dos niveles.
+                      onReply={closed ? undefined : () => replyTo(r.id, r.author)}
                       compact
                     />
                   </div>
@@ -231,7 +359,7 @@ type EntryProps = {
   entry: ThreadComment | ThreadReply
   liked: boolean
   onLike: () => void
-  onReply: () => void
+  onReply?: () => void
   compact?: boolean
   menuOpen?: boolean
   reported?: boolean
@@ -241,7 +369,8 @@ type EntryProps = {
 
 function Entry({ entry, liked, onLike, onReply, compact, menuOpen, reported, onMenu, onReport }: EntryProps) {
   const isAuthor = 'isAuthor' in entry && entry.isAuthor
-  const likes = entry.likes + (liked ? 1 : 0)
+  // `entry.likes` ya incluye el voto del lector si el servidor dijo `liked_by_me`: se resta para no contarlo dos veces.
+  const likes = entry.likes - (entry.likedByMe ? 1 : 0) + (liked ? 1 : 0)
   return (
     <article className={`thread__entry${compact ? ' thread__entry--reply' : ''}`}>
       <span className={`thread__avatar${isAuthor ? ' thread__avatar--author' : ' thread__avatar--light'}`} aria-hidden="true">
@@ -260,10 +389,12 @@ function Entry({ entry, liked, onLike, onReply, compact, menuOpen, reported, onM
             <span className="thread__act-label">Me aporta</span>
             <span className="thread__act-count">{likes}</span>
           </button>
-          <button type="button" className="thread__act" onClick={onReply}>
-            <Bubble />
-            <span className="thread__act-label">Responder</span>
-          </button>
+          {onReply && (
+            <button type="button" className="thread__act" onClick={onReply}>
+              <Bubble />
+              <span className="thread__act-label">Responder</span>
+            </button>
+          )}
           {onMenu && (
             <span className="thread__menu">
               <button type="button" className="thread__dots" aria-label="Más opciones" aria-expanded={menuOpen} onClick={onMenu}>
@@ -282,9 +413,48 @@ function Entry({ entry, liked, onLike, onReply, compact, menuOpen, reported, onM
   )
 }
 
-/** Hilo del artículo. Hoy: comentarios de muestra; luego, la API de Bravo por `slug`. */
-function useThread(_slug: string): { total: number; comments: ThreadComment[] } {
-  return useMemo(() => demoThread(), [])
+/** De la forma de la API a la que dibuja el hilo. `created_at` pasa a «minutos desde que se publicó». */
+function aHilo(c: ComentarioApi, ahora: number): ThreadComment {
+  const minutos = (iso: string) => Math.max(0, Math.round((ahora - new Date(iso).getTime()) / 60000))
+  return {
+    id: c.id,
+    author: c.display_name,
+    minutesAgo: minutos(c.created_at),
+    text: c.body,
+    likes: c.likes_count,
+    featured: c.featured,
+    likedByMe: c.liked_by_me,
+    replies: (c.replies ?? []).map((r) => ({
+      id: r.id, author: r.display_name, minutesAgo: minutos(r.created_at), text: r.body,
+      likes: r.likes_count, isAuthor: r.is_author, likedByMe: r.liked_by_me,
+    })),
+  }
+}
+
+/**
+ * Hilo del artículo por su `slug`. En vivo lee de Bravo (y vuelve a leer al cambiar el orden o la
+ * sesión, porque «Me aporta» de quien mira depende de su token). Con `?demo=comentarios`, datos de muestra.
+ */
+function useThread(slug: string, sort: Sort, token: string | null) {
+  const demo = useMemo(() => (COMMENTS_DEMO ? demoThread() : null), [])
+  const [vivo, setVivo] = useState<{ total: number; comments: ThreadComment[]; closed: boolean }>({ total: 0, comments: [], closed: false })
+  const [version, setVersion] = useState(0)
+  const recargar = useCallback(() => setVersion((v) => v + 1), [])
+
+  useEffect(() => {
+    if (COMMENTS_DEMO) return
+    let activo = true
+    pedirHilo(slug, sort, token)
+      .then((h) => {
+        if (!activo) return
+        const ahora = Date.now()
+        setVivo({ total: h.total, comments: h.comments.map((c) => aHilo(c, ahora)), closed: h.closed })
+      })
+      .catch(() => { /* sin red: se queda lo que había; el formulario no se rompe */ })
+    return () => { activo = false }
+  }, [slug, sort, token, version])
+
+  return demo ? { ...demo, closed: false, recargar } : { ...vivo, recargar }
 }
 
 /* ------------------------------------------------------------------ íconos */

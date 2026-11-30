@@ -658,3 +658,48 @@
   height: 36px;
   font-size: 12px;
 }
+
+/* Comentarios en vivo (Contrato 12): sesión, Google, "respondiendo a" y errores. */
+.thread__notice--error {
+  border-left-color: #b3261e;
+  color: #7a1712;
+}
+
+.thread__session,
+.thread__replying {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--t-muted);
+}
+
+.thread__session button,
+.thread__replying button {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  font: inherit;
+  color: var(--t-navy);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.thread__replying button {
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.thread__google {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--t-muted);
+}
+
+.thread__publish:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
