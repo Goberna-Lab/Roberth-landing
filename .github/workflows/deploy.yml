@@ -38,3 +38,10 @@ jobs:
           [ -f dist/index.html ] || { echo "::error::falta dist/index.html -> abort"; exit 1; }
           sudo rsync -rl --delete --chmod=D755,F644 dist/ "$DOCROOT/"
           echo "deploy OK -> $DOCROOT"
+
+      # Calienta el caché de Cloudflare y verifica la vista previa (og.jpg) de
+      # cada artículo por la URL pública. Sin esto, la primera persona que pega
+      # un enlace nuevo en WhatsApp espera al servidor (~2,5 s) y el mensaje
+      # puede salir sin tarjeta. Ver scripts/calentar-og.mjs.
+      - name: Calentar caché y verificar vista previa
+        run: node scripts/calentar-og.mjs
