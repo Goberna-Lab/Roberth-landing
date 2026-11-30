@@ -39,6 +39,33 @@ jobs:
           sudo rsync -rl --delete --chmod=D755,F644 dist/ "$DOCROOT/"
           echo "deploy OK -> $DOCROOT"
 
+      # Purga el caché de Cloudflare ANTES de calentarlo: con la Cache Rule de
+      # /blog/* y *.jpg activa, sin purga el borde seguiría sirviendo la versión
+      # vieja de un artículo editado. Necesita los secrets CLOUDFLARE_API_TOKEN
+      # (permiso "Cache Purge" sobre la zona) y CLOUDFLARE_ZONE_ID; si faltan,
+      # avisa y sigue, para no romper el deploy. Si la API falla, sí lo rompe.
+      - name: Purgar caché de Cloudflare
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ZONE: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CF_TOKEN:-}" ] || [ -z "${CF_ZONE:-}" ]; then
+            echo "::warning::Sin CLOUDFLARE_API_TOKEN / CLOUDFLARE_ZONE_ID: no se purga el caché (los artículos editados pueden verse viejos hasta que venza)."
+            exit 0
+          fi
+          RESP=$(curl -sS --max-time 30 -X POST \
+            "https://api.cloudflare.com/client/v4/zones/${CF_ZONE}/purge_cache" \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')
+          if echo "$RESP" | grep -q '"success":true'; then
+            echo "caché de Cloudflare purgado"
+          else
+            echo "::error::Cloudflare no purgó el caché: $RESP"
+            exit 1
+          fi
+
       # Calienta el caché de Cloudflare y verifica la vista previa (og.jpg) de
       # cada artículo por la URL pública. Sin esto, la primera persona que pega
       # un enlace nuevo en WhatsApp espera al servidor (~2,5 s) y el mensaje
