@@ -29,7 +29,7 @@ import { CarouselArrow } from './icons.tsx'
 import { Comments } from './shared/Comments.tsx'
 import { CommentThread } from './shared/CommentThread.tsx'
 import { onArticleLinkClick } from './shared/articleLink.ts'
-import { COMMENTS_DEMO } from './config.ts'
+import { useHiloActivo } from './comentarios.ts'
 import { HeroSignature } from './shared/HeroSignature.tsx'
 import { QuoteModal } from './shared/QuoteModal.tsx'
 import { RichText } from './shared/RichText.tsx'
@@ -935,6 +935,7 @@ const SITE_TITLE = 'Roberth Estratega | R.J. Bazan'
 
 /** Página de artículo (blog.xd): título en franja clara, imagen y cuerpo de 1053px. */
 function ArticlePage({ article }: { article: Article }) {
+  const hilo = useHiloActivo()
   useEffect(() => {
     document.title = `${article.title.filter(Boolean).join(' ')} | Roberth Estratega`
     return () => {
@@ -978,9 +979,10 @@ function ArticlePage({ article }: { article: Article }) {
                 </p>
               ),
             )}
-            {!COMMENTS_DEMO && <Comments article={article} />}
+            {/* Bravo dice si hay hilo (Contrato 12); si no responde o está apagado, el formulario de siempre. */}
+            {hilo === 'no' && <Comments article={article} />}
           </div>
-          {COMMENTS_DEMO && <CommentThread article={article} />}
+          {hilo === 'si' && <CommentThread article={article} />}
         </article>
         <Contact />
       </main>

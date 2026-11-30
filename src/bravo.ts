@@ -10,8 +10,9 @@ import { ARTICLES as LOCAL_ARTICLES, type Article } from './blog.ts'
 
 export const BRAVO = {
   tenant: 'roberth',
-  apiUrl: 'https://bravo.goberna.us',
-} as const
+  // `VITE_BRAVO_API` solo en desarrollo: para probar contra un Bravo local en vez de la base real del cliente.
+  apiUrl: (import.meta.env.VITE_BRAVO_API as string | undefined) ?? 'https://bravo.goberna.us',
+}
 
 const TIMEOUT_MS = 8000
 

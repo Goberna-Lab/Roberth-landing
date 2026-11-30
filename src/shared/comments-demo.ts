@@ -11,6 +11,8 @@ export type ThreadReply = {
   text: string
   likes: number
   isAuthor?: boolean
+  /** El lector que mira ya dio «Me aporta» (solo con sesión de Google). */
+  likedByMe?: boolean
 }
 
 export type ThreadComment = {
@@ -21,6 +23,7 @@ export type ThreadComment = {
   likes: number
   /** "Destacado por el autor". */
   featured?: boolean
+  likedByMe?: boolean
   replies: ThreadReply[]
 }
 

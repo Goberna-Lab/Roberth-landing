@@ -5,7 +5,7 @@ import { ShareMenu } from '../../shared/ShareMenu.tsx'
 import { Comments } from '../../shared/Comments.tsx'
 import { CommentThread } from '../../shared/CommentThread.tsx'
 import { onArticleLinkClick } from '../../shared/articleLink.ts'
-import { COMMENTS_DEMO } from '../../config.ts'
+import { useHiloActivo } from '../../comentarios.ts'
 import { IconArrowRight } from '../icons.tsx'
 import '../blog.css'
 import '../../shared/tint.css'
@@ -73,6 +73,7 @@ export function Blog() {
 
 /** Página de artículo en mobile: misma estructura que blog.xd, a una columna. */
 export function Article({ article }: { article: ArticleData }) {
+  const hilo = useHiloActivo()
   const back = (
     <a className="m-blog__more m-post__back" href="#blog">
       VOLVER AL BLOG
@@ -112,10 +113,10 @@ export function Article({ article }: { article: ArticleData }) {
             </p>
           ),
         )}
-        {!COMMENTS_DEMO && <Comments article={article} className="comments--mobile" />}
-        {!COMMENTS_DEMO && back}
+        {hilo === 'no' && <Comments article={article} className="comments--mobile" />}
+        {hilo !== 'si' && back}
       </div>
-      {COMMENTS_DEMO && (
+      {hilo === 'si' && (
         <>
           <CommentThread article={article} className="thread--mobile" />
           <div className="m-wrap m-post__body">{back}</div>
