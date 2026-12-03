@@ -89,7 +89,14 @@ const subscribe = (fn: () => void) => {
 /** Artículos vigentes (Bravo + locales). Re-renderiza cuando llegan los de Bravo. */
 export const useArticles = () => useSyncExternalStore(subscribe, () => current)
 
-/** Bravo primero y, sin repetir slug, los locales. */
+/**
+ * Regla de orden: de la más nueva a la más antigua (en el lienzo, de izquierda a derecha).
+ * No se confía en el orden de la API: se ordena aquí por `published_at`. Bravo primero y,
+ * sin repetir slug, los locales (que son anteriores).
+ */
+export const byNewest = (a: BravoArticle, b: BravoArticle) =>
+  new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
+
 const merge = (remote: Article[]) => {
   const slugs = new Set(remote.map((a) => a.slug))
   return [...remote, ...LOCAL_ARTICLES.filter((a) => !slugs.has(a.slug))]
@@ -103,7 +110,7 @@ export async function loadBravoArticles() {
     if (!response.ok) return
     const data: unknown = await response.json()
     if (!Array.isArray(data) || data.length === 0) return
-    current = merge((data as BravoArticle[]).map(toArticle))
+    current = merge([...(data as BravoArticle[])].sort(byNewest).map(toArticle))
     listeners.forEach((fn) => fn())
   } catch {
     // Sin red o Bravo caído: se quedan los artículos locales.
