@@ -109,7 +109,15 @@
   font-size: 22px;
   line-height: 24px;
   color: #091f46;
-  white-space: nowrap;
+  /* La tarjeta mide 482px: un título largo se parte en dos líneas (hay 65px hasta el
+     extracto) y, si aún no cabe, se corta con «…». Con nowrap se salía hacia la tarjeta vecina. */
+  width: 482px;
+  max-height: 48px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .blog__card-title--compact {
@@ -131,6 +139,13 @@
   font-size: 16px;
   line-height: 24px;
   color: #4a4f53;
+  /* 80px hasta la línea divisoria = 3 líneas; la cuarta se montaba sobre ella. */
+  max-height: 72px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .blog__rule {
