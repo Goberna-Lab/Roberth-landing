@@ -136,3 +136,14 @@ scripts/paginas-articulos.mjs` contra un Bravo simulado, sobre un `dist/` recié
 
 El JSON-LD del libro (preventa de SUSURRO) sigue en `index.html` y se copia a las notas; sus
 fechas y precio se editan a mano.
+
+## Suscripción al blog
+
+`src/shared/Subscribe.tsx` (estilos en `subscribe.css`) aparece en tres lugares: la banda
+bajo las tarjetas del blog en escritorio (`subscribe--band`, dentro del lienzo fijo; por
+eso `.blog` mide 1262px), al final de cada artículo y en mobile (`subscribe--mobile`).
+
+El correo se guarda en Bravo con el mismo `POST /v1/public/contact` de los leads
+(`subscribeToBlog` en `src/bravo.ts`), con `origen: 'Suscripción al blog'` y
+`acepta_contenido: 'si'`. La casilla de aceptación es obligatoria. El sitio no envía
+correos: la lista sale del panel de Bravo y cada artículo se manda desde Hermes.

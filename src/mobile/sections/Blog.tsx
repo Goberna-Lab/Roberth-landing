@@ -3,6 +3,7 @@ import { useArticles } from '../../bravo.ts'
 import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
 import { Comments } from '../../shared/Comments.tsx'
+import { Subscribe } from '../../shared/Subscribe.tsx'
 import { CommentThread } from '../../shared/CommentThread.tsx'
 import { onArticleLinkClick } from '../../shared/articleLink.ts'
 import { useHiloActivo } from '../../comentarios.ts'
@@ -66,6 +67,7 @@ export function Blog() {
             )
           })}
         </ul>
+        <Subscribe className="subscribe--mobile" />
       </div>
     </section>
   )
@@ -113,6 +115,7 @@ export function Article({ article }: { article: ArticleData }) {
             </p>
           ),
         )}
+        <Subscribe article={article} className="subscribe--mobile" />
         {hilo === 'no' && <Comments article={article} className="comments--mobile" />}
         {hilo !== 'si' && back}
       </div>

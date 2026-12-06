@@ -26,7 +26,8 @@
 .blog {
   position: relative;
   z-index: 2;
-  height: 1079px;
+  /* 1079px del XD + la banda de suscripción (ver shared/subscribe.css). */
+  height: 1262px;
   background: #fff;
 }
 

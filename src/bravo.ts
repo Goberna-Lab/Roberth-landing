@@ -143,6 +143,30 @@ export async function sendComment(fields: Record<string, string>): Promise<boole
   }
 }
 
+/**
+ * Suscripción al blog: el mismo POST /v1/public/contact, esperando la respuesta. Queda en el
+ * panel de Bravo como un lead con `origen: 'Suscripción al blog'` y `acepta_contenido: 'si'`
+ * (las dos claves caen en `extra`). true = Bravo lo guardó.
+ */
+export async function subscribeToBlog(fields: { email: string; name?: string; articulo?: string; articulo_url?: string }): Promise<boolean> {
+  const extra: Record<string, string> = {}
+  if (fields.articulo) extra.articulo = fields.articulo
+  if (fields.articulo_url) extra.articulo_url = fields.articulo_url
+  try {
+    const res = await postContact({
+      // Bravo exige `name`: quien no lo escribe entra con uno neutro.
+      name: fields.name?.trim() || 'Suscriptor del blog',
+      email: fields.email,
+      origen: 'Suscripción al blog',
+      acepta_contenido: 'si',
+      ...extra,
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
 function postContact(fields: Record<string, string>) {
   return fetch(`${BRAVO.apiUrl}/v1/public/contact`, {
     method: 'POST',
