@@ -1,0 +1,310 @@
+/* Tarjeta flotante de suscripción (shared/SubscribePrompt.tsx).
+   Vive fuera de .page: sus medidas son píxeles reales, no del lienzo de 1920px. Solo la
+   posición usa --scale, para apilarse encima del botón de WhatsApp, que sí va escalado. */
+
+/* La marca que dispara la tarjeta: cubre desde su `top` hasta el final del contenedor. */
+:where(.post__body, .m-post__body, .blog, .m-blog) {
+  position: relative;
+}
+
+.subscribe-mark {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+}
+
+.subscribe-prompt {
+  --p-cream: #fbf9f5;
+  --p-soft: #c9d2e4;
+  /* El dorado de marca sobre azul da 4,4:1; este tono, 6,6:1. */
+  --p-gold: #c9a15a;
+
+  position: fixed;
+  z-index: 60;
+  right: calc(48px * var(--scale));
+  bottom: calc(124px * var(--scale) + 16px);
+  /* El margen libre junto a la columna del artículo mide un 20 % del ancho. */
+  width: clamp(248px, calc(20vw - 12px), 320px);
+  padding: 22px 22px 20px;
+  border-radius: 12px;
+  background: var(--navy-900);
+  box-shadow:
+    0 2px 6px rgb(1 31 83 / 0.18),
+    0 22px 44px -16px rgb(1 31 83 / 0.55);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--p-cream);
+  animation: subscribe-prompt-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes subscribe-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.subscribe-prompt :focus-visible {
+  outline: 2px solid var(--p-cream);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ textos */
+
+.subscribe-prompt__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 32px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--p-gold);
+}
+
+.subscribe-prompt__label::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.subscribe-prompt__title {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.subscribe-prompt__text {
+  margin-top: 6px;
+  color: var(--p-soft);
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------------ cierre */
+
+.subscribe-prompt__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--p-soft);
+  transition: color 0.2s;
+}
+
+.subscribe-prompt__close:hover {
+  color: var(--p-cream);
+}
+
+/* -------------------------------------------------------------- formulario */
+
+.subscribe-prompt__form {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.subscribe-prompt__field {
+  display: grid;
+  gap: 6px;
+}
+
+.subscribe-prompt__field > span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.subscribe-prompt__field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  /* 16px evita el zoom automático de iOS al enfocar. */
+  font-size: 16px;
+  color: var(--navy-800);
+}
+
+.subscribe-prompt__field ::placeholder {
+  color: #8d9199;
+}
+
+.subscribe-prompt__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.subscribe-prompt__consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  /* Con el relleno, la fila entera (44px o más) marca la casilla. */
+  margin: -4px 0;
+  padding: 6px 0;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--p-soft);
+  cursor: pointer;
+}
+
+.subscribe-prompt__consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--p-gold);
+  cursor: pointer;
+}
+
+/* Igual que .btn--gold del sitio: azul sobre dorado (4,5:1), no blanco (3,6:1). */
+.subscribe-prompt__submit {
+  height: 48px;
+  border-radius: 6px;
+  background: var(--gold);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--navy-800);
+  transition:
+    filter 0.2s,
+    transform 0.2s;
+}
+
+.subscribe-prompt__submit:hover {
+  filter: brightness(1.08);
+}
+
+.subscribe-prompt__submit:active {
+  transform: translateY(1px);
+}
+
+.subscribe-prompt__submit:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.subscribe-prompt__error {
+  font-size: 13px;
+  color: #ffc9c2;
+}
+
+/* ------------------------------------------------------------ confirmación */
+
+.subscribe-prompt__thanks {
+  margin-top: 14px;
+}
+
+.subscribe-prompt__check {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--p-gold);
+  border-radius: 50%;
+  color: var(--p-gold);
+}
+
+/* ------------------------------------------------------------------ plegada
+   Donde la tarjeta entera taparía el texto (mobile y escritorios de menos de 1280px)
+   entra así, y el lector decide si la abre. */
+
+.subscribe-prompt--bar {
+  display: flex;
+  align-items: center;
+  width: auto;
+  /* Nunca más ancha que el margen libre: plegada no puede tapar el texto. */
+  max-width: max(176px, calc(20vw - 12px));
+  min-height: 56px;
+  padding: 0;
+}
+
+.subscribe-prompt__open {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 4px 8px 16px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  text-wrap: balance;
+  color: var(--p-cream);
+}
+
+.subscribe-prompt__mail {
+  display: grid;
+  flex: none;
+  color: var(--p-gold);
+}
+
+.subscribe-prompt--bar .subscribe-prompt__close {
+  position: static;
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ mobile
+   A todo el ancho, encima de la fila del botón de WhatsApp (56px a 16px del borde). Con
+   el teclado abierto (--kb, lo mide el componente) sube para no quedar debajo. */
+
+@media (max-width: 1023.98px) {
+  .subscribe-prompt {
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: max(calc(84px + env(safe-area-inset-bottom, 0px)), calc(var(--kb, 0px) + 12px));
+    left: calc(16px + env(safe-area-inset-left, 0px));
+    width: auto;
+    max-width: 420px;
+    margin-left: auto;
+    padding: 20px 20px 18px;
+    font-size: 15px;
+  }
+
+  .subscribe-prompt__title {
+    font-size: 20px;
+  }
+
+  .subscribe-prompt__consent {
+    font-size: 14px;
+  }
+
+  /* Plegada: en la misma fila que el botón de WhatsApp, a su izquierda. */
+  .subscribe-prompt--bar {
+    right: calc(84px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .subscribe-prompt__open {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscribe-prompt {
+    animation: none;
+  }
+}

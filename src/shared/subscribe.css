@@ -1,0 +1,267 @@
+/* Suscripción al blog: el formulario del final de cada artículo, en escritorio y mobile.
+   Misma tarjeta, campos y botón que los comentarios (shared/comments.css). */
+.subscribe {
+  --s-line: #e4ddcd;
+  --s-field: #d8d1c1;
+  --s-muted: #6b6f76;
+  --s-text: #2e3135;
+  --s-card: #fbf9f5;
+
+  margin-top: 72px;
+  padding: 36px 40px;
+  border: 1px solid var(--s-line);
+  border-radius: 14px;
+  background: var(--s-card);
+  box-shadow:
+    0 1px 2px rgb(1 31 83 / 0.04),
+    0 12px 32px -18px rgb(1 31 83 / 0.18);
+}
+
+.subscribe__label {
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.subscribe__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--s-text);
+}
+
+.subscribe__intro {
+  max-width: 680px;
+  margin: 10px 0 26px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--s-muted);
+}
+
+/* ------------------------------------------------------------- formulario */
+
+.subscribe__form {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 14px 16px;
+  align-items: end;
+}
+
+.subscribe__field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.subscribe__field > span {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--s-text);
+}
+
+.subscribe__field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--s-field);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  /* 16px evita el zoom automático de iOS al enfocar. */
+  font-size: 16px;
+  color: var(--navy-800);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.subscribe__field ::placeholder {
+  color: #a3a6ab;
+}
+
+.subscribe__field input:hover {
+  border-color: #c3b9a4;
+}
+
+.subscribe__field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(169 128 60 / 0.18);
+}
+
+.subscribe__field :user-invalid {
+  border-color: #c0392b;
+}
+
+.subscribe__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.subscribe__submit {
+  height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--navy-900);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.subscribe__submit:hover {
+  background: var(--gold);
+}
+
+.subscribe__submit:active {
+  transform: translateY(1px);
+}
+
+.subscribe__submit:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.subscribe__submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.subscribe__consent,
+.subscribe__error,
+.subscribe__note {
+  grid-column: 1 / -1;
+}
+
+.subscribe__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--s-text);
+  cursor: pointer;
+}
+
+.subscribe__consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--navy-900);
+  cursor: pointer;
+}
+
+.subscribe__note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--s-muted);
+}
+
+.subscribe__note svg {
+  flex: none;
+  color: var(--gold);
+}
+
+.subscribe__error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fdecea;
+  font-size: 15px;
+  color: #a1281c;
+}
+
+/* ---------------------------------------------------------------- enviado */
+
+.subscribe__thanks {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.subscribe__check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #fff;
+}
+
+.subscribe__thanks-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--s-text);
+}
+
+.subscribe__thanks-text {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--s-muted);
+}
+
+/* ------------------------------------------------------------------ mobile */
+
+.subscribe--mobile {
+  margin-top: 40px;
+  padding: 24px 20px;
+}
+
+.subscribe--mobile .subscribe__title {
+  font-size: 24px;
+}
+
+.subscribe--mobile .subscribe__intro {
+  margin: 8px 0 20px;
+  font-size: 16px;
+}
+
+.subscribe--mobile .subscribe__form {
+  grid-template-columns: 1fr;
+}
+
+/* En una columna, la casilla va antes del botón: se acepta y después se envía. */
+.subscribe--mobile .subscribe__consent {
+  order: 1;
+}
+
+.subscribe--mobile .subscribe__error {
+  order: 2;
+}
+
+.subscribe--mobile .subscribe__submit {
+  order: 3;
+  width: 100%;
+}
+
+.subscribe--mobile .subscribe__note {
+  order: 4;
+}
+
+.subscribe--mobile .subscribe__note {
+  align-items: flex-start;
+}
+
+.subscribe--mobile .subscribe__thanks {
+  align-items: flex-start;
+}

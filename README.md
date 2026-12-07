@@ -136,3 +136,24 @@ scripts/paginas-articulos.mjs` contra un Bravo simulado, sobre un `dist/` recié
 
 El JSON-LD del libro (preventa de SUSURRO) sigue en `index.html` y se copia a las notas; sus
 fechas y precio se editan a mano.
+
+## Suscripción al blog
+
+Dos piezas, con el mismo envío (`src/shared/useSubscribeForm.ts`):
+
+- **El formulario del final de cada artículo**: `src/shared/Subscribe.tsx` (estilos en
+  `subscribe.css`; en mobile, `subscribe--mobile`).
+- **La tarjeta flotante**: `src/shared/SubscribePrompt.tsx` (estilos en
+  `subscribe-prompt.css`). Aparece cuando el lector llega a `<SubscribeMark />`: la mitad
+  del artículo o la sección del blog en la portada. Se monta en `App.tsx`, fuera de
+  `.page`, para no heredar el `zoom` del lienzo, y se apila encima del botón de WhatsApp.
+  En mobile, en escritorios de menos de 1280px y en la portada (donde no hay margen
+  libre) entra plegada y se abre al tocarla.
+  Las reglas de cuándo aparece están en `useSubscribePrompt.ts`: una sola vez, no vuelve
+  en 30 días, nunca más si la persona se suscribió, y se retira cuando el formulario del
+  final entra en pantalla.
+
+El correo se guarda en Bravo con el mismo `POST /v1/public/contact` de los leads
+(`subscribeToBlog` en `src/bravo.ts`), con `origen: 'Suscripción al blog'` y
+`acepta_contenido: 'si'`. La casilla de aceptación es obligatoria. El sitio no envía
+correos: la lista sale del panel de Bravo y cada artículo se manda desde Hermes.

@@ -27,6 +27,8 @@ import { BLOG, articleHref, type Article } from './blog.ts'
 import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
 import { Comments } from './shared/Comments.tsx'
+import { Subscribe } from './shared/Subscribe.tsx'
+import { SubscribeMark, SubscribePrompt } from './shared/SubscribePrompt.tsx'
 import { CommentThread } from './shared/CommentThread.tsx'
 import { onArticleLinkClick } from './shared/articleLink.ts'
 import { useHiloActivo } from './comentarios.ts'
@@ -924,6 +926,7 @@ function Blog() {
             </article>
           )
         })}
+        <SubscribeMark desde={0} />
       </div>
     </section>
   )
@@ -979,6 +982,8 @@ function ArticlePage({ article }: { article: Article }) {
                 </p>
               ),
             )}
+            <SubscribeMark />
+            <Subscribe article={article} />
             {/* Bravo dice si hay hilo (Contrato 12); si no responde o está apagado, el formulario de siempre. */}
             {hilo === 'no' && <Comments article={article} />}
           </div>
@@ -1026,6 +1031,7 @@ export default function App() {
   return (
     <>
       {isMobile ? <MobileApp article={article} /> : desktop}
+      <SubscribePrompt key={article?.slug ?? 'portada'} article={article ?? undefined} />
       <QuoteModal />
     </>
   )
