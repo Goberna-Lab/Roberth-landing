@@ -1,4 +1,4 @@
-/* Suscripción al blog: al final del artículo, banda de la portada (escritorio) y mobile.
+/* Suscripción al blog: el formulario del final de cada artículo, en escritorio y mobile.
    Misma tarjeta, campos y botón que los comentarios (shared/comments.css). */
 .subscribe {
   --s-line: #e4ddcd;
@@ -218,40 +218,6 @@
   font-size: 16px;
   line-height: 1.5;
   color: var(--s-muted);
-}
-
-/* ------------------------------------------- banda de la portada (escritorio) */
-/* Va dentro del lienzo fijo del blog, debajo de las tres tarjetas (200px a 1720px). */
-
-.subscribe--band {
-  position: absolute;
-  left: 200px;
-  top: 1022px;
-  display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 0 48px;
-  align-items: center;
-  width: 1520px;
-  margin: 0;
-  padding: 28px 36px;
-}
-
-.subscribe--band .subscribe__title {
-  font-size: 26px;
-}
-
-.subscribe--band .subscribe__intro {
-  margin: 8px 0 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.subscribe--band .subscribe__form {
-  gap: 10px 16px;
-}
-
-.subscribe--band .subscribe__note {
-  font-size: 13px;
 }
 
 /* ------------------------------------------------------------------ mobile */

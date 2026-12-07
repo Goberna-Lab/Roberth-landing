@@ -4,6 +4,7 @@ import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
 import { Comments } from '../../shared/Comments.tsx'
 import { Subscribe } from '../../shared/Subscribe.tsx'
+import { SubscribeMark } from '../../shared/SubscribePrompt.tsx'
 import { CommentThread } from '../../shared/CommentThread.tsx'
 import { onArticleLinkClick } from '../../shared/articleLink.ts'
 import { useHiloActivo } from '../../comentarios.ts'
@@ -67,8 +68,8 @@ export function Blog() {
             )
           })}
         </ul>
-        <Subscribe className="subscribe--mobile" />
       </div>
+      <SubscribeMark desde={0} />
     </section>
   )
 }
@@ -115,6 +116,7 @@ export function Article({ article }: { article: ArticleData }) {
             </p>
           ),
         )}
+        <SubscribeMark />
         <Subscribe article={article} className="subscribe--mobile" />
         {hilo === 'no' && <Comments article={article} className="comments--mobile" />}
         {hilo !== 'si' && back}

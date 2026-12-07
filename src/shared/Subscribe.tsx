@@ -1,11 +1,6 @@
-import { useState } from 'react'
 import type { Article } from '../blog.ts'
-import { subscribeToBlog } from '../bravo.ts'
-import { SERVICES_CONFIG } from '../config.ts'
-import { track } from '../analytics.ts'
+import { useSubscribeForm } from './useSubscribeForm.ts'
 import './subscribe.css'
-
-type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const LockIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -26,36 +21,12 @@ const CheckIcon = () => (
  * lista a la que se le envía cada artículo nuevo. La casilla es obligatoria: sin un
  * sí explícito no se guarda nada.
  *
- * Tres presentaciones, por clase: al final del artículo (sin clase), la banda de la
- * portada en escritorio (`subscribe--band`) y mobile (`subscribe--mobile`).
+ * Va al final de cada artículo: sin clase en escritorio y con `subscribe--mobile` en
+ * mobile. La invitación a mitad de lectura es la tarjeta flotante (SubscribePrompt.tsx).
  */
 export function Subscribe({ article, className = '' }: { article?: Article; className?: string }) {
-  const [status, setStatus] = useState<Status>('idle')
   const lugar = article ? 'articulo' : 'portada'
-
-  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = e.currentTarget
-    const data = new FormData(form)
-    const field = (name: string) => String(data.get(name) ?? '').trim()
-    // Campo trampa: invisible para personas; si viene lleno es un bot.
-    if (field('web')) {
-      setStatus('sent')
-      return
-    }
-    setStatus('sending')
-    const ok = await subscribeToBlog({
-      email: field('correo'),
-      name: field('nombre'),
-      articulo: article?.title.filter(Boolean).join(' '),
-      articulo_url: article ? `${SERVICES_CONFIG.siteUrl}blog/${article.slug}/` : undefined,
-    })
-    if (ok) {
-      form.reset()
-      track('blog_subscribed', { place: lugar, article: article?.slug })
-    }
-    setStatus(ok ? 'sent' : 'error')
-  }
+  const { status, submit } = useSubscribeForm(lugar, article)
 
   return (
     <section className={`subscribe ${className}`} aria-labelledby={`subscribe-title-${lugar}`}>
