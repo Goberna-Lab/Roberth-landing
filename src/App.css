@@ -149,8 +149,15 @@
   white-space: nowrap;
 }
 
+/* Cubre todo el header para posicionar los enlaces, pero va encima del logo:
+   deja pasar el clic y solo los enlaces lo reciben. */
 .header nav {
   inset: 0;
+  pointer-events: none;
+}
+
+.header nav a {
+  pointer-events: auto;
 }
 
 /* x de NAV es el centro de cada enlace: el li se ajusta al texto y se centra. */
