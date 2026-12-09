@@ -1031,7 +1031,9 @@ export default function App() {
   return (
     <>
       {isMobile ? <MobileApp article={article} /> : desktop}
-      <SubscribePrompt key={article?.slug ?? 'portada'} article={article ?? undefined} />
+      {/* Prefijo propio: sin él choca con la key de ArticlePage (mismo slug, mismo padre) y
+          React deja montada la nota al volver a la landing (logo, BLOG del menú…). */}
+      <SubscribePrompt key={`suscripcion:${article?.slug ?? 'portada'}`} article={article ?? undefined} />
       <QuoteModal />
     </>
   )
