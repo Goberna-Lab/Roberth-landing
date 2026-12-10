@@ -28,6 +28,7 @@ import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
 import { Comments } from './shared/Comments.tsx'
 import { Subscribe } from './shared/Subscribe.tsx'
+import { NewsletterBand } from './shared/NewsletterBand.tsx'
 import { SubscribeMark, SubscribePrompt } from './shared/SubscribePrompt.tsx'
 import { CommentThread } from './shared/CommentThread.tsx'
 import { onArticleLinkClick } from './shared/articleLink.ts'
@@ -982,6 +983,17 @@ function ArticlePage({ article }: { article: Article }) {
                 </p>
               ),
             )}
+            {/* Cierre de la nota (XD blog, Y4863): «Fin del artículo» + compartir. */}
+            <div className="post__end">
+              <p className="post__fin">Fin del artículo</p>
+              <div className="post__share">
+                <div className="post__share-text">
+                  <p className="post__share-title">Comparte este artículo</p>
+                  <p className="post__share-sub">Haz que esta reflexión llegue a más lectores.</p>
+                </div>
+                <ShareMenu article={article} className="share--post" chevron place="fin-articulo" />
+              </div>
+            </div>
             <SubscribeMark />
             <Subscribe article={article} />
             {/* Bravo dice si hay hilo (Contrato 12); si no responde o está apagado, el formulario de siempre. */}
@@ -1012,6 +1024,7 @@ function DesktopApp() {
         <Talks />
         <Blog />
         <Contact />
+        <NewsletterBand />
       </main>
       <Footer />
       <WhatsApp />

@@ -284,6 +284,51 @@
   padding-bottom: 110px;
 }
 
+/* Cierre de la nota (XD blog): «Fin del artículo» en Y4863, línea en Y4897, fila de compartir
+   en Y4914–4962 y la tarjeta de suscripción 41px más abajo (Y5003). */
+.post__end {
+  margin-top: 88px;
+}
+
+.post__fin {
+  font-style: italic;
+  font-size: 12px;
+  line-height: 15px;
+  color: #566171;
+}
+
+.post__share {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 19px;
+  padding-top: 17px;
+  border-top: 1px solid #d8d9da;
+}
+
+.post__share-text {
+  padding-top: 5px;
+}
+
+.post__share-title {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 23px;
+  color: #0c2347;
+}
+
+.post__share-sub {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 17px;
+  color: #566171;
+}
+
+/* `~` y no `+`: entre el cierre y la tarjeta va el marcador de SubscribeMark. */
+.post__end ~ .subscribe {
+  margin-top: 41px;
+}
+
 .post__lead {
   margin-bottom: 30px;
   font-style: italic;

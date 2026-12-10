@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { BLOG, type Article } from '../blog.ts'
+import { track } from '../analytics.ts'
 import './share-menu.css'
 
 const ShareIcon = () => (
@@ -8,6 +9,12 @@ const ShareIcon = () => (
     <circle cx="6" cy="12" r="2.6" />
     <circle cx="18" cy="19" r="2.6" />
     <path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4" />
+  </svg>
+)
+
+const ChevronIcon = () => (
+  <svg className="share__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+    <path d="M5 9l7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
 
@@ -32,7 +39,18 @@ const ICONS = {
  * táctiles) abre el panel "Compartir artículo" con WhatsApp, Facebook, X y
  * copiar enlace. Se cierra con Escape o tocando fuera.
  */
-export function ShareMenu({ article, className = '' }: { article: Article; className?: string }) {
+export function ShareMenu({
+  article,
+  className = '',
+  chevron = false,
+  place = 'tarjeta',
+}: {
+  article: Article
+  className?: string
+  chevron?: boolean
+  /** Desde dónde se comparte, para la medición: `tarjeta` (listado del blog) o `fin-articulo`. */
+  place?: string
+}) {
   const id = useId()
   const root = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState(false)
@@ -67,7 +85,11 @@ export function ShareMenu({ article, className = '' }: { article: Article; class
     },
   ] as const
 
+  // Evento de GA4: qué red se usa y desde dónde. No hace nada si GA no está configurado.
+  const trackShare = (network: string) => track('article_shared', { network, place, article: article.slug })
+
   const copy = async () => {
+    trackShare('copy')
     try {
       await navigator.clipboard.writeText(url)
       setCopied(true)
@@ -88,6 +110,7 @@ export function ShareMenu({ article, className = '' }: { article: Article; class
       <button type="button" className="share__btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
         <ShareIcon />
         {BLOG.share}
+        {chevron && <ChevronIcon />}
       </button>
       <div id={id} className="share__panel" role="group" aria-label="Compartir artículo" hidden={!open}>
         <div className="share__card">
@@ -95,7 +118,10 @@ export function ShareMenu({ article, className = '' }: { article: Article; class
           <ul className="share__list">
             {links.map((link) => (
               <li key={link.key}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={() => {
+                    trackShare(link.key)
+                    setOpen(false)
+                  }}>
                   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     {ICONS[link.key]}
                   </svg>
