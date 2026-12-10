@@ -1,0 +1,239 @@
+/* Franja «Newsletter» de la portada. Medidas del XD (pantalla 1, sección en Y9150):
+   los `top`/`left` son la posición del diseño menos el origen de la sección. */
+
+.nlb {
+  height: 276px;
+  background: #fff;
+}
+
+.nlb__inner {
+  position: relative;
+  width: 1920px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.nlb__inner > * {
+  position: absolute;
+}
+
+.nlb__dash {
+  left: 384px;
+  top: 62px;
+  width: 34px;
+  height: 2px;
+  background: #9a783d;
+}
+
+.nlb__eyebrow {
+  left: 438px;
+  top: 56px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 15px;
+  letter-spacing: 2px;
+  color: #9a783d;
+}
+
+.nlb__title {
+  left: 384px;
+  top: 84px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 39px;
+  color: var(--navy-800);
+  white-space: nowrap;
+}
+
+.nlb__text {
+  left: 384px;
+  top: 176px;
+  width: 340px;
+  font-size: 16px;
+  line-height: 20px;
+  color: #4a4f53;
+}
+
+/* Columna del formulario: X947 del diseño. Sus hijos van en absoluto dentro de ella. */
+.nlb__form {
+  left: 947px;
+  top: 0;
+  width: 444px;
+  height: 100%;
+}
+
+.nlb__form > *,
+.nlb__thanks {
+  position: absolute;
+}
+
+.nlb__label {
+  left: 0;
+  top: 75px;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 16px;
+  color: #17263d;
+}
+
+.nlb__field {
+  left: 0;
+  top: 101px;
+  width: 292px;
+  height: 51px;
+  border: 1px solid #aeb6c1;
+  border-radius: 3px;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.nlb__field:hover {
+  border-color: #8f99a6;
+}
+
+.nlb__field:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgb(169 128 60 / 0.18);
+}
+
+.nlb__mail {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #566171;
+  pointer-events: none;
+}
+
+.nlb__field input {
+  width: 100%;
+  height: 100%;
+  padding: 0 14px 0 45px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--navy-800);
+  outline: none;
+}
+
+.nlb__field input::placeholder {
+  color: #566171;
+}
+
+.nlb__field:has(:user-invalid) {
+  border-color: #c0392b;
+}
+
+.nlb__submit {
+  left: 300px;
+  top: 101px;
+  width: 144px;
+  height: 51px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--navy-800);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
+}
+
+.nlb__submit:hover {
+  background: var(--gold);
+}
+
+.nlb__submit:active {
+  transform: translateY(1px);
+}
+
+.nlb__submit:focus-visible,
+.nlb__consent input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.nlb__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.nlb__trap {
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Hueco de la primera nota del XD (Y9320). */
+.nlb__consent {
+  left: 0;
+  top: 168px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 15px;
+  color: #566171;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nlb__consent input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--navy-800);
+}
+
+/* Segunda nota del XD (Y9343). */
+.nlb__note {
+  left: 0;
+  top: 193px;
+  font-size: 12px;
+  line-height: 15px;
+  color: #566171;
+  white-space: nowrap;
+}
+
+.nlb__note--error {
+  color: #c0392b;
+}
+
+.nlb__thanks {
+  left: 947px;
+  top: 96px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nlb__check {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(169 128 60 / 0.14);
+  color: var(--gold);
+}
+
+.nlb__thanks-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--navy-800);
+}
+
+.nlb__thanks-text {
+  margin-top: 2px;
+  font-size: 14px;
+  color: #566171;
+}

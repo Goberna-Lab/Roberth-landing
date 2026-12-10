@@ -114,3 +114,43 @@
     animation: none;
   }
 }
+
+/* Botón «Compartir» del final de la nota (XD blog, Componente 89): 164×48, borde navy,
+   icono + texto + chevron. El panel se abre alineado a su borde derecho. */
+.share--post .share__btn {
+  justify-content: center;
+  gap: 10px;
+  width: 164px;
+  height: 48px;
+  border: 1px solid #0c2347;
+  border-radius: 3px;
+  background: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 17px;
+  color: #0c2347;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.share--post .share__btn:hover,
+.share--post.is-open .share__btn {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.share--post .share__chevron {
+  transition: transform 0.2s;
+}
+
+.share--post.is-open .share__chevron {
+  transform: rotate(180deg);
+}
+
+.share--post .share__panel {
+  left: auto;
+  right: 0;
+  transform: none;
+}

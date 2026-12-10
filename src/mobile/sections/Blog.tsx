@@ -116,6 +116,14 @@ export function Article({ article }: { article: ArticleData }) {
             </p>
           ),
         )}
+        <div className="m-post__end">
+          <p className="m-post__fin">Fin del artículo</p>
+          <div className="m-post__share">
+            <p className="m-post__share-title">Comparte este artículo</p>
+            <p className="m-post__share-sub">Haz que esta reflexión llegue a más lectores.</p>
+            <ShareMenu article={article} className="share--post" chevron place="fin-articulo" />
+          </div>
+        </div>
         <SubscribeMark />
         <Subscribe article={article} className="subscribe--mobile" />
         {hilo === 'no' && <Comments article={article} className="comments--mobile" />}

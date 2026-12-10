@@ -284,3 +284,62 @@
   border-left: 3px solid var(--gold);
   font-style: italic;
 }
+
+/* Cierre de la nota en el teléfono: «Fin del artículo» + compartir. El XD no trae diseño mobile;
+   es el bloque de escritorio apilado, con el botón a todo el ancho y el panel de 4 columnas. */
+.m-post__end {
+  margin-top: 40px;
+}
+
+.m-post__fin {
+  font-style: italic;
+  font-size: 13px;
+  line-height: 16px;
+  color: #566171;
+}
+
+.m-post__share {
+  margin-top: 16px;
+  padding-top: 18px;
+  border-top: 1px solid #d8d9da;
+}
+
+.m-post__share-title {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 22px;
+  color: #0c2347;
+}
+
+.m-post__share-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #566171;
+}
+
+.m-post__share .share {
+  margin-top: 16px;
+}
+
+.m-app .m-post__share .share__btn {
+  width: 100%;
+}
+
+.m-app .m-post__share .share__panel {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+
+.m-app .m-post__share .share__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.m-app .m-post__share .share__list a,
+.m-app .m-post__share .share__list button {
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: 12px;
+}
