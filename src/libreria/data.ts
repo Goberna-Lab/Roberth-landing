@@ -1,0 +1,461 @@
+/**
+ * Contenido de la librería (Goberna Editorial), según el XD "GOBERNA-EDITORIAL".
+ * Precios y textos tal como figuran en el diseño. Las imágenes viven en public/libreria/.
+ */
+import { WHATSAPP_URL } from '../data.ts'
+
+export const img = (name: string) => `${import.meta.env.BASE_URL}libreria/${name}.webp`
+const repoImg = (name: string) => `${import.meta.env.BASE_URL}img/${name}.webp`
+
+/** Ruta base de la librería dentro del sitio. */
+export const LIBRERIA_BASE = '/libreria/'
+export const bookHref = (slug: string, format?: Format) =>
+  `${LIBRERIA_BASE}${slug}/${format && format !== 'fisico' ? `?formato=${format}` : ''}`
+export const COLECCION_HREF = `${LIBRERIA_BASE}coleccion/`
+
+export const whatsapp = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
+
+export type Format = 'fisico' | 'audio' | 'ebook'
+export const FORMAT_LABEL: Record<Format, string> = { fisico: 'Libro físico', audio: 'Audiolibro', ebook: 'E-book' }
+export const FORMAT_SHORT: Record<Format, string> = { fisico: 'Físico', audio: 'Audiolibro', ebook: 'E-book' }
+
+export const CATEGORIES = [
+  'Inteligencia y seguridad',
+  'Comunicación y liderazgo',
+  'Estrategia y consultoría',
+  'Derecho y gobernabilidad',
+  'Pensamiento y teoría',
+] as const
+export type Category = (typeof CATEGORIES)[number]
+
+export type GalleryImage = { src: string; label: string }
+export type Spec = [string, string]
+
+export type Book = {
+  slug: string
+  title: string
+  subtitle?: string
+  /** título en la bolsa y en el buscador, cuando difiere */
+  shortTitle?: string
+  category: Category
+  edition: string
+  description: string
+  /** texto para el formato físico ("Conoce el libro") */
+  printInfo?: string
+  /** texto para el e-book */
+  ebookInfo?: string
+  specs: Spec[]
+  contents: string[]
+  formats: Format[]
+  /** precio del libro físico en Goberna (US$); null = por confirmar */
+  price: number | null
+  /** el mismo libro en Amazon (enlace y precio referencial) */
+  amazon?: { url: string; price?: number }
+  kindle?: { url: string; price: number }
+  audio?: { cover: string; url: string; platform: 'Audible' | 'Amazon' }
+  /** portada plana para las tarjetas del catálogo */
+  card: string
+  /** portada en 3D (destacados, lecturas complementarias) */
+  cover3d: string
+  gallery: GalleryImage[]
+  badge?: string
+}
+
+const AMZ = 'https://www.amazon.com/-/es/dp/'
+const AUTOR = 'Roberto Bazán Ferrer'
+const specs = (edicion: string, anio: string, paginas: string, medidas: string, isbn: string, materia: string): Spec[] => [
+  ['Autor', AUTOR],
+  ['Edición', edicion],
+  ['Año de publicación', anio],
+  ['Páginas', paginas],
+  ['Medidas', medidas],
+  ['Encuadernación', 'Tapa dura'],
+  ['Idioma', 'Español'],
+  ['ISBN-13', isbn],
+  ['Editorial', 'Goberna Analitics S.A.C.'],
+  ['Materia', materia],
+]
+
+export const BOOKS: Book[] = [
+  {
+    slug: 'manual-de-inteligencia-y-contrainteligencia',
+    title: 'Manual de inteligencia y contrainteligencia',
+    subtitle: 'Aplicado a elecciones, gobierno e industria.',
+    shortTitle: 'Inteligencia y contrainteligencia',
+    category: 'Inteligencia y seguridad',
+    edition: 'Segunda edición · Goberna Editorial',
+    description:
+      'Una obra especializada en inteligencia y contrainteligencia aplicada a elecciones, gobierno e industria. Explica cómo recopilar, procesar y analizar información estratégica para anticipar escenarios, proteger organizaciones y respaldar la toma de decisiones. Esta segunda edición incorpora casos históricos, preguntas estratégicas y contenidos sobre diferentes disciplinas de inteligencia.',
+    printInfo:
+      'La guía teórico-práctica definitiva para dominar la toma de decisiones estratégicas en entornos políticos, electorales, gubernamentales, militares y empresariales.',
+    ebookInfo:
+      'Domina las disciplinas clave del escenario actual —HUMINT, COMINT, OSINT, CYBINT y SOCMINT— y aprende a anticipar amenazas, proteger activos críticos y obtener ventaja competitiva mediante información procesable.',
+    specs: specs('Segunda edición', '2025', '328', '14,8 × 21 cm', '978-612-48850-5-1', 'Ciencias sociales'),
+    contents: [
+      'Fundamentos de inteligencia y contrainteligencia.',
+      'Doctrina y manuales de inteligencia.',
+      'Servicios de inteligencia en el mundo.',
+      'Ciclo de inteligencia.',
+      'Inteligencia de fuentes humanas (HUMINT).',
+      'Inteligencia de comunicaciones (COMINT).',
+      'Inteligencia de fuentes abiertas (OSINT).',
+      'Inteligencia cibernética (CYBINT).',
+      'Inteligencia de redes sociales (SOCMINT).',
+      'Operaciones clandestinas.',
+    ],
+    formats: ['fisico', 'ebook', 'audio'],
+    price: 35,
+    amazon: { url: AMZ + '6124885050' },
+    kindle: { url: AMZ + 'B0FDZNVYMR', price: 9.9 },
+    audio: { cover: img('audio-inteligencia'), url: AMZ + 'B0F4DK5ZWG', platform: 'Amazon' },
+    card: img('card-inteligencia'),
+    cover3d: img('portada-inteligencia'),
+    gallery: [
+      { src: img('portada-inteligencia'), label: 'Portada' },
+      { src: img('contraportada-inteligencia'), label: 'Contraportada' },
+      { src: img('lomo-inteligencia'), label: 'Lomo' },
+      { src: img('interior-inteligencia'), label: 'Interior' },
+    ],
+  },
+  {
+    slug: 'el-poder-de-la-oratoria-e-imagen-politica',
+    title: 'El poder de la oratoria e imagen política',
+    category: 'Comunicación y liderazgo',
+    edition: 'Segunda edición · Goberna Editorial',
+    description:
+      'Una guía especializada para la formación integral de candidatos políticos. Aborda el desarrollo del carácter, la comunicación persuasiva, la construcción del mensaje y la proyección de una imagen política sólida. Reúne herramientas para fortalecer la presencia del candidato, conectar con la opinión pública y comunicar con autoridad durante una campaña electoral.',
+    printInfo:
+      'A lo largo de sus páginas, aprenderás cómo convertir tu voz en espada y tu imagen en escudo, dominando el arte de influir desde el estrado, en medios y en cada interacción pública.',
+    ebookInfo:
+      'Más que un manual técnico, este libro se presenta como una hoja de ruta para el nuevo príncipe del siglo XXI: un líder que no solo necesita carisma, sino dominio emocional, discurso poderoso e imagen coherente.',
+    specs: specs('Segunda edición', '2025', '308', '14,8 × 21 cm', '978-612-48850-6-8', 'Ciencia política'),
+    contents: [
+      '¿Cómo formar a un político?',
+      'Investigación de la opinión pública.',
+      'Construcción del mensaje político.',
+      'Imagen política y storytelling.',
+      'Oratoria, persuasión y debate.',
+      'Fotografía para campañas electorales.',
+      'Spot político para campañas electorales.',
+    ],
+    formats: ['fisico', 'ebook', 'audio'],
+    price: 34.9,
+    amazon: { url: AMZ + '6124885069' },
+    kindle: { url: AMZ + 'B0FJZ38S3M', price: 9.9 },
+    audio: {
+      cover: img('audio-oratoria-mini'),
+      url: 'https://www.audible.com/es_US/pd/El-Poder-de-la-Oratoria-e-Imagen-Politica-II-Edicion-Audiolibro/B0FQJVQHZM',
+      platform: 'Audible',
+    },
+    card: img('card-oratoria'),
+    cover3d: img('3d-oratoria'),
+    gallery: [{ src: img('card-oratoria'), label: 'Portada' }],
+  },
+  {
+    slug: 'war-room-en-campanas-electorales',
+    title: 'War Room en campañas electorales',
+    category: 'Estrategia y consultoría',
+    edition: 'Edición especial · Goberna Editorial',
+    description:
+      'Analiza, organiza y ejecuta un Cuarto de Guerra o War Room dentro de una campaña electoral. Conoce cómo los estrategas y comandantes militares toman decisiones estratégicas para decisiones cruciales. Comprende el funcionamiento de un centro de mando y dirección que permite monitorear y coordinar las acciones de una campaña política ganadora.',
+    specs: specs('Especial', '2021', '250', '15 × 21 cm', '978-612-48075-6-5', 'Ciencia política'),
+    contents: [
+      'Fundamentos teóricos del War Room.',
+      'Creadores y evolución histórica.',
+      'War Room bajo el enfoque de Goberna.',
+      'Composición del War Room.',
+      'Utilidad y funciones.',
+      'Comando de campaña.',
+      'Dinámica operativa.',
+      'Beneficios del War Room.',
+      'Análisis de casos.',
+      'Elaboración de un War Room paso a paso.',
+    ],
+    formats: ['fisico', 'ebook'],
+    price: 29.99,
+    amazon: { url: AMZ + '6124807564', price: 21.8 },
+    kindle: { url: AMZ + 'B0BSMPFN3B', price: 9.9 },
+    card: img('3d-war-room'),
+    cover3d: img('3d-war-room'),
+    gallery: [{ src: img('3d-war-room'), label: 'Portada' }],
+  },
+  {
+    slug: 'guerra-electoral-el-poder-en-las-sombras',
+    title: 'Guerra electoral: el poder en las sombras',
+    category: 'Estrategia y consultoría',
+    edition: 'Segunda edición · Goberna Editorial',
+    description:
+      'Sumérgete en la inteligencia y contrainteligencia dentro de las campañas electorales y del poder político. Adquiere las herramientas y tácticas que te permitirán comprender este campo de batalla, donde aprenderás a anticipar movimientos de adversarios, identificar amenazas y responder ante campañas negativas. Con perspectivas militares, sociales y políticas que fortalecerán la capacidad estratégica de partidos, candidatos y operadores.',
+    specs: specs('Segunda edición', '2022', '320', '15 × 21 cm', '978-612-48850-1-3', 'Ciencia política'),
+    contents: [
+      'Metodología en campaña electoral y gobierno.',
+      'Inteligencia y contrainteligencia.',
+      'Operaciones psicológicas.',
+      'Espionaje y contraespionaje electoral.',
+      'Ciberinteligencia y ciberespionaje.',
+      'Fake news y desinformación.',
+      'Detección de campañas negativas y sucias.',
+      'Defensa frente a campañas negativas, fake news y trolls.',
+      'Lawfare y ataque jurídico a políticos.',
+    ],
+    formats: ['fisico'],
+    price: 29.99,
+    amazon: { url: AMZ + '6124885018', price: 29.99 },
+    card: img('card-guerra-electoral'),
+    cover3d: img('card-guerra-electoral'),
+    gallery: [{ src: img('card-guerra-electoral'), label: 'Portada' }],
+  },
+  {
+    slug: 'lawfare-guerra-juridica-en-la-politica',
+    title: 'Lawfare: guerra jurídica en la política',
+    shortTitle: 'Lawfare: Guerra jurídica en la política',
+    category: 'Derecho y gobernabilidad',
+    edition: 'Edición especial · Goberna Editorial',
+    description:
+      'Emplea tu arsenal de tácticas a través del Lawfare como estrategia de confrontación política y jurídica. Comprende cómo el uso estratégico de mecanismos legales puede convertirse en una herramienta de presión capaz de destruir una candidatura o un gobierno. Analiza casos y desarrolla mecanismos de defensa de forma efectiva.',
+    specs: specs('Especial', '2022', '250', '15 × 21 cm', '978-612-48850-0-6', 'Ciencia política'),
+    contents: [
+      '¿Qué es el Lawfare?',
+      'Aspectos fundamentales del Lawfare.',
+      'Forma operativa.',
+      'Dimensiones del Lawfare.',
+      'Objetivos del Lawfare.',
+      '¿Cómo luchar contra el Lawfare?',
+      'Análisis de casos.',
+      'Dinámica aplicada.',
+    ],
+    formats: ['fisico'],
+    price: 29.99,
+    amazon: { url: AMZ + '612488500X', price: 21.76 },
+    card: img('card-lawfare'),
+    cover3d: img('3d-lawfare'),
+    gallery: [{ src: img('card-lawfare'), label: 'Portada' }],
+  },
+  {
+    slug: 'maquina-electoral',
+    title: 'Máquina electoral',
+    subtitle: 'Aprenda a ganar elecciones.',
+    category: 'Estrategia y consultoría',
+    edition: 'Primera edición · Goberna Editorial',
+    description:
+      'Encuentra las herramientas que necesita un partido político que busca competir, conquistar y conservar el poder. Fortalece tu máquina de influencia electoral con un enfoque estratégico y operativo, aborda la transformación de los partidos políticos en estructuras organizadas, inteligentes y eficientes. Conseguirás la metodología necesaria para ejecutar verdaderas máquinas de crear poder.',
+    specs: specs('Primera edición', '2021', '300', '15 × 21 cm', '978-612-48075-5-8', 'Ciencia política'),
+    contents: [
+      'Fundamentos teóricos de la máquina electoral.',
+      'Estrategia y táctica política.',
+      'War Room y herramientas electorales.',
+      'Narrativa política.',
+      'Activismo político y tribus digitales.',
+      'Campaña territorial.',
+      'Oratoria política y psicología.',
+      'Liderazgo y construcción del candidato.',
+      'Mentoring político.',
+      'Operaciones psicológicas.',
+      'Espionaje político y campañas negras.',
+      'Lawfare.',
+    ],
+    formats: ['fisico', 'ebook'],
+    price: 29.99,
+    amazon: { url: AMZ + '6124807556', price: 26.63 },
+    kindle: { url: AMZ + 'B09P9SSX62', price: 9.99 },
+    card: repoImg('libro-maquina-electoral'),
+    cover3d: repoImg('libro-maquina-electoral'),
+    gallery: [{ src: repoImg('libro-maquina-electoral'), label: 'Portada' }],
+  },
+  {
+    slug: 'manual-del-consultor-politico',
+    title: 'Manual del consultor político',
+    subtitle: 'Herramientas para estrategias y jefes de campaña.',
+    category: 'Estrategia y consultoría',
+    edition: 'Tercera edición · Goberna Editorial',
+    description:
+      'Ejecuta campañas electorales ganadoras. Usa la inteligencia política a tu favor. Anticipa movimientos, planifica, organiza y ejecuta campañas electorales, integrando marketing político, inteligencia, comunicación, liderazgo y estrategia. Con estas herramientas, aprenderás el uso de tres factores que marcan la diferencia en una campaña política: dinero, convicción y estrategia.',
+    specs: specs('Tercera edición', '2024', '347', '14,8 × 21 cm', '978-612-48850-3-7', 'Ciencias sociales'),
+    contents: [
+      'Marketing político.',
+      'Principios de una campaña electoral.',
+      'Organización de campañas electorales.',
+      'Comunicación política.',
+      'Marketing político de guerrilla.',
+      'Activismo y ciberactivismo político.',
+      'Lawfare.',
+      'Inteligencia para campañas electorales.',
+    ],
+    formats: ['fisico'],
+    price: 29.99,
+    amazon: { url: AMZ + '6124807521', price: 22.79 },
+    card: img('3d-consultor'),
+    cover3d: img('3d-consultor'),
+    gallery: [{ src: img('3d-consultor'), label: 'Portada' }],
+  },
+  {
+    slug: 'la-orden-del-susurro',
+    title: 'La Orden del Susurro',
+    subtitle: 'Las técnicas prohibidas de la hermandad que domina la mente humana.',
+    category: 'Pensamiento y teoría',
+    edition: 'Preventa · R. J. Bazán Ferrer',
+    description:
+      'Una obra sobre las técnicas de influencia en la mente humana. Presenta la historia de una hermandad que, durante siglos, ha custodiado siete puertas relacionadas con los deseos, temores y creencias de la humanidad. Una lectura dirigida a quienes sienten curiosidad por la mente humana, la influencia y los mecanismos que intervienen en la percepción y el comportamiento.',
+    specs: [
+      ['Autor', 'R. J. Bazán Ferrer'],
+      ['Formato', 'Libro impreso'],
+      ['Encuadernación', 'Tapa dura'],
+      ['Páginas', 'Pendiente de registro'],
+      ['Medidas', 'Pendiente de registro'],
+      ['ISBN', 'Pendiente de registro'],
+    ],
+    contents: [],
+    formats: ['fisico'],
+    price: 20,
+    card: img('3d-orden-susurro'),
+    cover3d: img('3d-orden-susurro'),
+    gallery: [{ src: img('3d-orden-susurro'), label: 'Portada' }],
+    badge: 'Preventa',
+  },
+  {
+    slug: 'psyops-ii-edicion',
+    title: 'PSYOPS · II edición',
+    subtitle: 'Manual de operaciones psicológicas y psicosociales.',
+    category: 'Inteligencia y seguridad',
+    edition: 'Nueva edición · Goberna Editorial',
+    description: 'La nueva edición del manual de operaciones psicológicas y psicosociales. Explora la publicación y su disponibilidad.',
+    specs: [['Autor', AUTOR], ['Edición', 'Segunda edición']],
+    contents: [],
+    formats: ['fisico'],
+    price: null,
+    card: img('3d-psyops'),
+    cover3d: img('3d-psyops'),
+    gallery: [{ src: img('3d-psyops'), label: 'Portada' }],
+    badge: 'Nueva edición',
+  },
+]
+
+export const findBook = (slug: string) => BOOKS.find((b) => b.slug === slug)
+
+export const money = (n: number) => `US$ ${n.toFixed(2)}`
+export const priceLabel = (b: Book) => (b.price === null ? 'Precio por confirmar' : money(b.price))
+
+/** Costos de envío (pestaña Entrega). */
+export const SHIPPING = [
+  { country: 'Perú', options: ['Olva o Shalom (costo máximo S/ 12.00)', 'Delivery en Lima (zonas cercanas a la oficina)'] },
+  { country: 'México', options: ['Envío solo por DHL'] },
+  { country: 'Bolivia', options: ['Envío solo por UPS'] },
+  { country: 'Ecuador', options: ['Envío solo por Servientrega'] },
+]
+
+/** Destacados de "Próximas lecturas". */
+export const UPCOMING = [
+  { tag: 'Preventa', slug: 'la-orden-del-susurro', text: 'Descubre la nueva obra de R. J. Bazan.' },
+  { tag: 'Nueva edición', slug: 'psyops-ii-edicion', text: 'Explora la publicación y su disponibilidad.' },
+]
+
+/** Lecturas complementarias de la ficha (por afinidad temática). */
+export const related = (slug: string) => BOOKS.filter((b) => b.slug !== slug && b.price !== null && b.slug !== 'la-orden-del-susurro').slice(0, 4)
+
+export const AUTHOR = {
+  name: 'R.J. Bazán',
+  // Textos del XD para la banda del autor (caben en la composición del diseño).
+  role: 'Politólogo, abogado y estratega. Fundador y CEO de Grupo Goberna.',
+  bio: 'Grupo Goberna lidera procesos de consultoría política, inteligencia estratégica y tecnología para gobiernos y campañas electorales, con presencia en Lima, Guayaquil, Santa Cruz, Ciudad de México y Miami.',
+  bioLong: [
+    'R. J. Bazán es consultor político estratega, socio fundador del Grupo Goberna y actual CEO. Abogado por la Universidad de Lima, licenciado en Ciencia Política por la Universidad Nacional Mayor de San Marcos y magíster en Inteligencia Estratégica por el CAEN, lleva quince años diseñando y ejecutando estrategias que han marcado campañas y gobiernos en Latinoamérica.',
+    'Su carrera la desarrolla como escritor y conferencista en materia de tecnología, inteligencia y operaciones psicológicas, y Lawfare. Durante el último lustro ha formado —cara a cara y en aulas magistrales— a candidatos, secretarios de Estado y altos funcionarios públicos, inculcándoles un liderazgo heroico asentado en la disciplina estoica: primero dominarse a sí mismos para después dominar la escena política.',
+    'Autor de más de cinco libros sobre estrategia e inteligencia, combina su pericia en StratPol con operaciones psicológicas de precisión, siempre orientadas a crear poder político duradero y auténtico. Hoy dirige la Escuela de Inteligencia & Estrategia de Goberna, donde su misión es transformar vocación y carácter en autoridad que transforma realidades, sin rodeos y con resultados medibles.',
+  ],
+  photo: img('autor'),
+  href: '/#roberth',
+  points: [
+    { icon: 'briefcase', title: 'Trayectoria profesional', text: 'Ha asesorado a presidentes de la República y líderes de alto nivel en toda Hispanoamérica.' },
+    { icon: 'people', title: 'Conferencista y autor', text: 'Conferencista internacional y autor de diversos libros especializados en estrategia, guerra electoral e inteligencia.' },
+    { icon: 'cap', title: 'Obra Literaria', text: 'Desarrolla una obra literaria donde explora el poder, el liderazgo y la condición humana desde su experiencia directa en los círculos de decisión.' },
+  ],
+} as const
+
+export const HERO_SLIDES = [
+  {
+    eyebrow: 'El autor',
+    title: 'R. J. Bazan',
+    text: 'Politólogo, abogado y estratega. Fundador y CEO de Grupo Goberna. Ha asesorado a presidentes y líderes de alto nivel en toda Hispanoamérica.',
+    cta: 'Conoce su trayectoria →',
+    href: '/#roberth',
+    image: img('hero-autor'),
+  },
+  {
+    eyebrow: 'Preventa',
+    title: 'La Orden del Susurro',
+    text: 'Las técnicas prohibidas de la hermandad que domina la mente humana. La nueva obra de R. J. Bazan.',
+    cta: 'Conocer obra →',
+    href: bookHref('la-orden-del-susurro'),
+    image: img('hero-autor'),
+  },
+  {
+    eyebrow: 'Audiolibros',
+    title: 'El conocimiento también se escucha',
+    text: 'Descubre los audiolibros y sus opciones de acceso gratuito en Audible y Spotify.',
+    cta: 'Elegir mi audiolibro →',
+    href: bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio'),
+    image: img('hero-autor'),
+  },
+  {
+    eyebrow: 'Nueva edición',
+    title: 'PSYOPS · II edición',
+    text: 'La nueva edición del manual de operaciones psicológicas y psicosociales. Explora la publicación y su disponibilidad.',
+    cta: 'Conocer obra →',
+    href: bookHref('psyops-ii-edicion'),
+    image: img('hero-autor'),
+  },
+  {
+    eyebrow: 'Tu colección',
+    title: 'Construye tu biblioteca estratégica',
+    text: 'Elige la cantidad de libros y personaliza tu colección de Goberna Editorial.',
+    cta: 'Crear mi colección →',
+    href: COLECCION_HREF,
+    image: img('hero-autor'),
+  },
+]
+
+const GOBERNA = 'https://grupogoberna.com/'
+
+export const NAV = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Escuela', href: GOBERNA },
+  { label: 'Editorial', href: LIBRERIA_BASE, active: true },
+  { label: 'Goberna Reports', href: GOBERNA },
+  { label: 'Mi campus', href: GOBERNA },
+]
+
+export const FOOTER = [
+  {
+    title: 'Explorar',
+    links: [
+      { label: 'Catálogo', href: `${LIBRERIA_BASE}#libros` },
+      { label: 'Colecciones', href: COLECCION_HREF },
+      { label: 'Audiolibros', href: bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio') },
+    ],
+  },
+  {
+    title: 'Atención',
+    links: [
+      { label: 'Envíos y entregas', href: whatsapp('Hola, quiero consultar costos y plazos de envío de Goberna Editorial.') },
+      { label: 'Cambios y devoluciones', href: whatsapp('Hola, quiero consultar sobre cambios y devoluciones de Goberna Editorial.') },
+      { label: 'Preguntas frecuentes', href: whatsapp('Hola, tengo una consulta sobre Goberna Editorial.') },
+    ],
+  },
+  {
+    title: 'Goberna',
+    links: [
+      { label: 'Sobre el autor', href: '/#roberth' },
+      { label: 'Escuela Goberna', href: GOBERNA },
+      { label: 'Contacto', href: '/#conversemos' },
+    ],
+  },
+]
+
+export const COURSE = {
+  eyebrow: 'Del libro al aula',
+  title: 'Lleva tu conocimiento más allá.',
+  text: 'Complementa tu lectura con formación especializada en inteligencia y análisis.',
+  cta: 'Conocer programa',
+  href: GOBERNA,
+  image: img('laptop-consultor'),
+}
