@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/montserrat/500.css'
 import '@fontsource/montserrat/600.css'
@@ -14,12 +14,20 @@ import { initDesignScale } from './scale.ts'
 import { loadBravoArticles } from './bravo.ts'
 import { initAnalytics } from './analytics.ts'
 
-initDesignScale()
 initAnalytics()
-void loadBravoArticles()
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const mount = (Root: ComponentType) =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Root />
+    </StrictMode>,
+  )
+
+// /libreria/… es la tienda de Goberna Editorial: página aparte, sin el lienzo escalado de la landing.
+if (/^\/libreria(\/|$)/.test(location.pathname)) {
+  void import('./libreria/Libreria.tsx').then((m) => mount(m.default))
+} else {
+  initDesignScale()
+  void loadBravoArticles()
+  mount(App)
+}

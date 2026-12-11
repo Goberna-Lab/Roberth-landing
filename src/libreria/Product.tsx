@@ -1,0 +1,274 @@
+import { useState } from 'react'
+import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, whatsapp, type Book, type Format } from './data.ts'
+import { cart, toggleSaved, useSaved } from './cart.ts'
+import { Link } from './Layout.tsx'
+import { Chevron, External, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
+
+export function FormatTags({ book }: { book: Book }) {
+  return (
+    <ul className="lb-formats">
+      {book.formats.map((f) => {
+        const Icon = FORMAT_ICON[f]
+        return (
+          <li key={f}>
+            <Icon size={14} />
+            {FORMAT_SHORT[f]}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+export function Price({ book, big }: { book: Book; big?: boolean }) {
+  return (
+    <div className={`lb-price${big ? ' lb-price--big' : ''}`}>
+      <strong>{priceLabel(book)}</strong>
+    </div>
+  )
+}
+
+export function ShareButton({ book }: { book: Book }) {
+  const [copied, setCopied] = useState(false)
+  const share = async () => {
+    const url = new URL(bookHref(book.slug), location.origin).href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: book.title, url })
+      } catch {
+        /* cancelado */
+      }
+      return
+    }
+    await navigator.clipboard?.writeText(url)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
+  return (
+    <button type="button" onClick={share}>
+      <Share />
+      {copied ? 'Enlace copiado' : 'Compartir'}
+    </button>
+  )
+}
+
+export function SaveShare({ book, extra }: { book: Book; extra?: React.ReactNode }) {
+  const saved = useSaved().includes(book.slug)
+  const [copied, setCopied] = useState(false)
+  const share = async () => {
+    const url = new URL(bookHref(book.slug), location.origin).href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: book.title, url })
+      } catch {
+        /* cancelado */
+      }
+      return
+    }
+    await navigator.clipboard?.writeText(url)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
+  return (
+    <div className="lb-saveshare">
+      <button type="button" onClick={() => toggleSaved(book.slug)} aria-pressed={saved}>
+        <Heart filled={saved} />
+        {saved ? 'Guardado' : 'Guardar'}
+      </button>
+      <button type="button" onClick={share}>
+        <Share />
+        {copied ? 'Enlace copiado' : 'Compartir'}
+      </button>
+      {extra}
+    </div>
+  )
+}
+
+export function FormatPicker({ book, format, onChange }: { book: Book; format: Format; onChange: (f: Format) => void }) {
+  const all: Format[] = ['fisico', 'audio', 'ebook']
+  return (
+    <fieldset className="lb-picker">
+      <legend>Selecciona el formato</legend>
+      <div>
+        {all.map((f) => {
+          const available = book.formats.includes(f)
+          return (
+            <button
+              key={f}
+              type="button"
+              className={f === format ? 'is-active' : undefined}
+              aria-pressed={f === format}
+              disabled={!available}
+              title={available ? undefined : 'No disponible en este formato'}
+              onClick={() => onChange(f)}
+            >
+              {FORMAT_LABEL[f]}
+            </button>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
+
+export function AuthorLine() {
+  return (
+    <div className="lb-authorline">
+      <img src={img('autor')} alt="" width={40} height={40} />
+      <div>
+        <strong>R.J. Bazan</strong>
+        <span>Autor - Fundador y CEO de Grupo Goberna</span>
+      </div>
+    </div>
+  )
+}
+
+/** Imagen principal + miniaturas (portada, contraportada, lomo, interior). */
+export function Gallery({ book, format, compact }: { book: Book; format: Format; compact?: boolean }) {
+  const [i, setI] = useState(0)
+  const saved = useSaved().includes(book.slug)
+  const audio = format === 'audio' && book.audio
+  const main = audio ? book.audio!.cover : book.gallery[Math.min(i, book.gallery.length - 1)].src
+  return (
+    <div className="lb-gallery">
+      <div className="lb-gallery__main">
+        {audio && <span className="lb-chip lb-chip--green">Gratuito</span>}
+        {!audio && book.badge && <span className="lb-chip lb-chip--navy">{book.badge}</span>}
+        <button type="button" className="lb-gallery__fav" aria-label={saved ? 'Quitar de guardados' : 'Guardar'} aria-pressed={saved} onClick={() => toggleSaved(book.slug)}>
+          <Heart size={18} filled={saved} />
+        </button>
+        <img
+          src={main}
+          alt={`Portada de ${book.title}`}
+          onLoad={(e) => {
+            // No agrandar imágenes chicas más allá de su tamaño real.
+            const el = e.currentTarget
+            el.style.maxWidth = `${el.naturalWidth}px`
+            el.style.maxHeight = `${el.naturalHeight}px`
+          }}
+        />
+        <span className="lb-gallery__ref">Imagen referencial</span>
+      </div>
+      {compact ? null : audio ? (
+        <p className="lb-gallery__audio">
+          <Headphones /> Formato audio · Escucha en plataformas externas
+        </p>
+      ) : (
+        book.gallery.length > 1 && (
+          <div className="lb-gallery__thumbs">
+            {book.gallery.map((g, k) => (
+              <button key={g.label} type="button" className={k === i ? 'is-active' : undefined} aria-pressed={k === i} onClick={() => setI(k)}>
+                <img src={g.src} alt="" />
+                <span>{g.label}</span>
+              </button>
+            ))}
+          </div>
+        )
+      )}
+    </div>
+  )
+}
+
+/**
+ * Bloque de compra según el formato:
+ *  - físico: precio Goberna, cantidad (en la ficha), añadir a la bolsa; y el enlace de Amazon
+ *  - audiolibro: acceso gratuito en Audible / Amazon
+ *  - e-book: Kindle
+ */
+export function BuyBox({ book, format, mode }: { book: Book; format: Format; mode: 'page' | 'inline' }) {
+  const [qty, setQty] = useState(1)
+
+  if (format === 'audio' && book.audio) {
+    return (
+      <div className="lb-buy">
+        <p className="lb-buy__free">Acceso gratuito disponible</p>
+        <p className="lb-buy__hint">Escúchalo gratis en {book.audio.platform === 'Audible' ? 'Audible' : 'Audible (Amazon)'}. Consulta las condiciones de acceso en la plataforma.</p>
+        <a className="lb-btn lb-btn--green lb-btn--block" href={book.audio.url} target="_blank" rel="noopener noreferrer">
+          Escuchar en Audible →
+        </a>
+        <hr />
+        <SaveShare
+          book={book}
+          extra={
+            mode === 'inline' ? (
+              <Link className="lb-underline" href={bookHref(book.slug, 'audio')}>
+                Abrir landing del audiolibro <Chevron size={14} />
+              </Link>
+            ) : undefined
+          }
+        />
+      </div>
+    )
+  }
+
+  if (format === 'ebook' && book.kindle) {
+    return (
+      <div className="lb-buy">
+        <p className="lb-buy__digital">Disponible en Amazon Kindle</p>
+        <div className="lb-price lb-price--big">
+          <strong>{money(book.kindle.price)}</strong>
+          <span className="lb-price__src">en Kindle</span>
+        </div>
+        <a className="lb-btn lb-btn--navy lb-btn--block" href={book.kindle.url} target="_blank" rel="noopener noreferrer">
+          Comprar en Kindle →
+        </a>
+        <p className="lb-buy__hint">El precio y la moneda pueden variar según el país.</p>
+        <hr />
+        <SaveShare book={book} />
+      </div>
+    )
+  }
+
+  const soon = book.price === null
+  const add = () => cart.add(book.slug, mode === 'page' ? qty : 1)
+  return (
+    <div className="lb-buy">
+      <Price book={book} big />
+      {soon ? (
+        <a className="lb-btn lb-btn--navy lb-btn--block" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">
+          Consultar disponibilidad →
+        </a>
+      ) : mode === 'page' ? (
+        <>
+          <div className="lb-buy__row">
+            <div className="lb-qty">
+              <button type="button" aria-label="Menos" onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
+              <span aria-live="polite">{qty}</span>
+              <button type="button" aria-label="Más" onClick={() => setQty(qty + 1)}>+</button>
+            </div>
+            <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
+              Añadir a la bolsa →
+            </button>
+          </div>
+          <button type="button" className="lb-btn lb-btn--navy lb-btn--block" onClick={add}>
+            Comprar ahora
+          </button>
+        </>
+      ) : (
+        <div className="lb-buy__row">
+          <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
+            Añadir a la bolsa →
+          </button>
+          <Link className="lb-btn lb-btn--outline lb-btn--grow" href={bookHref(book.slug)}>
+            Ver ficha completa →
+          </Link>
+        </div>
+      )}
+      <p className="lb-buy__ship">
+        <Truck /> Consulta costos y plazos de entrega antes de pagar.
+      </p>
+      {book.amazon && (
+        <a className="lb-buy__amazon" href={book.amazon.url} target="_blank" rel="noopener noreferrer">
+          También en Amazon{book.amazon.price ? ` · ${money(book.amazon.price)}` : ''} <External size={14} />
+        </a>
+      )}
+      <SaveShare book={book} />
+      {mode === 'page' && book.kindle && (
+        <Link className="lb-buy__ebook" href={bookHref(book.slug, 'ebook')}>
+          <em>¿Prefieres leer en digital? Selecciona E-book.</em>
+          <Chevron />
+        </Link>
+      )}
+    </div>
+  )
+}
