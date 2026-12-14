@@ -100,7 +100,7 @@ function Hero() {
             return (
               <div
                 key={k}
-                className={`lb-hero__slide lb-hero__slide--${s.kind}${k === active ? ' is-active' : ''}`}
+                className={`lb-hero__slide lb-hero__slide--${s.kind}${s.images.length > 1 ? ' lb-hero__slide--dos' : ''}${k === active ? ' is-active' : ''}`}
                 role="group"
                 aria-roledescription="lámina"
                 aria-label={`${k + 1} de ${n}`}
