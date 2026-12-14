@@ -20,11 +20,20 @@ const { BOOKS } = module
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const corto = (s, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…')
 
+// index.html precarga las imágenes del hero de la portada; la librería no las usa. En su lugar,
+// la tienda precarga las de su propio hero (fondo y foto del autor) y las fichas no precargan nada.
+const PRECARGA_PORTADA = /\s*<link rel="preload" as="image" href="\/img\/hero-[^"]*"[^>]*>/g
+const PRECARGA_TIENDA = ['hero-fondo', 'hero-autor']
+  .map((n) => `  <link rel="preload" as="image" href="/libreria/${n}.webp" fetchpriority="high" />\n  `)
+  .join('')
+
 function pagina({ path, title, description }) {
   const url = `${SITE}${path}`
   const t = esc(title)
   const d = esc(corto(description))
   return html
+    .replace(PRECARGA_PORTADA, '')
+    .replace('</head>', `${path === '/libreria/' ? PRECARGA_TIENDA : ''}</head>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
     .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
     .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)

@@ -26,3 +26,6 @@ dist-ssr
 # QA
 qa-shots
 .qa-base
+
+# Originales descargados por scripts/portadas.mjs (no se versionan)
+tmp

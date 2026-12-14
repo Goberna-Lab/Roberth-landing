@@ -8,6 +8,7 @@ import {
   HERO_SLIDES,
   UPCOMING,
   bookHref,
+  coverSrcSet,
   findBook,
   img,
   money,
@@ -24,38 +25,144 @@ import { cart, toggleSaved, useSaved } from './cart.ts'
 
 /* ---------- Hero ---------- */
 
+/** Velo azul sobre la biblioteca, como en la demo (más denso a la izquierda, donde va el texto). */
+const HERO_VELO = 'linear-gradient(90deg, rgb(12 29 53 / 0.82) 0%, rgb(12 29 53 / 0.68) 42%, rgb(12 29 53 / 0.5) 72%, rgb(12 29 53 / 0.42) 100%)'
+
+const HERO_EVERY = 7000
+
 function Hero() {
-  const [i, setI] = useState(0)
   const n = HERO_SLIDES.length
+  const [i, setI] = useState(0)
+  // La primera lámina también entra animada: se marca activa un cuadro después de montar.
+  const [ready, setReady] = useState(false)
+  const root = useRef<HTMLElement>(null)
+  const held = useRef(false) // ratón encima o foco dentro
+  const visible = useRef(true)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  const go = (k: number) => setI(((k % n) + n) % n)
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => requestAnimationFrame(() => setReady(true)))
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting))
+    if (root.current) io.observe(root.current)
+    return () => {
+      cancelAnimationFrame(raf)
+      io.disconnect()
+    }
+  }, [])
+
+  // Autoavance como en los carruseles de la landing: se detiene con el ratón encima, con el foco
+  // dentro, fuera de pantalla o con la pestaña oculta. Cada cambio manual reinicia la cuenta.
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => setI((v) => (v + 1) % n), 7000)
+    const t = setInterval(() => {
+      if (held.current || !visible.current || document.hidden) return
+      setI((v) => (v + 1) % n)
+    }, HERO_EVERY)
     return () => clearInterval(t)
   }, [i, n])
-  const s = HERO_SLIDES[i]
+
+  const active = ready ? i : -1
+  const foto = HERO_SLIDES[i].kind === 'foto'
   return (
-    <section className="lb-hero" aria-roledescription="carrusel" aria-label="Destacados">
-      <div className="lb-hero__bg" style={{ backgroundImage: `url(${img('hero-fondo')})` }} aria-hidden="true" />
-      <img className="lb-hero__img" src={s.image} alt="" width={1288} height={930} />
+    <section
+      ref={root}
+      className="lb-hero"
+      aria-roledescription="carrusel"
+      aria-label="Destacados"
+      onPointerEnter={(e) => e.pointerType === 'mouse' && (held.current = true)}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && (held.current = false)}
+      onFocus={() => (held.current = true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && (held.current = false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') go(i - 1)
+        else if (e.key === 'ArrowRight') go(i + 1)
+      }}
+      onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+      onTouchEnd={(e) => {
+        if (!touch.current) return
+        const dx = e.changedTouches[0].clientX - touch.current.x
+        const dy = e.changedTouches[0].clientY - touch.current.y
+        touch.current = null
+        // Solo un deslizamiento horizontal claro cambia de lámina; el scroll vertical no.
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? i + 1 : i - 1)
+      }}
+    >
+      {/* hero-fondo trae al autor dibujado a la derecha; las láminas de libros van sobre la biblioteca sola. */}
+      <div className={`lb-hero__bg lb-hero__bg--autor${ready && foto ? ' is-active' : ''}`} style={{ backgroundImage: `url(${img('hero-fondo')})` }} aria-hidden="true" />
+      <div className={`lb-hero__bg lb-hero__bg--libros${ready && !foto ? ' is-active' : ''}`} style={{ backgroundImage: `${HERO_VELO}, url(${img('hero-biblioteca')})` }} aria-hidden="true" />
+      <img className={`lb-hero__img${ready && foto ? ' is-active' : ''}`} src={img('hero-autor')} alt="" width={1288} height={930} fetchPriority="high" />
       <div className="lb-hero__in">
-        <div key={i} className="lb-hero__copy">
-          <p className="lb-eyebrow lb-eyebrow--gold">{s.eyebrow}</p>
-          <h1>{s.title}</h1>
-          <p>{s.text}</p>
-          <Link className="lb-btn lb-btn--gold" href={s.href}>
-            {s.cta}
-          </Link>
+        {/* Todas las láminas en la misma celda: el hero toma el alto de la más alta y no salta al cambiar. */}
+        <div className="lb-hero__stack">
+          {HERO_SLIDES.map((s, k) => {
+            const Title = k === 0 ? 'h1' : 'h2'
+            return (
+              <div
+                key={k}
+                className={`lb-hero__slide lb-hero__slide--${s.kind}${k === active ? ' is-active' : ''}`}
+                role="group"
+                aria-roledescription="lámina"
+                aria-label={`${k + 1} de ${n}`}
+                aria-hidden={k !== i}
+                inert={k !== i}
+              >
+                <div className="lb-hero__copy">
+                  {s.kind === 'coleccion' ? (
+                    <div className="lb-hero__box">
+                      <Title className="lb-hero__boxtitle">
+                        <span>{s.titleLead}</span> {s.title}
+                      </Title>
+                      <Link className="lb-btn lb-btn--gold" href={s.href}>
+                        {s.cta}
+                      </Link>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="lb-eyebrow lb-eyebrow--gold">{s.eyebrow}</p>
+                      <Title className="lb-hero__title">{s.title}</Title>
+                      <p className="lb-hero__text">{s.text}</p>
+                      <div className="lb-hero__actions">
+                        <Link className="lb-btn lb-btn--gold" href={s.href}>
+                          {s.cta}
+                        </Link>
+                        {s.price && (
+                          <p className="lb-hero__price">
+                            {s.price.now && <b>{s.price.now}</b>}
+                            {s.price.was && <s>{s.price.was}</s>}
+                            {s.price.note}
+                          </p>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+                {s.kind === 'foto' ? (
+                  // En celular la foto va en un recuadro junto al título (en pantallas grandes, a sangre).
+                  <div className="lb-hero__art lb-hero__art--foto" aria-hidden="true">
+                    <img src={s.images[0].src} alt="" decoding="async" />
+                  </div>
+                ) : (
+                  <div className={`lb-hero__art${s.images.length > 1 ? ' lb-hero__art--dos' : ''}`}>
+                    {s.images.map((im) => (
+                      <img key={im.src} src={im.src} alt={im.alt} decoding="async" />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
         <div className="lb-hero__ctrl">
-          <button type="button" aria-label="Anterior" onClick={() => setI((i - 1 + n) % n)}>
+          <button type="button" aria-label="Anterior" onClick={() => go(i - 1)}>
             <Chevron dir="left" />
           </button>
           <div className="lb-hero__dots">
             {HERO_SLIDES.map((_, k) => (
-              <button key={k} type="button" aria-label={`Ir al destacado ${k + 1}`} aria-current={k === i} className={k === i ? 'is-active' : undefined} onClick={() => setI(k)} />
+              <button key={k} type="button" aria-label={`Ir al destacado ${k + 1}`} aria-current={k === i} className={k === i ? 'is-active' : undefined} onClick={() => go(k)} />
             ))}
           </div>
-          <button type="button" aria-label="Siguiente" onClick={() => setI((i + 1) % n)}>
+          <button type="button" aria-label="Siguiente" onClick={() => go(i + 1)}>
             <Chevron />
           </button>
         </div>
@@ -85,7 +192,7 @@ function Upcoming() {
                   Conocer obra
                 </Link>
               </div>
-              <img src={b.cover3d} alt={`Portada de ${b.title}`} width={119} height={171} loading="lazy" />
+              <img src={b.card} srcSet={coverSrcSet(b)} sizes="160px" alt={b.coverAlt} width={400} height={500} loading="lazy" />
             </article>
           )
         })}
@@ -106,7 +213,7 @@ function BookCard({ book, active, onQuick }: { book: Book; active: boolean; onQu
     <article className={`lb-card${active ? ' is-active' : ''}`}>
       <button type="button" className="lb-card__cover" onClick={onQuick} aria-label={`Vista rápida de ${book.title}`}>
         {book.badge && <span className="lb-chip lb-chip--navy">{book.badge}</span>}
-        <img src={book.card} alt="" loading="lazy" />
+        <img src={book.card} srcSet={coverSrcSet(book)} sizes="160px" alt={book.coverAlt} width={400} height={500} loading="lazy" />
       </button>
       <p className="lb-card__cat">{book.category}</p>
       <h3 className="lb-card__title">
@@ -147,7 +254,6 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
   const saved = useSaved().includes(book.slug)
   const audio = format === 'audio' && book.audio
   const ebook = format === 'ebook' && book.kindle
-  const cover = audio ? book.audio!.cover : book.gallery[0].src
   const first = book.description.split('. ')[0].replace(/\.?$/, '.')
 
   return createPortal(
@@ -159,7 +265,11 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
         </button>
         <div className="lb-qv__media">
           {audio && <span className="lb-chip lb-chip--green">Gratuito</span>}
-          <img src={cover} alt={`Portada de ${book.title}`} />
+          {audio ? (
+            <img src={book.audio!.cover} alt={`Audiolibro de ${book.title}`} />
+          ) : (
+            <img src={book.cover3d} srcSet={coverSrcSet(book)} sizes="(max-width: 1023.98px) 192px, 300px" alt={book.coverAlt} width={800} height={1000} />
+          )}
         </div>
         <div className="lb-qv__info">
           <p className="lb-qv__cat">{book.category}</p>

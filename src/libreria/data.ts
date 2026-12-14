@@ -5,7 +5,10 @@
 import { WHATSAPP_URL } from '../data.ts'
 
 export const img = (name: string) => `${import.meta.env.BASE_URL}libreria/${name}.webp`
-const repoImg = (name: string) => `${import.meta.env.BASE_URL}img/${name}.webp`
+/** Portada 3D normalizada (scripts/portadas.mjs): 400×500 para tarjetas y 800×1000 para la vista rápida. */
+const portada = (slug: string, size: 400 | 800) => `${import.meta.env.BASE_URL}libreria/portadas/${slug}-${size}.webp`
+/** srcset de la portada de un libro (las dos versiones de scripts/portadas.mjs). */
+export const coverSrcSet = (b: Book) => `${b.card} 400w, ${b.cover3d} 800w`
 
 /** Ruta base de la librería dentro del sitio. */
 export const LIBRERIA_BASE = '/libreria/'
@@ -53,10 +56,12 @@ export type Book = {
   amazon?: { url: string; price?: number }
   kindle?: { url: string; price: number }
   audio?: { cover: string; url: string; platform: 'Audible' | 'Amazon' }
-  /** portada plana para las tarjetas del catálogo */
+  /** portada 3D de 400×500 (tarjetas, bolsa) */
   card: string
-  /** portada en 3D (destacados, lecturas complementarias) */
+  /** la misma portada en 800×1000 (vista rápida, destacados, lecturas complementarias) */
   cover3d: string
+  /** texto alternativo de la portada */
+  coverAlt: string
   gallery: GalleryImage[]
   badge?: string
 }
@@ -108,8 +113,9 @@ export const BOOKS: Book[] = [
     amazon: { url: AMZ + '6124885050' },
     kindle: { url: AMZ + 'B0FDZNVYMR', price: 9.9 },
     audio: { cover: img('audio-inteligencia'), url: AMZ + 'B0F4DK5ZWG', platform: 'Amazon' },
-    card: img('card-inteligencia'),
-    cover3d: img('portada-inteligencia'),
+    card: portada('manual-de-inteligencia-y-contrainteligencia', 400),
+    cover3d: portada('manual-de-inteligencia-y-contrainteligencia', 800),
+    coverAlt: 'Portada de Manual de inteligencia y contrainteligencia',
     gallery: [
       { src: img('portada-inteligencia'), label: 'Portada' },
       { src: img('contraportada-inteligencia'), label: 'Contraportada' },
@@ -147,9 +153,10 @@ export const BOOKS: Book[] = [
       url: 'https://www.audible.com/es_US/pd/El-Poder-de-la-Oratoria-e-Imagen-Politica-II-Edicion-Audiolibro/B0FQJVQHZM',
       platform: 'Audible',
     },
-    card: img('card-oratoria'),
-    cover3d: img('3d-oratoria'),
-    gallery: [{ src: img('card-oratoria'), label: 'Portada' }],
+    card: portada('el-poder-de-la-oratoria-e-imagen-politica', 400),
+    cover3d: portada('el-poder-de-la-oratoria-e-imagen-politica', 800),
+    coverAlt: 'Portada de El poder de la oratoria e imagen política',
+    gallery: [{ src: portada('el-poder-de-la-oratoria-e-imagen-politica', 800), label: 'Portada' }],
   },
   {
     slug: 'war-room-en-campanas-electorales',
@@ -175,9 +182,10 @@ export const BOOKS: Book[] = [
     price: 29.99,
     amazon: { url: AMZ + '6124807564', price: 21.8 },
     kindle: { url: AMZ + 'B0BSMPFN3B', price: 9.9 },
-    card: img('3d-war-room'),
-    cover3d: img('3d-war-room'),
-    gallery: [{ src: img('3d-war-room'), label: 'Portada' }],
+    card: portada('war-room-en-campanas-electorales', 400),
+    cover3d: portada('war-room-en-campanas-electorales', 800),
+    coverAlt: 'Portada de War Room en campañas electorales',
+    gallery: [{ src: portada('war-room-en-campanas-electorales', 800), label: 'Portada' }],
   },
   {
     slug: 'guerra-electoral-el-poder-en-las-sombras',
@@ -201,9 +209,10 @@ export const BOOKS: Book[] = [
     formats: ['fisico'],
     price: 29.99,
     amazon: { url: AMZ + '6124885018', price: 29.99 },
-    card: img('card-guerra-electoral'),
-    cover3d: img('card-guerra-electoral'),
-    gallery: [{ src: img('card-guerra-electoral'), label: 'Portada' }],
+    card: portada('guerra-electoral-el-poder-en-las-sombras', 400),
+    cover3d: portada('guerra-electoral-el-poder-en-las-sombras', 800),
+    coverAlt: 'Portada de Guerra electoral: el poder en las sombras',
+    gallery: [{ src: portada('guerra-electoral-el-poder-en-las-sombras', 800), label: 'Portada' }],
   },
   {
     slug: 'lawfare-guerra-juridica-en-la-politica',
@@ -227,9 +236,10 @@ export const BOOKS: Book[] = [
     formats: ['fisico'],
     price: 29.99,
     amazon: { url: AMZ + '612488500X', price: 21.76 },
-    card: img('card-lawfare'),
-    cover3d: img('3d-lawfare'),
-    gallery: [{ src: img('card-lawfare'), label: 'Portada' }],
+    card: portada('lawfare-guerra-juridica-en-la-politica', 400),
+    cover3d: portada('lawfare-guerra-juridica-en-la-politica', 800),
+    coverAlt: 'Portada de Lawfare: guerra jurídica en la política',
+    gallery: [{ src: portada('lawfare-guerra-juridica-en-la-politica', 800), label: 'Portada' }],
   },
   {
     slug: 'maquina-electoral',
@@ -258,9 +268,10 @@ export const BOOKS: Book[] = [
     price: 29.99,
     amazon: { url: AMZ + '6124807556', price: 26.63 },
     kindle: { url: AMZ + 'B09P9SSX62', price: 9.99 },
-    card: repoImg('libro-maquina-electoral'),
-    cover3d: repoImg('libro-maquina-electoral'),
-    gallery: [{ src: repoImg('libro-maquina-electoral'), label: 'Portada' }],
+    card: portada('maquina-electoral', 400),
+    cover3d: portada('maquina-electoral', 800),
+    coverAlt: 'Portada de Máquina electoral: aprenda a ganar elecciones',
+    gallery: [{ src: portada('maquina-electoral', 800), label: 'Portada' }],
   },
   {
     slug: 'manual-del-consultor-politico',
@@ -284,9 +295,10 @@ export const BOOKS: Book[] = [
     formats: ['fisico'],
     price: 29.99,
     amazon: { url: AMZ + '6124807521', price: 22.79 },
-    card: img('3d-consultor'),
-    cover3d: img('3d-consultor'),
-    gallery: [{ src: img('3d-consultor'), label: 'Portada' }],
+    card: portada('manual-del-consultor-politico', 400),
+    cover3d: portada('manual-del-consultor-politico', 800),
+    coverAlt: 'Portada de Manual del consultor político',
+    gallery: [{ src: portada('manual-del-consultor-politico', 800), label: 'Portada' }],
   },
   {
     slug: 'la-orden-del-susurro',
@@ -307,9 +319,10 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: 20,
-    card: img('3d-orden-susurro'),
-    cover3d: img('3d-orden-susurro'),
-    gallery: [{ src: img('3d-orden-susurro'), label: 'Portada' }],
+    card: portada('la-orden-del-susurro', 400),
+    cover3d: portada('la-orden-del-susurro', 800),
+    coverAlt: 'Portada de La Orden del Susurro',
+    gallery: [{ src: portada('la-orden-del-susurro', 800), label: 'Portada' }],
     badge: 'Preventa',
   },
   {
@@ -323,9 +336,10 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: null,
-    card: img('3d-psyops'),
-    cover3d: img('3d-psyops'),
-    gallery: [{ src: img('3d-psyops'), label: 'Portada' }],
+    card: portada('psyops-ii-edicion', 400),
+    cover3d: portada('psyops-ii-edicion', 800),
+    coverAlt: 'Portada de PSYOPS, segunda edición',
+    gallery: [{ src: portada('psyops-ii-edicion', 800), label: 'Portada' }],
     badge: 'Nueva edición',
   },
 ]
@@ -371,46 +385,74 @@ export const AUTHOR = {
   ],
 } as const
 
-export const HERO_SLIDES = [
+/**
+ * Láminas del hero, según la demo libreria-demo.goberna.us.
+ * kind: 'foto' = la foto del autor a sangre a la derecha; 'libro' = una o dos portadas;
+ * 'coleccion' = caja azul con la mesa de los nueve libros.
+ */
+export type HeroSlide = {
+  kind: 'foto' | 'libro' | 'coleccion'
+  eyebrow?: string
+  title: string
+  /** en 'coleccion', la primera línea del título (en fino) */
+  titleLead?: string
+  text?: string
+  cta: string
+  href: string
+  images: { src: string; alt: string }[]
+  /** precio junto al botón (o una nota, si no hay precio) */
+  price?: { now?: string; was?: string; note?: string }
+}
+
+export const HERO_SLIDES: HeroSlide[] = [
   {
+    kind: 'foto',
     eyebrow: 'El autor',
     title: 'R. J. Bazan',
     text: 'Politólogo, abogado y estratega. Fundador y CEO de Grupo Goberna. Ha asesorado a presidentes y líderes de alto nivel en toda Hispanoamérica.',
     cta: 'Conoce su trayectoria →',
     href: '/#roberth',
-    image: img('hero-autor'),
+    images: [{ src: img('hero-autor'), alt: 'R. J. Bazan en su oficina' }],
   },
   {
-    eyebrow: 'Preventa',
+    kind: 'libro',
+    eyebrow: 'Nuevo lanzamiento · Preventa hasta el 15 de diciembre',
     title: 'La Orden del Susurro',
-    text: 'Las técnicas prohibidas de la hermandad que domina la mente humana. La nueva obra de R. J. Bazan.',
-    cta: 'Conocer obra →',
+    text: 'Las técnicas prohibidas de la hermandad que domina la mente humana. Siete puertas gobiernan lo que la humanidad desea, teme y cree.',
+    cta: 'Reservar en preventa →',
     href: bookHref('la-orden-del-susurro'),
-    image: img('hero-autor'),
+    images: [{ src: img('hero-susurro'), alt: 'Portada de La Orden del Susurro' }],
+    price: { now: money(20), was: money(35) },
   },
   {
-    eyebrow: 'Audiolibros',
-    title: 'El conocimiento también se escucha',
-    text: 'Descubre los audiolibros y sus opciones de acceso gratuito en Audible y Spotify.',
-    cta: 'Elegir mi audiolibro →',
-    href: bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio'),
-    image: img('hero-autor'),
-  },
-  {
-    eyebrow: 'Nueva edición',
-    title: 'PSYOPS · II edición',
-    text: 'La nueva edición del manual de operaciones psicológicas y psicosociales. Explora la publicación y su disponibilidad.',
-    cta: 'Conocer obra →',
+    kind: 'libro',
+    eyebrow: 'Nuevo lanzamiento · II edición',
+    title: 'PSYOPS',
+    text: 'Manual de operaciones psicológicas y psicosociales para campañas políticas, electorales, gubernamentales, militares y empresariales.',
+    cta: 'Reservar mi ejemplar →',
     href: bookHref('psyops-ii-edicion'),
-    image: img('hero-autor'),
+    images: [{ src: img('hero-psyops'), alt: 'Portada de PSYOPS, segunda edición' }],
+    price: { note: 'Presentación: 19 de diciembre' },
   },
   {
-    eyebrow: 'Tu colección',
-    title: 'Construye tu biblioteca estratégica',
-    text: 'Elige la cantidad de libros y personaliza tu colección de Goberna Editorial.',
-    cta: 'Crear mi colección →',
-    href: COLECCION_HREF,
-    image: img('hero-autor'),
+    kind: 'coleccion',
+    titleLead: 'Libros de',
+    title: 'estrategia, inteligencia y campañas',
+    cta: 'Ver los nueve libros →',
+    href: '#libros',
+    images: [{ src: img('hero-coleccion'), alt: 'Los nueve libros de R. J. Bazan' }],
+  },
+  {
+    kind: 'libro',
+    eyebrow: 'La estrategia también se escucha',
+    title: 'Audiolibros gratis',
+    text: 'Escucha sin costo El poder de la oratoria e imagen política y el Manual de inteligencia y contrainteligencia.',
+    cta: 'Escuchar gratis →',
+    href: bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio'),
+    images: [
+      { src: img('hero-audio-oratoria'), alt: 'Audiolibro de El poder de la oratoria e imagen política' },
+      { src: img('hero-audio-inteligencia'), alt: 'Audiolibro del Manual de inteligencia y contrainteligencia' },
+    ],
   },
 ]
 
