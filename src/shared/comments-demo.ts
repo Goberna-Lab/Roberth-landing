@@ -50,7 +50,7 @@ export function demoThread(): { total: number; comments: ThreadComment[] } {
         ? [
             {
               id: 'demo-1-r1',
-              author: 'R.J. Bazán',
+              author: 'R.J. Bazan',
               minutesAgo: 60,
               text: 'Gracias por tu aporte. Precisamente, distinguir los objetivos y mecanismos de cada enfoque permite comprender mejor cómo influyen en la percepción, la confianza y la toma de decisiones.',
               likes: 12,

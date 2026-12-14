@@ -62,7 +62,7 @@ export type Book = {
 }
 
 const AMZ = 'https://www.amazon.com/-/es/dp/'
-const AUTOR = 'Roberto Bazán Ferrer'
+const AUTOR = 'Roberto Bazan Ferrer'
 const specs = (edicion: string, anio: string, paginas: string, medidas: string, isbn: string, materia: string): Spec[] => [
   ['Autor', AUTOR],
   ['Edición', edicion],
@@ -293,11 +293,11 @@ export const BOOKS: Book[] = [
     title: 'La Orden del Susurro',
     subtitle: 'Las técnicas prohibidas de la hermandad que domina la mente humana.',
     category: 'Pensamiento y teoría',
-    edition: 'Preventa · R. J. Bazán Ferrer',
+    edition: 'Preventa · R. J. Bazan Ferrer',
     description:
       'Una obra sobre las técnicas de influencia en la mente humana. Presenta la historia de una hermandad que, durante siglos, ha custodiado siete puertas relacionadas con los deseos, temores y creencias de la humanidad. Una lectura dirigida a quienes sienten curiosidad por la mente humana, la influencia y los mecanismos que intervienen en la percepción y el comportamiento.',
     specs: [
-      ['Autor', 'R. J. Bazán Ferrer'],
+      ['Autor', 'R. J. Bazan Ferrer'],
       ['Formato', 'Libro impreso'],
       ['Encuadernación', 'Tapa dura'],
       ['Páginas', 'Pendiente de registro'],
@@ -353,12 +353,12 @@ export const UPCOMING = [
 export const related = (slug: string) => BOOKS.filter((b) => b.slug !== slug && b.price !== null && b.slug !== 'la-orden-del-susurro').slice(0, 4)
 
 export const AUTHOR = {
-  name: 'R.J. Bazán',
+  name: 'R.J. Bazan',
   // Textos del XD para la banda del autor (caben en la composición del diseño).
   role: 'Politólogo, abogado y estratega. Fundador y CEO de Grupo Goberna.',
   bio: 'Grupo Goberna lidera procesos de consultoría política, inteligencia estratégica y tecnología para gobiernos y campañas electorales, con presencia en Lima, Guayaquil, Santa Cruz, Ciudad de México y Miami.',
   bioLong: [
-    'R. J. Bazán es consultor político estratega, socio fundador del Grupo Goberna y actual CEO. Abogado por la Universidad de Lima, licenciado en Ciencia Política por la Universidad Nacional Mayor de San Marcos y magíster en Inteligencia Estratégica por el CAEN, lleva quince años diseñando y ejecutando estrategias que han marcado campañas y gobiernos en Latinoamérica.',
+    'R. J. Bazan es consultor político estratega, socio fundador del Grupo Goberna y actual CEO. Abogado por la Universidad de Lima, licenciado en Ciencia Política por la Universidad Nacional Mayor de San Marcos y magíster en Inteligencia Estratégica por el CAEN, lleva quince años diseñando y ejecutando estrategias que han marcado campañas y gobiernos en Latinoamérica.',
     'Su carrera la desarrolla como escritor y conferencista en materia de tecnología, inteligencia y operaciones psicológicas, y Lawfare. Durante el último lustro ha formado —cara a cara y en aulas magistrales— a candidatos, secretarios de Estado y altos funcionarios públicos, inculcándoles un liderazgo heroico asentado en la disciplina estoica: primero dominarse a sí mismos para después dominar la escena política.',
     'Autor de más de cinco libros sobre estrategia e inteligencia, combina su pericia en StratPol con operaciones psicológicas de precisión, siempre orientadas a crear poder político duradero y auténtico. Hoy dirige la Escuela de Inteligencia & Estrategia de Goberna, donde su misión es transformar vocación y carácter en autoridad que transforma realidades, sin rodeos y con resultados medibles.',
   ],

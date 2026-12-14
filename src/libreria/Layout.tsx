@@ -216,7 +216,7 @@ export function AuthorBand() {
   return (
     <section className="lb-author" aria-labelledby="lb-author-title">
       <div className="lb-wrap lb-author__in">
-        <img src={AUTHOR.photo} alt="R.J. Bazán sentado en su escritorio frente a una biblioteca" width={444} height={603} loading="lazy" />
+        <img src={AUTHOR.photo} alt="R.J. Bazan sentado en su escritorio frente a una biblioteca" width={444} height={603} loading="lazy" />
         <div>
           <p className="lb-eyebrow lb-eyebrow--gold">Detrás del conocimiento</p>
           <h2 id="lb-author-title">{AUTHOR.name}</h2>
