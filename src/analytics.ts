@@ -42,15 +42,17 @@ export function track(name: string, params: Record<string, unknown> = {}) {
 }
 
 /**
- * "Página" que se ve: /blog/<slug>/ en un artículo, / en la landing. Los
+ * "Página" que se ve: /blog/<slug>/ en un artículo, /blog/ en el índice, / en la landing. Los
  * artículos se abren con #/blog/<slug> y useArticleRoute deja la URL limpia
  * con replaceState (que no dispara eventos), así que se mira también el hash;
  * un ancla de la landing (#blog, #conversemos…) manda sobre la ruta.
  */
 function currentPage() {
   const { hash, pathname } = location
+  if (hash === '#/blog' || hash === '#/blog/') return '/blog/'
   if (hash.startsWith('#/blog/')) return `/blog/${hash.slice(7)}/`
   if (hash.length >= 2) return '/'
+  if (/^\/blog\/?$/.test(pathname)) return '/blog/'
   const m = /^\/blog\/([a-z0-9-]+)\/?$/.exec(pathname)
   return m ? `/blog/${m[1]}/` : '/'
 }

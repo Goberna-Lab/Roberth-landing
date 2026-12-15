@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { HEADER, NAV, QUOTE, SOCIALS } from '../data.ts'
 import { goToAnchor } from './anchors.ts'
+import { onArticleLinkClick } from '../shared/articleLink.ts'
 import { IconClose, IconMenu } from './icons.tsx'
 
 type Props = {
@@ -79,6 +80,9 @@ function MobileMenu({ onClose, returnFocus }: { onClose: () => void; returnFocus
   }, [onClose, returnFocus])
 
   const choose = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // BLOG (/blog/) se abre dentro de la SPA, sin recargar; en el espejo va por hash (#/blog/).
+    onArticleLinkClick(e)
+    if (e.defaultPrevented || href.startsWith('#/')) return onClose()
     if (!href.startsWith('#')) return
     e.preventDefault()
     onClose()

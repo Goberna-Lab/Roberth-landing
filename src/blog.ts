@@ -239,6 +239,12 @@ export const ARTICLE_PREFIX = '#/blog/'
 export const articleHref = (slug: string) =>
   import.meta.env.BASE_URL === '/' ? `/blog/${slug}/` : `${ARTICLE_PREFIX}${slug}`
 
+/**
+ * Índice del blog con todas las notas: /blog/ (también es una página real, la genera
+ * scripts/paginas-articulos.mjs). En el espejo de GitHub Pages, por hash como las notas.
+ */
+export const BLOG_INDEX_HREF = import.meta.env.BASE_URL === '/' ? '/blog/' : '#/blog/'
+
 /** Sección Blog de la landing (textos del XD). */
 export const BLOG = {
   label: 'ROBERTH ESTRATEGA',
@@ -247,4 +253,29 @@ export const BLOG = {
   text: 'Análisis, estrategia y pensamiento aplicado sobre política, inteligencia, tecnología y los nuevos escenarios que transforman la toma de decisiones.',
   cta: 'Leer artículo',
   share: 'Compartir',
+  /** Botón bajo las tarjetas de la landing, hacia /blog/. */
+  all: 'Ver todos los artículos',
+}
+
+/** Página /blog/: todas las notas, de la más nueva a la más antigua. */
+export const BLOG_INDEX = {
+  title: 'Blog',
+  search: 'Buscar artículos',
+  empty: 'No hay artículos que coincidan con la búsqueda.',
+  more: 'Cargar más artículos',
+  /** Notas por tanda: con más, el botón «Cargar más» agrega otra tanda. */
+  page: 9,
+}
+
+/** Minúsculas y sin tildes: «guerra» encuentra «Guerra» y «exito» encuentra «éxito». */
+const plain = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+/** Notas cuyo título o resumen contienen todas las palabras buscadas (búsqueda del índice /blog/). */
+export function searchArticles(articles: Article[], query: string) {
+  const words = plain(query).split(/\s+/).filter(Boolean)
+  if (!words.length) return articles
+  return articles.filter((a) => {
+    const text = plain(`${a.title.join(' ')} ${a.excerpt} ${a.lead}`)
+    return words.every((w) => text.includes(w))
+  })
 }

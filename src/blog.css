@@ -22,11 +22,12 @@
 
 /* ---------- Sección Blog (XD: 1079px de alto, tarjetas en x 200/719/1238) ---------- */
 
-/* Por encima de Conversemos: el panel de "Compartir" sobresale por abajo. */
+/* Por encima de Conversemos: el panel de "Compartir" sobresale por abajo.
+   101px más que el XD para el botón «Ver todos los artículos» bajo las tarjetas. */
 .blog {
   position: relative;
   z-index: 2;
-  height: 1079px;
+  height: 1180px;
   background: #fff;
 }
 
@@ -194,6 +195,26 @@
   transform: translateX(4px);
 }
 
+/* «Ver todos los artículos»: centrado bajo las tarjetas, con el borde dorado del header. */
+.blog__all {
+  left: 790px;
+  top: 1027px;
+  gap: 12px;
+  width: 340px;
+  height: 56px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.blog__all svg,
+.blogs__more svg {
+  transition: transform 0.2s;
+}
+
+.blog__all:hover svg {
+  transform: translateX(4px);
+}
+
 /* Entrada: cada tarjeta sube al entrar en pantalla (useRevealOnScroll). */
 .blog .blog__card {
   opacity: 0;
@@ -213,6 +234,213 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Índice del blog (/blog/) ---------- */
+
+/* Mismas tarjetas de 482px y la misma rejilla (x 200/719/1238) que la landing, en flujo. */
+.blogs {
+  position: relative;
+  z-index: 2;
+  padding-top: 76px;
+  background: #fff;
+}
+
+.blogs__head {
+  padding: 96px 0 88px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.blogs__label {
+  font-size: 16px;
+  line-height: 32px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.blogs__title {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 50px;
+  line-height: 55px;
+  letter-spacing: -0.03em;
+  color: #2e3135;
+}
+
+.blogs__title span {
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.blogs__text {
+  width: 983px;
+  margin: 22px auto 0;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 38px;
+  color: #2e3135;
+}
+
+.blogs__body {
+  width: 1520px;
+  margin: 0 auto;
+  padding: 56px 0 120px;
+}
+
+.blogs__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 44px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #d8d9da;
+}
+
+.blogs__count {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a4f53;
+}
+
+.blogs__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 400px;
+  height: 50px;
+  padding: 0 18px;
+  border: 1px solid #d8d9da;
+  color: #4a4f53;
+  transition: border-color 0.2s;
+}
+
+.blogs__search:focus-within {
+  border-color: var(--gold-line);
+}
+
+.blogs__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: #2e3135;
+}
+
+.blogs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 482px);
+  column-gap: 37px;
+  row-gap: 72px;
+}
+
+.blogs__card {
+  display: flex;
+  flex-direction: column;
+}
+
+.blogs__img {
+  position: relative;
+  display: block;
+  height: 362px;
+  overflow: hidden;
+  background: var(--navy-700);
+}
+
+.blogs__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blogs__card:has(a:hover) .blogs__img img {
+  transform: scale(1.04);
+}
+
+.blogs__day {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 40px;
+  color: #4a4f53;
+}
+
+/* Dos líneas como máximo, con el alto reservado: los extractos quedan alineados por fila. */
+.blogs__card-title {
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 24px;
+  color: #091f46;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.blogs__card-title a {
+  transition: color 0.25s;
+}
+
+.blogs__card:has(a:hover) .blogs__card-title a {
+  color: var(--gold);
+}
+
+.blogs__excerpt {
+  height: 72px;
+  margin-top: 17px;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  color: #4a4f53;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.blogs__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid #bcbcbc;
+}
+
+.blogs__date {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 28px;
+  color: #2e3135;
+}
+
+.blogs__empty {
+  padding: 80px 0;
+  font-size: 18px;
+  text-align: center;
+  color: #4a4f53;
+}
+
+.blogs__more {
+  width: 340px;
+  height: 56px;
+  margin: 72px auto 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 /* ---------- Página de artículo ---------- */

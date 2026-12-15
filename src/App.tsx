@@ -23,7 +23,7 @@ import {
   TALKS,
   WHATSAPP_URL,
 } from './data.ts'
-import { BLOG, articleHref, type Article } from './blog.ts'
+import { BLOG, BLOG_INDEX, BLOG_INDEX_HREF, articleHref, searchArticles, type Article } from './blog.ts'
 import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
 import { Comments } from './shared/Comments.tsx'
@@ -77,7 +77,7 @@ function Header({ active }: { active?: string }) {
                 className={`header__link${item.label === active ? ' header__link--active' : ''}`}
                 style={{ left: item.x }}
               >
-                <a href={item.href} aria-current={item.label === active ? 'page' : undefined}>
+                <a href={item.href} onClick={onArticleLinkClick} aria-current={item.label === active ? 'page' : undefined}>
                   {item.label}
                 </a>
               </li>
@@ -920,16 +920,27 @@ function Blog() {
               <ShareMenu article={article} className="blog__share" />
               <a href={href} onClick={onArticleLinkClick} className="blog__more">
                 {BLOG.cta}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <ArrowRight />
               </a>
             </article>
           )
         })}
+        <a href={BLOG_INDEX_HREF} onClick={onArticleLinkClick} className="btn btn--outline blog__all">
+          {BLOG.all}
+          <ArrowRight />
+        </a>
         <SubscribeMark desde={0} />
       </div>
     </section>
+  )
+}
+
+/** Flecha de «Leer artículo» y de los botones del blog. */
+function ArrowRight() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   )
 }
 
@@ -1009,6 +1020,105 @@ function ArticlePage({ article }: { article: Article }) {
   )
 }
 
+/**
+ * Índice del blog (/blog/): todas las notas en tres columnas, con la misma tarjeta de la
+ * landing en flujo normal, un buscador y «Cargar más» cuando pasan de una tanda.
+ */
+function BlogIndexPage() {
+  const articles = useArticles()
+  const [query, setQuery] = useState('')
+  const [shown, setShown] = useState(BLOG_INDEX.page)
+  const found = searchArticles(articles, query)
+
+  return (
+    <div className="page">
+      <Header active="BLOG" />
+      <main>
+        <section className="blogs">
+          <header className="blogs__head">
+            <p className="blogs__label">{BLOG.label}</p>
+            <h1 className="blogs__title">
+              <span>{BLOG.titleGold}</span> {BLOG.title}
+            </h1>
+            <p className="blogs__text">{BLOG.text}</p>
+          </header>
+          <div className="blogs__body">
+            <div className="blogs__bar">
+              <p className="blogs__count" aria-live="polite">
+                {found.length === 1 ? '1 artículo' : `${found.length} artículos`}
+              </p>
+              <label className="blogs__search">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+                </svg>
+                <input
+                  type="search"
+                  value={query}
+                  placeholder={BLOG_INDEX.search}
+                  aria-label={BLOG_INDEX.search}
+                  onChange={(e) => {
+                    setQuery(e.target.value)
+                    setShown(BLOG_INDEX.page)
+                  }}
+                />
+              </label>
+            </div>
+            {found.length ? (
+              <ul className="blogs__grid">
+                {found.slice(0, shown).map((article) => (
+                  <li key={article.slug}>
+                    <BlogIndexCard article={article} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="blogs__empty">{BLOG_INDEX.empty}</p>
+            )}
+            {found.length > shown && (
+              <button type="button" className="btn btn--outline blogs__more" onClick={() => setShown((n) => n + BLOG_INDEX.page)}>
+                {BLOG_INDEX.more}
+              </button>
+            )}
+          </div>
+          <SubscribeMark desde={0} />
+        </section>
+        <Contact />
+        <NewsletterBand />
+      </main>
+      <Footer />
+      <WhatsApp />
+    </div>
+  )
+}
+
+/** Tarjeta del índice: la de la landing (482px), apilada en flujo en lugar de en `top` del XD. */
+function BlogIndexCard({ article }: { article: Article }) {
+  const href = articleHref(article.slug)
+  return (
+    <article className="blogs__card">
+      <a href={href} onClick={onArticleLinkClick} className="blogs__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
+        <img src={article.card ?? article.image} alt="" loading="lazy" style={{ objectPosition: article.cardPosition }} />
+      </a>
+      <p className="blogs__day">{article.day}</p>
+      <h2 className="blogs__card-title">
+        <a href={href} onClick={onArticleLinkClick}>
+          {article.title.filter(Boolean).join(' ')}
+        </a>
+      </h2>
+      <p className="blogs__excerpt">{article.excerpt}</p>
+      <div className="blogs__foot">
+        <p className="blogs__date">{article.dateLong}</p>
+        <ShareMenu article={article} />
+        <a href={href} onClick={onArticleLinkClick} className="blog__more">
+          {BLOG.cta}
+          <ArrowRight />
+        </a>
+      </div>
+    </article>
+  )
+}
+
 function DesktopApp() {
   return (
     <div className="page">
@@ -1034,19 +1144,28 @@ function DesktopApp() {
 
 /**
  * Escritorio (lienzo de 1920px) desde 1024px; por debajo, la versión mobile.
- * La ruta /blog/<slug>/ (o el hash viejo #/blog/<slug>) abre ese artículo en lugar de la landing.
+ * La ruta /blog/<slug>/ (o el hash viejo #/blog/<slug>) abre ese artículo en lugar de la landing,
+ * y /blog/ el índice con todas las notas.
  */
 export default function App() {
-  const article = useArticleRoute()
+  const { article, blogIndex } = useArticleRoute()
   const isMobile = useIsMobile()
-  const desktop = article ? <ArticlePage key={article.slug} article={article} /> : <DesktopApp />
+  // Título de la pestaña del índice /blog/ (escritorio y mobile).
+  useEffect(() => {
+    if (!blogIndex) return
+    document.title = `${BLOG_INDEX.title} | Roberth Estratega`
+    return () => {
+      document.title = SITE_TITLE
+    }
+  }, [blogIndex])
+  const desktop = article ? <ArticlePage key={article.slug} article={article} /> : blogIndex ? <BlogIndexPage /> : <DesktopApp />
 
   return (
     <>
-      {isMobile ? <MobileApp article={article} /> : desktop}
+      {isMobile ? <MobileApp article={article} blogIndex={blogIndex} /> : desktop}
       {/* Prefijo propio: sin él choca con la key de ArticlePage (mismo slug, mismo padre) y
           React deja montada la nota al volver a la landing (logo, BLOG del menú…). */}
-      <SubscribePrompt key={`suscripcion:${article?.slug ?? 'portada'}`} article={article ?? undefined} />
+      <SubscribePrompt key={`suscripcion:${article?.slug ?? (blogIndex ? 'blog' : 'portada')}`} article={article ?? undefined} />
       <QuoteModal />
     </>
   )

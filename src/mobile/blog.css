@@ -134,6 +134,78 @@
   color: var(--gold);
 }
 
+/* «Ver todos los artículos» (landing) y «Cargar más» (índice), bajo la lista. */
+.m-blog__all {
+  margin-top: 44px;
+}
+
+/* ---------- Índice del blog (/blog/) ---------- */
+
+.m-blogs {
+  position: relative;
+  background: #fff;
+}
+
+.m-blogs__title {
+  margin-top: 8px;
+}
+
+.m-blogs__text {
+  margin-top: 14px;
+}
+
+.m-blogs__body {
+  padding-top: 28px;
+  padding-bottom: var(--m-section-y);
+}
+
+.m-blogs__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #d8d9da;
+  color: #4a4f53;
+  transition: border-color 0.2s;
+}
+
+.m-blogs__search:focus-within {
+  border-color: var(--gold-line);
+}
+
+/* 16px: con menos, iOS hace zoom al enfocar el campo. */
+.m-blogs__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: #2e3135;
+}
+
+.m-blogs__count {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a4f53;
+}
+
+.m-blogs__count + .m-blog__list {
+  margin-top: 24px;
+}
+
+.m-blogs__empty {
+  padding: 48px 0;
+  text-align: center;
+  color: #4a4f53;
+}
+
 /* Fecha · minutos de lectura en la cabecera del artículo. */
 .m-app .m-post-meta {
   display: flex;

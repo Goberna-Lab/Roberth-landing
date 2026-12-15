@@ -1,5 +1,6 @@
 // Genera, DESPUÉS de `vite build`, lo que necesitan los buscadores y las vistas previas:
 //   - una página real por artículo: dist/blog/<slug>/index.html
+//   - el índice del blog con todas las notas: dist/blog/index.html
 //   - dist/sitemap.xml y dist/robots.txt
 //   - texto real (h1, resumen, cuerpo, enlaces) dentro del HTML de la portada y de cada nota
 //
@@ -280,14 +281,14 @@ const fechaLegible = (iso) => (iso ? new Date(iso).toLocaleDateString('es-PE', {
 function textoArticulo(a) {
   const f = a.fecha ? `<p><time datetime="${esc(String(a.fecha).slice(0, 10))}">${esc(fechaLegible(a.fecha))}</time></p>` : ''
   return `<div id="seo-fallback" style="${OCULTO}">
-<nav aria-label="Principal"><a href="/">${esc(SITE_NAME)}</a> · <a href="/#blog">Blog</a></nav>
+<nav aria-label="Principal"><a href="/">${esc(SITE_NAME)}</a> · <a href="/blog/">Blog</a></nav>
 <article>
 <h1>${esc(a.titulo || a.title)}</h1>
 ${f}
 ${a.lead ? `<p><em>${esc(a.lead)}</em></p>` : ''}
 ${cuerpo(a)}
 </article>
-<p><a href="/#blog">Más artículos de ${esc(SITE_NAME)}</a></p>
+<p><a href="/blog/">Más artículos de ${esc(SITE_NAME)}</a></p>
 </div>`
 }
 
@@ -310,6 +311,17 @@ ${li(data.BOOKS.map((b) => `<a href="${esc(b.url)}">${esc(b.title.replace(/\s*\n
 <h2>Blog</h2>
 <ul>
 ${li(articulos.map((a) => `<a href="/blog/${a.slug}/">${esc(a.titulo || a.title)}</a> — ${esc(a.description)}`))}
+</ul>
+</div>`
+}
+
+function textoIndice(articulos, blog) {
+  return `<div id="seo-fallback" style="${OCULTO}">
+<nav aria-label="Principal"><a href="/">${esc(SITE_NAME)}</a></nav>
+<h1>${esc(blog.titleGold)} ${esc(blog.title)}</h1>
+<p>${esc(blog.text)}</p>
+<ul>
+${articulos.map((a) => `<li><a href="/blog/${a.slug}/">${esc(a.titulo || a.title)}</a> — ${esc(a.description)}</li>`).join('\n')}
 </ul>
 </div>`
 }
@@ -368,12 +380,49 @@ function pagina(a, liviana) {
   return enRoot(conMeta, textoArticulo(a))
 }
 
+/** Índice del blog (/blog/): la vista previa de la portada, con título, descripción y canonical propios. */
+function paginaIndice(articulos, blog) {
+  const url = `${SITE}/blog/`
+  const titulo = `Blog | ${SITE_NAME}`
+  const imagen = OG_POR_DEFECTO || `${SITE}/og-image.jpg`
+  const datos = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    url,
+    name: titulo,
+    description: blog.text,
+    inLanguage: 'es',
+    author: { '@type': 'Person', name: AUTOR, url: `${SITE}/` },
+    blogPost: articulos.slice(0, 20).map((a) => ({ '@type': 'BlogPosting', headline: (a.titulo || a.title).slice(0, 110), url: `${SITE}/blog/${a.slug}/` })),
+  }
+  const tags = [
+    `<title>${esc(titulo)}</title>`,
+    `<meta name="description" content="${esc(blog.text)}" />`,
+    `<link rel="canonical" href="${esc(url)}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
+    `<meta property="og:locale" content="${esc(LOCALE)}" />`,
+    `<meta property="og:url" content="${esc(url)}" />`,
+    `<meta property="og:title" content="${esc(titulo)}" />`,
+    `<meta property="og:description" content="${esc(blog.text)}" />`,
+    `<meta property="og:image" content="${esc(imagen)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(titulo)}" />`,
+    `<meta name="twitter:description" content="${esc(blog.text)}" />`,
+    `<meta name="twitter:image" content="${esc(imagen)}" />`,
+    `<script type="application/ld+json">${JSON.stringify(datos).replace(/</g, '\\u003c')}</script>`,
+  ]
+  const conMeta = sinVistaPrevia.replace(/<head>/i, `<head>\n    <meta charset="UTF-8" />\n    ${tags.join('\n    ')}`)
+  return enRoot(conMeta, textoIndice(articulos, blog))
+}
+
 /* ------------------------------------------------------------------- sitemap y robots */
 
 const dia = (iso) => (iso ? String(iso).slice(0, 10) : '')
 
 function sitemap(articulos) {
-  const urls = [`  <url><loc>${SITE}/</loc></url>`]
+  const urls = [`  <url><loc>${SITE}/</loc></url>`, `  <url><loc>${SITE}/blog/</loc></url>`]
   for (const a of articulos) {
     if (a.noindex) continue
     const lm = dia(a.fecha)
@@ -409,6 +458,10 @@ for (const a of todas) {
   total++
 }
 
+// Índice del blog: todas las notas que se indexan (las de noindex no se listan).
+const blog = (await cargar('src/blog.ts')).BLOG
+writeFileSync('dist/blog/index.html', paginaIndice(todas.filter((a) => !a.noindex), blog))
+
 // Portada: mismo index.html, con el texto de respaldo (las páginas de nota ya salieron de `base`).
 const descripcion = /<meta\s+name="description"\s+content="([^"]*)"/i.exec(base)?.[1] ?? ''
 const data = await cargar('src/data.ts')
@@ -436,6 +489,6 @@ for (const k of ['gtm_id', 'meta_pixel_id']) {
   if (seo[k]) console.warn(`[paginas-articulos] Bravo tiene ${k} pero este sitio aún no lo usa`)
 }
 console.log(
-  `[paginas-articulos] ${total} páginas (${remotos.length} de Bravo, ${total - remotos.length} locales), ` +
-    `sitemap con ${todas.filter((a) => !a.noindex).length + 1} URLs y robots.txt`,
+  `[paginas-articulos] ${total} páginas (${remotos.length} de Bravo, ${total - remotos.length} locales) + índice /blog/, ` +
+    `sitemap con ${todas.filter((a) => !a.noindex).length + 2} URLs y robots.txt`,
 )

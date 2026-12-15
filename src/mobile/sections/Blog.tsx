@@ -1,4 +1,5 @@
-import { BLOG, articleHref, type Article as ArticleData } from '../../blog.ts'
+import { useState } from 'react'
+import { BLOG, BLOG_INDEX, BLOG_INDEX_HREF, articleHref, searchArticles, type Article as ArticleData } from '../../blog.ts'
 import { useArticles } from '../../bravo.ts'
 import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
@@ -23,9 +24,43 @@ function Meta({ article }: { article: ArticleData }) {
   )
 }
 
-/** Sección Blog de la landing, como en el XD de escritorio, a una columna. */
+/**
+ * Tarjeta de una nota: la misma en la landing y en el índice /blog/. En el índice no sube al
+ * entrar (`reveal` falso): la búsqueda y «Cargar más» cambian la lista y las animaciones
+ * quedarían calculadas sobre posiciones viejas.
+ */
+function Card({ article, reveal = true }: { article: ArticleData; reveal?: boolean }) {
+  const href = articleHref(article.slug)
+  return (
+    <li className="m-blog__card" data-reveal={reveal || undefined}>
+      <a href={href} onClick={onArticleLinkClick} className="m-blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
+        <img
+          src={article.card ?? article.imageMobile}
+          alt=""
+          loading="lazy"
+          style={article.frame?.card ? { objectPosition: article.frame.card } : undefined}
+        />
+      </a>
+      <p className="m-blog__day">{article.day}</p>
+      <h3 className="m-blog__title">
+        <a href={href} onClick={onArticleLinkClick}>{article.title.filter(Boolean).join(' ')}</a>
+      </h3>
+      <p className="m-blog__lead">{article.excerpt}</p>
+      <div className="m-blog__foot">
+        <span className="m-blog__date">{article.dateLong}</span>
+        <ShareMenu article={article} className="m-blog__share" />
+        <a href={href} onClick={onArticleLinkClick} className="m-blog__more">
+          {BLOG.cta}
+          <IconArrowRight size={18} />
+        </a>
+      </div>
+    </li>
+  )
+}
+
+/** Sección Blog de la landing, como en el XD de escritorio, a una columna: las 3 más recientes. */
 export function Blog() {
-  const articles = useArticles()
+  const articles = useArticles().slice(0, 3)
   return (
     <section className="m-blog m-section" id="blog">
       <div className="m-wrap">
@@ -39,35 +74,71 @@ export function Blog() {
           {BLOG.text}
         </p>
         <ul className="m-blog__list">
-          {articles.map((article) => {
-            const href = articleHref(article.slug)
-            return (
-              <li key={article.slug} className="m-blog__card" data-reveal>
-                <a href={href} onClick={onArticleLinkClick} className="m-blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
-                  <img
-                    src={article.card ?? article.imageMobile}
-                    alt=""
-                    loading="lazy"
-                    style={article.frame?.card ? { objectPosition: article.frame.card } : undefined}
-                  />
-                </a>
-                <p className="m-blog__day">{article.day}</p>
-                <h3 className="m-blog__title">
-                  <a href={href} onClick={onArticleLinkClick}>{article.title.filter(Boolean).join(' ')}</a>
-                </h3>
-                <p className="m-blog__lead">{article.excerpt}</p>
-                <div className="m-blog__foot">
-                  <span className="m-blog__date">{article.dateLong}</span>
-                  <ShareMenu article={article} className="m-blog__share" />
-                  <a href={href} onClick={onArticleLinkClick} className="m-blog__more">
-                    {BLOG.cta}
-                    <IconArrowRight size={18} />
-                  </a>
-                </div>
-              </li>
-            )
-          })}
+          {articles.map((article) => (
+            <Card key={article.slug} article={article} />
+          ))}
         </ul>
+        <a href={BLOG_INDEX_HREF} onClick={onArticleLinkClick} className="m-btn m-btn--outline m-blog__all" data-reveal>
+          {BLOG.all.toUpperCase()}
+          <IconArrowRight size={18} />
+        </a>
+      </div>
+      <SubscribeMark desde={0} />
+    </section>
+  )
+}
+
+/** Índice del blog (/blog/) en mobile: todas las notas a una columna, con buscador y «Cargar más». */
+export function BlogIndex() {
+  const articles = useArticles()
+  const [query, setQuery] = useState('')
+  const [shown, setShown] = useState(BLOG_INDEX.page)
+  const found = searchArticles(articles, query)
+  return (
+    <section className="m-blogs">
+      <header className="m-post__head">
+        <div className="m-wrap">
+          <p className="m-label">{BLOG.label}</p>
+          <h1 className="m-h2 m-blog__heading m-blogs__title">
+            <span>{BLOG.titleGold}</span> {BLOG.title}
+          </h1>
+          <p className="m-text m-blogs__text">{BLOG.text}</p>
+        </div>
+      </header>
+      <div className="m-wrap m-blogs__body">
+        <label className="m-blogs__search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" strokeLinecap="round" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            placeholder={BLOG_INDEX.search}
+            aria-label={BLOG_INDEX.search}
+            onChange={(e) => {
+              setQuery(e.target.value)
+              setShown(BLOG_INDEX.page)
+            }}
+          />
+        </label>
+        <p className="m-blogs__count" aria-live="polite">
+          {found.length === 1 ? '1 artículo' : `${found.length} artículos`}
+        </p>
+        {found.length ? (
+          <ul className="m-blog__list">
+            {found.slice(0, shown).map((article) => (
+              <Card key={article.slug} article={article} reveal={false} />
+            ))}
+          </ul>
+        ) : (
+          <p className="m-blogs__empty">{BLOG_INDEX.empty}</p>
+        )}
+        {found.length > shown && (
+          <button type="button" className="m-btn m-btn--outline m-blog__all" onClick={() => setShown((n) => n + BLOG_INDEX.page)}>
+            {BLOG_INDEX.more.toUpperCase()}
+          </button>
+        )}
       </div>
       <SubscribeMark desde={0} />
     </section>
@@ -78,7 +149,7 @@ export function Blog() {
 export function Article({ article }: { article: ArticleData }) {
   const hilo = useHiloActivo()
   const back = (
-    <a className="m-blog__more m-post__back" href="#blog">
+    <a className="m-blog__more m-post__back" href={BLOG_INDEX_HREF} onClick={onArticleLinkClick}>
       VOLVER AL BLOG
       <IconArrowRight size={18} />
     </a>

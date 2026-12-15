@@ -1,5 +1,7 @@
 // Contenido de la landing (textos tomados del prototipo XD).
 
+import { BLOG_INDEX_HREF } from './blog.ts'
+
 /** Reemplazar con el número real (formato internacional, sin "+"). */
 const a = (p: string)=>`${import.meta.env.BASE_URL}${p.replace(/^\//,'')}`
 
@@ -15,7 +17,8 @@ export const NAV = [
   // La tienda de Goberna Editorial (página aparte, src/libreria/).
   { label: 'LIBRERÍA', href: '/libreria/', x: 1114 },
   { label: 'CONFERENCIAS', href: '#conferencias', x: 1271 },
-  { label: 'BLOG', href: '#blog', x: 1410 },
+  // Índice con todas las notas (página aparte, /blog/).
+  { label: 'BLOG', href: BLOG_INDEX_HREF, x: 1410 },
 ]
 
 export const EXPERIENCE = [
