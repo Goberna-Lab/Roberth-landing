@@ -1035,12 +1035,16 @@ function BlogIndexPage() {
       <Header active="BLOG" />
       <main>
         <section className="blogs">
+          {/* Banner con la foto de Conferencias (misma imagen y velo azul de esa sección). */}
           <header className="blogs__head">
-            <p className="blogs__label">{BLOG.label}</p>
-            <h1 className="blogs__title">
-              <span>{BLOG.titleGold}</span> {BLOG.title}
-            </h1>
-            <p className="blogs__text">{BLOG.text}</p>
+            <img className="blogs__bg" src={TALKS.background} alt="" width={1920} height={1075} fetchPriority="high" />
+            <div className="blogs__head-in">
+              <p className="blogs__label">{BLOG.label}</p>
+              <h1 className="blogs__title">
+                <span>{BLOG.titleGold}</span> {BLOG.title}
+              </h1>
+              <p className="blogs__text">{BLOG.text}</p>
+            </div>
           </header>
           <div className="blogs__body">
             <div className="blogs__bar">

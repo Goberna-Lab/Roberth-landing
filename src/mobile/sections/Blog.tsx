@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { BLOG, BLOG_INDEX, BLOG_INDEX_HREF, articleHref, searchArticles, type Article as ArticleData } from '../../blog.ts'
 import { useArticles } from '../../bravo.ts'
+import { TALKS } from '../../data.ts'
 import { RichText } from '../../shared/RichText.tsx'
 import { ShareMenu } from '../../shared/ShareMenu.tsx'
 import { Comments } from '../../shared/Comments.tsx'
@@ -96,7 +97,9 @@ export function BlogIndex() {
   const found = searchArticles(articles, query)
   return (
     <section className="m-blogs">
-      <header className="m-post__head">
+      {/* Banner con la foto de Conferencias, como en escritorio. */}
+      <header className="m-blogs__head">
+        <img className="m-blogs__bg" src={TALKS.background} alt="" width={1920} height={1075} fetchPriority="high" />
         <div className="m-wrap">
           <p className="m-label">{BLOG.label}</p>
           <h1 className="m-h2 m-blog__heading m-blogs__title">
