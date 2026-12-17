@@ -219,7 +219,7 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
     )
   }
 
-  const soon = book.price === null
+  const soon = book.price === null && !book.amazon
   const add = () => cart.add(book.slug, mode === 'page' ? qty : 1)
   return (
     <div className="lb-buy">

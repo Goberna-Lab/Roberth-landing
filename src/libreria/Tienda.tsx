@@ -345,7 +345,7 @@ function Catalog() {
     const out: Match[] = []
     for (const b of BOOKS) {
       if (!norm(`${b.title} ${b.category}`).includes(t)) continue
-      out.push({ book: b, format: 'fisico', title: b.title, price: b.price === null ? 'Por confirmar' : money(b.price) })
+      out.push({ book: b, format: 'fisico', title: b.title, price: priceLabel(b) })
       if (b.audio) out.push({ book: b, format: 'audio', title: `Audiolibro ${b.title}`, price: 'Gratis' })
     }
     return out
