@@ -499,6 +499,6 @@ export const COURSE = {
   title: 'Lleva tu conocimiento más allá.',
   text: 'Complementa tu lectura con formación especializada en inteligencia y análisis.',
   cta: 'Conocer programa',
-  href: GOBERNA,
+  href: 'https://goberna.pe/curso-consultor-politico/',
   image: img('laptop-consultor'),
 }
