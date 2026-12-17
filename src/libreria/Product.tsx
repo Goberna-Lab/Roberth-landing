@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, whatsapp, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
-import { Chevron, External, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
+import { Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
 
 export function FormatTags({ book }: { book: Book }) {
   return (
@@ -228,6 +228,21 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
         <a className="lb-btn lb-btn--navy lb-btn--block" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">
           Consultar disponibilidad →
         </a>
+      ) : book.amazon ? (
+        mode === 'page' ? (
+          <a className="lb-btn lb-btn--navy lb-btn--block" href={book.amazon.url} target="_blank" rel="noopener noreferrer">
+            Comprar en Amazon →
+          </a>
+        ) : (
+          <div className="lb-buy__row">
+            <a className="lb-btn lb-btn--green lb-btn--grow" href={book.amazon.url} target="_blank" rel="noopener noreferrer">
+              Comprar en Amazon →
+            </a>
+            <Link className="lb-btn lb-btn--outline lb-btn--grow" href={bookHref(book.slug)}>
+              Ver ficha completa →
+            </Link>
+          </div>
+        )
       ) : mode === 'page' ? (
         <>
           <div className="lb-buy__row">
@@ -254,13 +269,10 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
           </Link>
         </div>
       )}
-      <p className="lb-buy__ship">
-        <Truck /> Consulta costos y plazos de entrega antes de pagar.
-      </p>
-      {book.amazon && (
-        <a className="lb-buy__amazon" href={book.amazon.url} target="_blank" rel="noopener noreferrer">
-          También en Amazon{book.amazon.price ? ` · ${money(book.amazon.price)}` : ''} <External size={14} />
-        </a>
+      {!book.amazon && (
+        <p className="lb-buy__ship">
+          <Truck /> Consulta costos y plazos de entrega antes de pagar.
+        </p>
       )}
       <SaveShare book={book} />
       {mode === 'page' && book.kindle && (
