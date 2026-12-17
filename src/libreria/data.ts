@@ -336,7 +336,6 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: null,
-    amazon: { url: AMZ + '6124885026' },
     card: portada('psyops-ii-edicion', 400),
     cover3d: portada('psyops-ii-edicion', 800),
     coverAlt: 'Portada de PSYOPS, segunda edición',

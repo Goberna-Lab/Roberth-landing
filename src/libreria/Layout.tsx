@@ -1,6 +1,6 @@
 import { useEffect, useState, type AnchorHTMLAttributes } from 'react'
 import { AUTHOR, COURSE, FOOTER, LIBRERIA_BASE, NAV, bookHref, img, money } from './data.ts'
-import { cart, cartCount, cartSubtotal, checkoutHref, lineBook, useCart, useCartOpen } from './cart.ts'
+import { cart, cartCount, checkoutHref, lineBook, subtotalLabel, useCart, useCartOpen } from './cart.ts'
 import { Bag, Briefcase, Cap, Close, People, Search } from './icons.tsx'
 
 /* ---------- Navegación interna (SPA) ---------- */
@@ -182,7 +182,7 @@ function CartDrawer() {
         <dl className="lb-drawer__totals">
           <div>
             <dt>Subtotal</dt>
-            <dd>{money(cartSubtotal(lines))}</dd>
+            <dd>{subtotalLabel(lines)}</dd>
           </div>
           <div className="is-muted">
             <dt>Envío</dt>
