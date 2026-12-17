@@ -336,6 +336,7 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: null,
+    amazon: { url: AMZ + '6124885026' },
     card: portada('psyops-ii-edicion', 400),
     cover3d: portada('psyops-ii-edicion', 800),
     coverAlt: 'Portada de PSYOPS, segunda edición',
@@ -347,7 +348,8 @@ export const BOOKS: Book[] = [
 export const findBook = (slug: string) => BOOKS.find((b) => b.slug === slug)
 
 export const money = (n: number) => `US$ ${n.toFixed(2)}`
-export const priceLabel = (b: Book) => (b.price === null ? 'Precio por confirmar' : money(b.price))
+export const priceLabel = (b: Book) =>
+  b.price !== null ? money(b.price) : b.amazon ? (b.amazon.price ? money(b.amazon.price) : 'Precio en Amazon') : 'Precio por confirmar'
 
 /** Costos de envío (pestaña Entrega). */
 export const SHIPPING = [
