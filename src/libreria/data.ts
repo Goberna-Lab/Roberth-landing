@@ -164,7 +164,7 @@ export const BOOKS: Book[] = [
     category: 'Estrategia y consultoría',
     edition: 'Edición especial · Goberna Editorial',
     description:
-      'Analiza, organiza y ejecuta un Cuarto de Guerra o War Room dentro de una campaña electoral. Conoce cómo los estrategas y comandantes militares toman decisiones estratégicas para decisiones cruciales. Comprende el funcionamiento de un centro de mando y dirección que permite monitorear y coordinar las acciones de una campaña política ganadora.',
+      'Un manual especializado en la organización y funcionamiento del Cuarto de Guerra o War Room dentro de una campaña electoral. Explica cómo estructurar equipos de trabajo, establecer funciones, coordinar operaciones, analizar información y tomar decisiones estratégicas. Presenta el War Room como el centro de mando y dirección que permite monitorear y coordinar las acciones de una campaña.',
     specs: specs('Especial', '2021', '250', '15 × 21 cm', '978-612-48075-6-5', 'Ciencia política'),
     contents: [
       'Fundamentos teóricos del War Room.',
@@ -193,7 +193,7 @@ export const BOOKS: Book[] = [
     category: 'Estrategia y consultoría',
     edition: 'Segunda edición · Goberna Editorial',
     description:
-      'Sumérgete en la inteligencia y contrainteligencia dentro de las campañas electorales y del poder político. Adquiere las herramientas y tácticas que te permitirán comprender este campo de batalla, donde aprenderás a anticipar movimientos de adversarios, identificar amenazas y responder ante campañas negativas. Con perspectivas militares, sociales y políticas que fortalecerán la capacidad estratégica de partidos, candidatos y operadores.',
+      'Una obra enfocada en la inteligencia y contrainteligencia dentro de las campañas electorales y la gestión política. Presenta herramientas y metodologías para comprender el escenario de competencia, anticipar movimientos de adversarios, identificar amenazas y responder ante campañas negativas. Integra perspectivas militares, sociales y políticas para fortalecer la capacidad estratégica de partidos, candidatos y operadores.',
     specs: specs('Segunda edición', '2022', '320', '15 × 21 cm', '978-612-48850-1-3', 'Ciencia política'),
     contents: [
       'Metodología en campaña electoral y gobierno.',
@@ -221,7 +221,7 @@ export const BOOKS: Book[] = [
     category: 'Derecho y gobernabilidad',
     edition: 'Edición especial · Goberna Editorial',
     description:
-      'Emplea tu arsenal de tácticas a través del Lawfare como estrategia de confrontación política y jurídica. Comprende cómo el uso estratégico de mecanismos legales puede convertirse en una herramienta de presión capaz de destruir una candidatura o un gobierno. Analiza casos y desarrolla mecanismos de defensa de forma efectiva.',
+      'Un libro especializado en el análisis del Lawfare como estrategia de confrontación política y jurídica. Explica cómo el uso estratégico de mecanismos legales puede convertirse en una herramienta de presión contra candidaturas, liderazgos y gobiernos. Ofrece elementos para reconocer sus formas de operación, analizar casos y desarrollar respuestas y mecanismos de defensa.',
     specs: specs('Especial', '2022', '250', '15 × 21 cm', '978-612-48850-0-6', 'Ciencia política'),
     contents: [
       '¿Qué es el Lawfare?',
@@ -248,7 +248,7 @@ export const BOOKS: Book[] = [
     category: 'Estrategia y consultoría',
     edition: 'Primera edición · Goberna Editorial',
     description:
-      'Encuentra las herramientas que necesita un partido político que busca competir, conquistar y conservar el poder. Fortalece tu máquina de influencia electoral con un enfoque estratégico y operativo, aborda la transformación de los partidos políticos en estructuras organizadas, inteligentes y eficientes. Conseguirás la metodología necesaria para ejecutar verdaderas máquinas de crear poder.',
+      'Una obra que explica cómo construir y fortalecer organizaciones políticas capaces de competir, conquistar y conservar el poder. Desde un enfoque estratégico y operativo, aborda la transformación de los partidos políticos en estructuras organizadas, inteligentes y eficientes. Combina fundamentos académicos con la experiencia de consultoría y formación de Goberna para desarrollar capacidades electorales.',
     specs: specs('Primera edición', '2021', '300', '15 × 21 cm', '978-612-48075-5-8', 'Ciencia política'),
     contents: [
       'Fundamentos teóricos de la máquina electoral.',
@@ -280,7 +280,7 @@ export const BOOKS: Book[] = [
     category: 'Estrategia y consultoría',
     edition: 'Tercera edición · Goberna Editorial',
     description:
-      'Ejecuta campañas electorales ganadoras. Usa la inteligencia política a tu favor. Anticipa movimientos, planifica, organiza y ejecuta campañas electorales, integrando marketing político, inteligencia, comunicación, liderazgo y estrategia. Con estas herramientas, aprenderás el uso de tres factores que marcan la diferencia en una campaña política: dinero, convicción y estrategia.',
+      'Una guía práctica para consultores, estrategas, jefes de campaña, candidatos y operadores políticos. Desarrolla metodologías para planificar, organizar y ejecutar campañas electorales, integrando marketing político, inteligencia, comunicación, liderazgo y estrategia. Incluye herramientas aplicativas, ejercicios, simulaciones y análisis de casos para trasladar los conocimientos a la práctica profesional.',
     specs: specs('Tercera edición', '2024', '347', '14,8 × 21 cm', '978-612-48850-3-7', 'Ciencias sociales'),
     contents: [
       'Marketing político.',
