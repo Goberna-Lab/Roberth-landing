@@ -190,6 +190,21 @@ body:has(.lb) {
   background: var(--blue-2);
 }
 
+.lb-btn--amazon {
+  background: #f5c443;
+  color: #111;
+  gap: 12px;
+}
+
+.lb-btn--amazon:hover {
+  background: #ecb52a;
+}
+
+.lb-btn--amazon svg,
+.lb-qv__amazon svg {
+  flex: none;
+}
+
 .lb-btn--block {
   display: flex;
   width: 100%;
@@ -1620,6 +1635,50 @@ body:has(.lb) {
   background: #e8eef8;
 }
 
+.lb-qv__opt {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 504px;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.lb-qv__opt strong {
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.lb-qv__primary.lb-qv__amazon {
+  gap: 12px;
+  margin-top: 8px;
+  background: #f5c443;
+  color: #111;
+}
+
+.lb-qv__primary.lb-qv__amazon:hover {
+  background: #ecb52a;
+}
+
+.lb-qv__opt + .lb-qv__secondary {
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.lb-qv__link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #153b70;
+}
+
+.lb-qv__link:hover {
+  text-decoration: underline;
+}
+
 .lb-qv__note {
   margin-top: 11px;
   font-size: 13px;
@@ -1790,6 +1849,7 @@ body:has(.lb) {
   font-size: 40px;
   line-height: 48px;
   width: 520px;
+  max-width: 100%;
   margin-top: 5px;
 }
 
@@ -1811,6 +1871,7 @@ body:has(.lb) {
   line-height: 22px;
   color: var(--gray);
   width: 580px;
+  max-width: 100%;
   margin-top: 17px;
 }
 
@@ -1907,6 +1968,56 @@ body:has(.lb) {
   border-radius: 6px;
   font-family: 'Open Sans', sans-serif;
   font-size: 15px;
+}
+
+/* Dos caminos: Amazon o pedido directo a Goberna (bolsa → WhatsApp). */
+.lb-buy__opt {
+  display: grid;
+  gap: 10px;
+}
+
+.lb-buy__opt-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.lb-buy__opt-label strong {
+  font-size: 22px;
+  line-height: 30px;
+  color: var(--ink);
+}
+
+.lb-buy__opt .lb-buy__row {
+  margin-top: 0;
+}
+
+.lb-buy__opt .lb-btn--amazon,
+.lb-buy__opt .lb-buy__row .lb-btn {
+  min-height: 50px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+}
+
+.lb-buy__or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--gray);
+}
+
+.lb-buy__or::before,
+.lb-buy__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
 .lb-buy__free {
@@ -3313,6 +3424,11 @@ body:has(.lb) {
     gap: 16px;
   }
 
+  /* minmax(0, …): que el selector de formato o los botones no ensanchen la columna más que la pantalla */
+  .lb-product {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .lb-upcoming__card {
     height: auto;
     padding: 22px 150px 22px 22px;
@@ -3615,6 +3731,7 @@ body:has(.lb) {
   .lb-qv__buy,
   .lb-qv__primary,
   .lb-qv__secondary,
+  .lb-qv__opt,
   .lb-qv__foot {
     width: 100%;
   }

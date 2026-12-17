@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, whatsapp, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
-import { Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
+import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
 
 export function FormatTags({ book }: { book: Book }) {
   return (
@@ -169,6 +169,16 @@ export function Gallery({ book, format, compact }: { book: Book; format: Format;
   )
 }
 
+/** Botón amarillo «Comprar en Amazon» con la marca, como el btn-amazon del XD. */
+export function AmazonButton({ url, className = 'lb-btn lb-btn--amazon lb-btn--block', label = 'Comprar en Amazon' }: { url: string; className?: string; label?: string }) {
+  return (
+    <a className={className} href={url} target="_blank" rel="noopener noreferrer">
+      <AmazonMark size={26} />
+      <span>{label}</span>
+    </a>
+  )
+}
+
 /**
  * Bloque de compra según el formato:
  *  - físico: precio Goberna, cantidad (en la ficha), añadir a la bolsa; y el enlace de Amazon
@@ -221,58 +231,67 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
 
   const soon = book.price === null && !book.amazon
   const add = () => cart.add(book.slug, mode === 'page' ? qty : 1)
+  const qtyPicker = mode === 'page' && (
+    <div className="lb-qty">
+      <button type="button" aria-label="Menos" onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
+      <span aria-live="polite">{qty}</span>
+      <button type="button" aria-label="Más" onClick={() => setQty(qty + 1)}>+</button>
+    </div>
+  )
   return (
     <div className="lb-buy">
-      <Price book={book} big />
-      {soon ? (
-        <a className="lb-btn lb-btn--navy lb-btn--block" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">
-          Consultar disponibilidad →
-        </a>
-      ) : book.amazon ? (
-        mode === 'page' ? (
-          <a className="lb-btn lb-btn--navy lb-btn--block" href={book.amazon.url} target="_blank" rel="noopener noreferrer">
-            Comprar en Amazon →
-          </a>
-        ) : (
-          <div className="lb-buy__row">
-            <a className="lb-btn lb-btn--green lb-btn--grow" href={book.amazon.url} target="_blank" rel="noopener noreferrer">
-              Comprar en Amazon →
-            </a>
-            <Link className="lb-btn lb-btn--outline lb-btn--grow" href={bookHref(book.slug)}>
-              Ver ficha completa →
-            </Link>
-          </div>
-        )
-      ) : mode === 'page' ? (
+      {book.amazon ? (
         <>
-          <div className="lb-buy__row">
-            <div className="lb-qty">
-              <button type="button" aria-label="Menos" onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
-              <span aria-live="polite">{qty}</span>
-              <button type="button" aria-label="Más" onClick={() => setQty(qty + 1)}>+</button>
-            </div>
-            <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
-              Añadir a la bolsa →
-            </button>
+          <div className="lb-buy__opt">
+            <p className="lb-buy__opt-label">
+              Compra en Amazon {book.amazon.price ? <strong>{money(book.amazon.price)}</strong> : null}
+            </p>
+            <AmazonButton url={book.amazon.url} />
           </div>
-          <button type="button" className="lb-btn lb-btn--navy lb-btn--block" onClick={add}>
-            Comprar ahora
-          </button>
+          {book.price !== null && (
+            <>
+              <p className="lb-buy__or">o</p>
+              <div className="lb-buy__opt">
+                <p className="lb-buy__opt-label">
+                  Pedido directo a Goberna <strong>{money(book.price)}</strong>
+                </p>
+                <div className="lb-buy__row">
+                  {qtyPicker}
+                  <button type="button" className="lb-btn lb-btn--outline lb-btn--grow" onClick={add}>
+                    <Bag size={18} /> Añadir a la bolsa
+                  </button>
+                </div>
+                <p className="lb-buy__ship">
+                  <Truck /> Envío y pago se coordinan con Goberna por WhatsApp.
+                </p>
+              </div>
+            </>
+          )}
         </>
       ) : (
-        <div className="lb-buy__row">
-          <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
-            Añadir a la bolsa →
-          </button>
-          <Link className="lb-btn lb-btn--outline lb-btn--grow" href={bookHref(book.slug)}>
-            Ver ficha completa →
-          </Link>
-        </div>
-      )}
-      {!book.amazon && (
-        <p className="lb-buy__ship">
-          <Truck /> Consulta costos y plazos de entrega antes de pagar.
-        </p>
+        <>
+          <Price book={book} big />
+          {soon ? (
+            <a className="lb-btn lb-btn--navy lb-btn--block" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">
+              Consultar disponibilidad →
+            </a>
+          ) : (
+            <div className="lb-buy__row">
+              {qtyPicker}
+              <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
+                Añadir a la bolsa →
+              </button>
+              {mode === 'inline' && (
+                <Link className="lb-btn lb-btn--outline lb-btn--grow" href={bookHref(book.slug)}>
+                  Ver ficha completa →
+                </Link>
+              )}
+            </div>
+          )}
+          <p className="lb-buy__ship">
+            <Truck /> Consulta costos y plazos de entrega antes de pagar.
+          </p>
+        </>
       )}
       <SaveShare book={book} />
       {mode === 'page' && book.kindle && (

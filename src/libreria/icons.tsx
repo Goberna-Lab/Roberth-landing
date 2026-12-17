@@ -128,3 +128,15 @@ export const Speaker = ({ size = 22, className }: P) =>
 export const Check = ({ size = 14, className }: P) => svg(size, className, '0 0 24 24', <path d="m5 12 5 5L19 7" />)
 
 export const FORMAT_ICON = { fisico: BookIcon, ebook: Tablet, audio: Headphones } as const
+
+/** Marca de Amazon (como en btn-amazon del XD): cuadro negro, «a» blanca y sonrisa naranja. */
+export const AmazonMark = ({ size = 28, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
+    <rect width="32" height="32" rx="7" fill="#111" />
+    <text x="16" y="19.5" textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="18" fill="#fff">
+      a
+    </text>
+    <path d="M8.6 22.4c4.5 2.5 10.3 2.5 14.8 0" fill="none" stroke="#ff9900" strokeWidth="1.9" strokeLinecap="round" />
+    <path d="M21.2 20.9l2.4 1.4-1.1 2.5" fill="none" stroke="#ff9900" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
