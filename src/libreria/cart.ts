@@ -67,14 +67,23 @@ export const useCartOpen = () => useSyncExternalStore(subscribe, () => open)
 export const lineBook = (l: CartLine) => findBook(l.slug) as Book
 export const cartCount = (ls: CartLine[]) => ls.reduce((n, l) => n + l.qty, 0)
 export const cartSubtotal = (ls: CartLine[]) => ls.reduce((n, l) => n + (lineBook(l).price ?? 0) * l.qty, 0)
+/** Subtotal para mostrar: los libros sin precio (p. ej. PSYOPS II) quedan «por confirmar». */
+export const subtotalLabel = (ls: CartLine[]) => {
+  const pending = ls.some((l) => lineBook(l).price === null)
+  if (pending && ls.every((l) => lineBook(l).price === null)) return 'Por confirmar'
+  return money(cartSubtotal(ls)) + (pending ? ' + por confirmar' : '')
+}
 
 /** El pago se coordina por WhatsApp: el mensaje lleva el pedido completo. */
 export function checkoutHref(ls: CartLine[], promo = '') {
-  const items = ls.map((l) => `• ${l.qty} × ${lineBook(l).title} (libro físico) — ${money((lineBook(l).price ?? 0) * l.qty)}`)
+  const items = ls.map((l) => {
+    const p = lineBook(l).price
+    return `• ${l.qty} × ${lineBook(l).title} (libro físico) — ${p === null ? 'precio por confirmar' : money(p * l.qty)}`
+  })
   const text = [
     'Hola, quiero hacer este pedido en Goberna Editorial:',
     ...items,
-    `Subtotal: ${money(cartSubtotal(ls))}`,
+    `Subtotal: ${subtotalLabel(ls)}`,
     promo ? `Código promocional: ${promo}` : '',
     '¿Me confirman el costo de envío y la forma de pago?',
   ]

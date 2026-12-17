@@ -311,12 +311,8 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
                 <>
                   <p className="lb-qv__price">{priceLabel(book)}</p>
                   <Link className="lb-qv__primary" href={bookHref(book.slug)}>Ver ficha completa →</Link>
-                  {book.price !== null ? (
-                    <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>Añadir a la bolsa</button>
-                  ) : (
-                    <a className="lb-qv__secondary" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a>
-                  )}
-                  <p className="lb-qv__note">Consulta costos y plazos de entrega.</p>
+                  <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>Añadir a la bolsa</button>
+                  <p className="lb-qv__note">{book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega.'}</p>
                 </>
               )}
             </div>

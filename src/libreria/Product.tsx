@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, whatsapp, type Book, type Format } from './data.ts'
+import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
 import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
@@ -229,7 +229,6 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
     )
   }
 
-  const soon = book.price === null && !book.amazon
   const add = () => cart.add(book.slug, mode === 'page' ? qty : 1)
   const qtyPicker = mode === 'page' && (
     <div className="lb-qty">
@@ -271,12 +270,7 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
       ) : (
         <>
           <Price book={book} big />
-          {soon ? (
-            <a className="lb-btn lb-btn--navy lb-btn--block" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">
-              Consultar disponibilidad →
-            </a>
-          ) : (
-            <div className="lb-buy__row">
+          <div className="lb-buy__row">
               {qtyPicker}
               <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
                 Añadir a la bolsa →
@@ -287,9 +281,8 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
                 </Link>
               )}
             </div>
-          )}
           <p className="lb-buy__ship">
-            <Truck /> Consulta costos y plazos de entrega antes de pagar.
+            <Truck /> {book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega antes de pagar.'}
           </p>
         </>
       )}
