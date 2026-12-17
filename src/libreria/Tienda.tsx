@@ -19,8 +19,8 @@ import {
   type Format,
 } from './data.ts'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
-import { FormatPicker, Price, ShareButton } from './Product.tsx'
-import { Chat, Chevron, Heart, Search } from './icons.tsx'
+import { AmazonButton, FormatPicker, Price, ShareButton } from './Product.tsx'
+import { Bag, Chat, Chevron, Heart, Search } from './icons.tsx'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 
 /* ---------- Hero ---------- */
@@ -292,21 +292,33 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
             </div>
           ) : (
             <div className="lb-qv__buy">
-              <p className="lb-qv__price">{priceLabel(book)}</p>
               {book.amazon ? (
                 <>
-                  <a className="lb-qv__primary" href={book.amazon.url} target="_blank" rel="noopener noreferrer">Comprar en Amazon →</a>
-                  <Link className="lb-qv__secondary" href={bookHref(book.slug)}>Ver ficha completa</Link>
+                  <p className="lb-qv__opt">Compra en Amazon {book.amazon.price ? <strong>{money(book.amazon.price)}</strong> : null}</p>
+                  <AmazonButton url={book.amazon.url} className="lb-qv__primary lb-qv__amazon" />
+                  {book.price !== null && (
+                    <>
+                      <p className="lb-qv__opt">Pedido directo a Goberna <strong>{money(book.price)}</strong></p>
+                      <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>
+                        <Bag size={18} /> Añadir a la bolsa
+                      </button>
+                      <p className="lb-qv__note">Envío y pago del pedido a Goberna se coordinan por WhatsApp.</p>
+                    </>
+                  )}
+                  <Link className="lb-qv__link" href={bookHref(book.slug)}>Ver ficha completa →</Link>
                 </>
               ) : (
-                <Link className="lb-qv__primary" href={bookHref(book.slug)}>Ver ficha completa →</Link>
+                <>
+                  <p className="lb-qv__price">{priceLabel(book)}</p>
+                  <Link className="lb-qv__primary" href={bookHref(book.slug)}>Ver ficha completa →</Link>
+                  {book.price !== null ? (
+                    <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>Añadir a la bolsa</button>
+                  ) : (
+                    <a className="lb-qv__secondary" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a>
+                  )}
+                  <p className="lb-qv__note">Consulta costos y plazos de entrega.</p>
+                </>
               )}
-              {book.amazon ? null : book.price !== null ? (
-                <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>Añadir a la bolsa</button>
-              ) : (
-                <a className="lb-qv__secondary" href={whatsapp(`Hola, quiero información sobre la disponibilidad de "${book.title}".`)} target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a>
-              )}
-              {!book.amazon && <p className="lb-qv__note">Consulta costos y plazos de entrega.</p>}
             </div>
           )}
           <div className="lb-qv__foot">
