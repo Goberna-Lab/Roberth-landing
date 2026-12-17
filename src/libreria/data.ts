@@ -15,6 +15,9 @@ export const LIBRERIA_BASE = '/libreria/'
 export const bookHref = (slug: string, format?: Format) =>
   `${LIBRERIA_BASE}${slug}/${format && format !== 'fisico' ? `?formato=${format}` : ''}`
 export const COLECCION_HREF = `${LIBRERIA_BASE}coleccion/`
+/** Banda «Escúchalo gratis, donde prefieras» de la ficha del audiolibro. */
+export const LISTEN_ID = 'lb-plataformas-audio'
+export const listenHref = (slug: string) => `${bookHref(slug, 'audio')}#${LISTEN_ID}`
 
 export const whatsapp = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
 
@@ -55,7 +58,11 @@ export type Book = {
   /** el mismo libro en Amazon (enlace y precio referencial) */
   amazon?: { url: string; price?: number }
   kindle?: { url: string; price: number }
-  audio?: { cover: string; url: string; platform: 'Audible' | 'Amazon' }
+  /**
+   * Audiolibro gratuito: url = Amazon/Audible; spotify = programa con los capítulos;
+   * art = audífonos sobre la portada (banda «Escúchalo gratis, donde prefieras»).
+   */
+  audio?: { cover: string; url: string; platform: 'Audible' | 'Amazon'; spotify?: string; art?: string }
   /** portada 3D de 400×500 (tarjetas, bolsa) */
   card: string
   /** la misma portada en 800×1000 (vista rápida, destacados, lecturas complementarias) */
@@ -112,7 +119,13 @@ export const BOOKS: Book[] = [
     price: 35,
     amazon: { url: AMZ + '6124885050' },
     kindle: { url: AMZ + 'B0FDZNVYMR', price: 9.9 },
-    audio: { cover: img('audio-inteligencia'), url: AMZ + 'B0F4DK5ZWG', platform: 'Amazon' },
+    audio: {
+      cover: img('audio-inteligencia'),
+      url: AMZ + 'B0F4DK5ZWG',
+      platform: 'Amazon',
+      spotify: 'https://open.spotify.com/show/0TTkhvqbjqtsVcAyLEkWCY',
+      art: img('hero-audio-inteligencia'),
+    },
     card: portada('manual-de-inteligencia-y-contrainteligencia', 400),
     cover3d: portada('manual-de-inteligencia-y-contrainteligencia', 800),
     coverAlt: 'Portada de Manual de inteligencia y contrainteligencia',
@@ -152,6 +165,7 @@ export const BOOKS: Book[] = [
       cover: img('audio-oratoria-mini'),
       url: 'https://www.audible.com/es_US/pd/El-Poder-de-la-Oratoria-e-Imagen-Politica-II-Edicion-Audiolibro/B0FQJVQHZM',
       platform: 'Audible',
+      art: img('hero-audio-oratoria'),
     },
     card: portada('el-poder-de-la-oratoria-e-imagen-politica', 400),
     cover3d: portada('el-poder-de-la-oratoria-e-imagen-politica', 800),
@@ -457,14 +471,17 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
 ]
 
-const GOBERNA = 'https://grupogoberna.com/'
+/** Enlaces del menú (los mismos que usa goberna.pe). */
+const ESCUELA = 'https://goberna.pe/escuela-de-gobierno/'
+const REPORTS = 'https://grupogoberna.com/goberna-reports/'
+const CAMPUS = 'https://campus.goberna.pe/'
 
 export const NAV = [
   { label: 'Inicio', href: '/' },
-  { label: 'Escuela', href: GOBERNA },
+  { label: 'Escuela', href: ESCUELA },
   { label: 'Editorial', href: LIBRERIA_BASE, active: true },
-  { label: 'Goberna Reports', href: GOBERNA },
-  { label: 'Mi campus', href: GOBERNA },
+  { label: 'Goberna Reports', href: REPORTS },
+  { label: 'Mi campus', href: CAMPUS },
 ]
 
 export const FOOTER = [
@@ -473,7 +490,7 @@ export const FOOTER = [
     links: [
       { label: 'Catálogo', href: `${LIBRERIA_BASE}#libros` },
       { label: 'Colecciones', href: COLECCION_HREF },
-      { label: 'Audiolibros', href: bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio') },
+      { label: 'Audiolibros', href: listenHref('manual-de-inteligencia-y-contrainteligencia') },
     ],
   },
   {
@@ -488,7 +505,7 @@ export const FOOTER = [
     title: 'Goberna',
     links: [
       { label: 'Sobre el autor', href: '/#roberth' },
-      { label: 'Escuela Goberna', href: GOBERNA },
+      { label: 'Escuela Goberna', href: ESCUELA },
       { label: 'Contacto', href: '/#conversemos' },
     ],
   },
@@ -499,6 +516,6 @@ export const COURSE = {
   title: 'Lleva tu conocimiento más allá.',
   text: 'Complementa tu lectura con formación especializada en inteligencia y análisis.',
   cta: 'Conocer programa',
-  href: GOBERNA,
+  href: 'https://goberna.pe/curso-consultor-politico/',
   image: img('laptop-consultor'),
 }

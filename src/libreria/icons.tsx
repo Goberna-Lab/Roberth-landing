@@ -140,3 +140,11 @@ export const AmazonMark = ({ size = 28, className }: P) => (
     <path d="M21.2 20.9l2.4 1.4-1.1 2.5" fill="none" stroke="#ff9900" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 )
+
+/** Marca de Spotify: círculo verde con tres ondas. */
+export const SpotifyMark = ({ size = 28, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="12" fill="#1ed760" />
+    <path d="M6.3 9.2c3.9-1.2 8.3-.9 11.5 1M6.9 12.3c3.2-.9 6.8-.6 9.6.9M7.6 15.2c2.6-.6 5.3-.4 7.5.8" fill="none" stroke="#000" strokeWidth="1.8" strokeLinecap="round" />
+  </svg>
+)

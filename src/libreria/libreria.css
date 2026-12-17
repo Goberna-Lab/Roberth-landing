@@ -2151,6 +2151,176 @@ body:has(.lb) {
   margin-top: 1px;
 }
 
+/* Banda «Escúchalo gratis, donde prefieras» (ficha del audiolibro) */
+.lb-listen {
+  position: relative;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+  margin-top: 45px;
+  padding: 36px 56px;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+    #0c0e13;
+  color: #fff;
+  scroll-margin-top: 100px;
+  overflow: hidden;
+}
+
+.lb-listen__corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #c9a46e;
+}
+
+.lb-listen__corner--tl {
+  top: 16px;
+  left: 16px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.lb-listen__corner--br {
+  right: 16px;
+  bottom: 16px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.lb-listen__art {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.5));
+}
+
+.lb-listen__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #e7e9ee;
+}
+
+.lb-listen__eyebrow::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1ed760;
+  box-shadow: 0 0 0 4px rgb(30 215 96 / 0.18);
+}
+
+.lb-listen h2 {
+  margin-top: 12px;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 42px;
+  color: #fff;
+}
+
+.lb-listen h2 em {
+  font-style: normal;
+  color: #f5c443;
+}
+
+.lb-listen__lead {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 21px;
+  font-style: italic;
+  color: #c9ced8;
+}
+
+.lb-listen__lead em {
+  font-style: normal;
+  font-weight: 700;
+  color: #fff;
+}
+
+.lb-listen__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+
+.lb-listen__btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 250px;
+  height: 66px;
+  padding: 0 20px 0 12px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+
+.lb-listen__btn:hover {
+  transform: translateY(-2px);
+}
+
+.lb-listen__btn span:not(.lb-listen__icon) {
+  display: grid;
+  flex: 1;
+  text-align: left;
+}
+
+.lb-listen__btn small {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.lb-listen__btn strong {
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 800;
+}
+
+.lb-listen__btn b {
+  font-size: 20px;
+}
+
+.lb-listen__btn--amazon {
+  background: #f5c443;
+  color: #111;
+}
+
+.lb-listen__btn--amazon:hover {
+  background: #ecb52a;
+}
+
+.lb-listen__btn--spotify {
+  background: #0f1712;
+  border-color: #1ed760;
+  color: #fff;
+}
+
+.lb-listen__btn--spotify small {
+  color: #1ed760;
+}
+
+.lb-listen__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 7px;
+  background: #1a1f1c;
+}
+
 .lb-platforms-note {
   margin: 12px 0 56px;
   font-size: 13px;
@@ -3831,6 +4001,27 @@ body:has(.lb) {
 
 /* Hero en celular (< 760px): una columna; en las láminas de libro la portada va junto al título. */
 @media (max-width: 759.98px) {
+  .lb-listen {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 30px 22px;
+    text-align: left;
+  }
+
+  .lb-listen__art {
+    max-height: 220px;
+  }
+
+  .lb-listen h2 {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .lb-listen__btn {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
   .lb-hero__slide {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;

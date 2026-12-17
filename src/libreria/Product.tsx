@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, type Book, type Format } from './data.ts'
+import { FORMAT_LABEL, FORMAT_SHORT, LISTEN_ID, bookHref, img, listenHref, money, priceLabel, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
 import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
@@ -169,6 +169,9 @@ export function Gallery({ book, format, compact }: { book: Book; format: Format;
   )
 }
 
+/** «Amazon y Spotify», «Amazon»… según dónde esté el audiolibro. */
+export const listenPlaces = (book: Book) => ['Amazon', book.audio?.spotify && 'Spotify'].filter(Boolean).join(' y ')
+
 /** Botón amarillo «Comprar en Amazon» con la marca, como el btn-amazon del XD. */
 export function AmazonButton({ url, className = 'lb-btn lb-btn--amazon lb-btn--block', label = 'Comprar en Amazon' }: { url: string; className?: string; label?: string }) {
   return (
@@ -192,21 +195,20 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
     return (
       <div className="lb-buy">
         <p className="lb-buy__free">Acceso gratuito disponible</p>
-        <p className="lb-buy__hint">Escúchalo gratis en {book.audio.platform === 'Audible' ? 'Audible' : 'Audible (Amazon)'}. Consulta las condiciones de acceso en la plataforma.</p>
-        <a className="lb-btn lb-btn--green lb-btn--block" href={book.audio.url} target="_blank" rel="noopener noreferrer">
-          Escuchar en Audible →
+        <p className="lb-buy__hint">Escúchalo gratis en {listenPlaces(book)}. Consulta las condiciones de acceso en la plataforma.</p>
+        <a
+          className="lb-btn lb-btn--green lb-btn--block"
+          href={mode === 'page' ? `#${LISTEN_ID}` : listenHref(book.slug)}
+          onClick={(e) => {
+            if (mode !== 'page') return
+            e.preventDefault()
+            document.getElementById(LISTEN_ID)?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
+          Escuchar ahora →
         </a>
         <hr />
-        <SaveShare
-          book={book}
-          extra={
-            mode === 'inline' ? (
-              <Link className="lb-underline" href={bookHref(book.slug, 'audio')}>
-                Abrir landing del audiolibro <Chevron size={14} />
-              </Link>
-            ) : undefined
-          }
-        />
+        <SaveShare book={book} />
       </div>
     )
   }

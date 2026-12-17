@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { LIBRERIA_BASE, SHIPPING, bookHref, img, money, related, whatsapp, type Book, type Format } from './data.ts'
+import { LIBRERIA_BASE, LISTEN_ID, SHIPPING, bookHref, img, money, related, whatsapp, type Book, type Format } from './data.ts'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
 import { AuthorLine, BuyBox, FormatPicker, Gallery, Price } from './Product.tsx'
-import { BookOpen, External, Heart, Target, Users } from './icons.tsx'
+import { AmazonMark, BookOpen, External, Heart, SpotifyMark, Target, Users } from './icons.tsx'
 import { toggleSaved, useSaved } from './cart.ts'
 
 const formatFromUrl = (b: Book): Format => {
@@ -15,27 +15,44 @@ type Tab = (typeof TABS)[number]
 
 function Platforms({ book, format }: { book: Book; format: Format }) {
   if (format === 'audio' && book.audio) {
+    const a = book.audio
     return (
       <div className="lb-wrap">
-      <section id="lb-plataformas-audio" className="lb-platforms">
-        <p className="lb-eyebrow lb-eyebrow--gold">Plataformas de audio</p>
-        <h2>Escúchalo donde prefieras</h2>
-        <p>El audiolibro está disponible con acceso gratuito.</p>
-        <div className="lb-platforms__audio">
-          {book.audio.platform === 'Amazon' ? (
-            <a href={book.audio.url} target="_blank" rel="noopener noreferrer" className="lb-platforms__img">
-              <img src={img('btn-amazon')} alt="Escuchar en Amazon" width={393} height={93} />
-            </a>
-          ) : (
-            <a href={book.audio.url} target="_blank" rel="noopener noreferrer" className="lb-platforms__audible">
-              <span>Escuchar en</span>
-              <strong>Audible</strong>
-              <External size={18} />
-            </a>
-          )}
-        </div>
-      </section>
-      <p className="lb-platforms-note">El acceso gratuito está sujeto a las condiciones de la plataforma.</p>
+        <section id={LISTEN_ID} className="lb-listen">
+          <i className="lb-listen__corner lb-listen__corner--tl" aria-hidden="true" />
+          <i className="lb-listen__corner lb-listen__corner--br" aria-hidden="true" />
+          <img className="lb-listen__art" src={a.art ?? a.cover} alt={`Audiolibro de ${book.title}`} loading="lazy" />
+          <div className="lb-listen__body">
+            <p className="lb-listen__eyebrow">Acceso liberado</p>
+            <h2>
+              Escúchalo <em>gratis</em>,<br /> donde prefieras.
+            </h2>
+            <p className="lb-listen__lead">
+              <em>{book.title}</em> en formato audiolibro.
+            </p>
+            <div className="lb-listen__btns">
+              <a className="lb-listen__btn lb-listen__btn--amazon" href={a.url} target="_blank" rel="noopener noreferrer">
+                <AmazonMark size={40} />
+                <span>
+                  <small>Escuchar en</small>
+                  <strong>Amazon</strong>
+                </span>
+                <b aria-hidden="true">→</b>
+              </a>
+              {a.spotify && (
+                <a className="lb-listen__btn lb-listen__btn--spotify" href={a.spotify} target="_blank" rel="noopener noreferrer">
+                  <span className="lb-listen__icon"><SpotifyMark size={26} /></span>
+                  <span>
+                    <small>Escuchar en</small>
+                    <strong>Spotify</strong>
+                  </span>
+                  <b aria-hidden="true">→</b>
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+        <p className="lb-platforms-note">El acceso gratuito está sujeto a las condiciones de cada plataforma.</p>
       </div>
     )
   }

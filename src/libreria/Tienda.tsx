@@ -11,6 +11,7 @@ import {
   coverSrcSet,
   findBook,
   img,
+  listenHref,
   money,
   priceLabel,
   whatsapp,
@@ -19,7 +20,7 @@ import {
   type Format,
 } from './data.ts'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
-import { AmazonButton, FormatPicker, Price, ShareButton } from './Product.tsx'
+import { AmazonButton, FormatPicker, Price, ShareButton, listenPlaces } from './Product.tsx'
 import { Bag, Chat, Chevron, Heart, Search } from './icons.tsx'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 
@@ -280,9 +281,8 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
           {audio ? (
             <div className="lb-qv__buy">
               <p className="lb-qv__free">Acceso gratuito disponible</p>
-              <p className="lb-qv__hint">Escúchalo gratis en Audible. Consulta las condiciones de acceso en la plataforma.</p>
-              <a className="lb-qv__primary" href={book.audio!.url} target="_blank" rel="noopener noreferrer">Ver opciones para escuchar →</a>
-              <p className="lb-qv__center">Audible</p>
+              <p className="lb-qv__hint">Escúchalo gratis en {listenPlaces(book)}. Consulta las condiciones de acceso en la plataforma.</p>
+              <Link className="lb-qv__primary" href={listenHref(book.slug)}>Escuchar ahora →</Link>
             </div>
           ) : ebook ? (
             <div className="lb-qv__buy">
@@ -322,11 +322,6 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
               <Heart filled={saved} /> {saved ? 'Guardado' : 'Guardar'}
             </button>
             <ShareButton book={book} />
-            {audio && (
-              <Link className="lb-qv__landing" href={bookHref(book.slug, 'audio')}>
-                Abrir landing del audiolibro <Chevron size={14} />
-              </Link>
-            )}
           </div>
         </div>
       </div>
