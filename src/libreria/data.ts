@@ -7,6 +7,11 @@ import { AUDIO_LANDING, WHATSAPP_URL } from '../data.ts'
 export const img = (name: string) => `${import.meta.env.BASE_URL}libreria/${name}.webp`
 /** Portada 3D normalizada (scripts/portadas.mjs): 400×500 para tarjetas y 800×1000 para la vista rápida. */
 const portada = (slug: string, size: 400 | 800) => `${import.meta.env.BASE_URL}libreria/portadas/${slug}-${size}.webp`
+/** Videos de la galería: el .mp4 y su póster (.webp) con el mismo nombre en libreria/videos/. */
+const video = (name: string, label: string): GalleryImage => {
+  const base = `${import.meta.env.BASE_URL}libreria/videos/${name}`
+  return { src: `${base}.webp`, label, video: `${base}.mp4` }
+}
 /** srcset de la portada de un libro (las dos versiones de scripts/portadas.mjs). */
 export const coverSrcSet = (b: Book) => `${b.card} 400w, ${b.cover3d} 800w`
 
@@ -41,7 +46,8 @@ export const CATEGORIES = [
 ] as const
 export type Category = (typeof CATEGORIES)[number]
 
-export type GalleryImage = { src: string; label: string }
+/** Una vista de la galería; con video, src es su cuadro de portada (miniatura y póster). */
+export type GalleryImage = { src: string; label: string; video?: string }
 export type Spec = [string, string]
 
 export type Book = {
@@ -353,7 +359,11 @@ export const BOOKS: Book[] = [
     card: portada('la-orden-del-susurro', 400),
     cover3d: portada('la-orden-del-susurro', 800),
     coverAlt: 'Portada de La Orden del Susurro',
-    gallery: [{ src: portada('la-orden-del-susurro', 800), label: 'Portada' }],
+    gallery: [
+      { src: portada('la-orden-del-susurro', 800), label: 'Portada' },
+      video('susurro-video-1', 'Reseña'),
+      video('susurro-video-2', 'Tráiler'),
+    ],
     badge: 'Preventa',
   },
   {

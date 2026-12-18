@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, reserveHref, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
-import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck, WhatsAppMark } from './icons.tsx'
+import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Play, Share, Truck, WhatsAppMark } from './icons.tsx'
 
 export function FormatTags({ book }: { book: Book }) {
   return (
@@ -123,12 +123,14 @@ export function AuthorLine() {
   )
 }
 
-/** Imagen principal + miniaturas (portada, contraportada, lomo, interior). */
+/** Imagen principal + miniaturas (portada, contraportada, lomo, interior o videos). */
 export function Gallery({ book, format, compact }: { book: Book; format: Format; compact?: boolean }) {
   const [i, setI] = useState(0)
   const saved = useSaved().includes(book.slug)
   const audio = format === 'audio' && book.audio
-  const main = audio ? book.audio!.cover : book.gallery[Math.min(i, book.gallery.length - 1)].src
+  const view = book.gallery[Math.min(i, book.gallery.length - 1)]
+  const main = audio ? book.audio!.cover : view.src
+  const clip = !audio && view.video
   return (
     <div className="lb-gallery">
       <div className="lb-gallery__main">
@@ -137,17 +139,23 @@ export function Gallery({ book, format, compact }: { book: Book; format: Format;
         <button type="button" className="lb-gallery__fav" aria-label={saved ? 'Quitar de guardados' : 'Guardar'} aria-pressed={saved} onClick={() => toggleSaved(book.slug)}>
           <Heart size={18} filled={saved} />
         </button>
-        <img
-          src={main}
-          alt={`Portada de ${book.title}`}
-          onLoad={(e) => {
-            // No agrandar imágenes chicas más allá de su tamaño real.
-            const el = e.currentTarget
-            el.style.maxWidth = `${el.naturalWidth}px`
-            el.style.maxHeight = `${el.naturalHeight}px`
-          }}
-        />
-        <span className="lb-gallery__ref">Imagen referencial</span>
+        {clip ? (
+          // Se elige con un clic en la miniatura, así que arranca solo y con sonido.
+          <video key={clip} className="lb-gallery__video" src={clip} poster={main} controls autoPlay playsInline preload="metadata" aria-label={`${view.label} de ${book.title}`} />
+        ) : (
+          <img
+            key={main}
+            src={main}
+            alt={`Portada de ${book.title}`}
+            onLoad={(e) => {
+              // No agrandar imágenes chicas más allá de su tamaño real.
+              const el = e.currentTarget
+              el.style.maxWidth = `${el.naturalWidth}px`
+              el.style.maxHeight = `${el.naturalHeight}px`
+            }}
+          />
+        )}
+        {!clip && <span className="lb-gallery__ref">Imagen referencial</span>}
       </div>
       {compact ? null : audio ? (
         <p className="lb-gallery__audio">
@@ -159,6 +167,11 @@ export function Gallery({ book, format, compact }: { book: Book; format: Format;
             {book.gallery.map((g, k) => (
               <button key={g.label} type="button" className={k === i ? 'is-active' : undefined} aria-pressed={k === i} onClick={() => setI(k)}>
                 <img src={g.src} alt="" />
+                {g.video && (
+                  <i className="lb-gallery__play" aria-hidden="true">
+                    <Play size={12} />
+                  </i>
+                )}
                 <span>{g.label}</span>
               </button>
             ))}
