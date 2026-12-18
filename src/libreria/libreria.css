@@ -3008,6 +3008,8 @@ body:has(.lb) {
   padding-block: 72px 64px;
   background: linear-gradient(180deg, #edf2f7 0%, #e3eaf4 100%);
   overflow: hidden;
+  /* destino de «Audiolibros» (barra superior, banner y pie): que la cabecera fija no lo tape */
+  scroll-margin-top: 78px;
 }
 
 .lb-audio {
