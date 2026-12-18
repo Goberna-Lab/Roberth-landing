@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FORMAT_LABEL, FORMAT_SHORT, LISTEN_ID, bookHref, img, listenHref, money, priceLabel, type Book, type Format } from './data.ts'
+import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, reserveHref, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
 import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
@@ -196,16 +196,8 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
       <div className="lb-buy">
         <p className="lb-buy__free">Acceso gratuito disponible</p>
         <p className="lb-buy__hint">Escúchalo gratis en {listenPlaces(book)}. Consulta las condiciones de acceso en la plataforma.</p>
-        <a
-          className="lb-btn lb-btn--green lb-btn--block"
-          href={mode === 'page' ? `#${LISTEN_ID}` : listenHref(book.slug)}
-          onClick={(e) => {
-            if (mode !== 'page') return
-            e.preventDefault()
-            document.getElementById(LISTEN_ID)?.scrollIntoView({ behavior: 'smooth' })
-          }}
-        >
-          Escuchar ahora →
+        <a className="lb-btn lb-btn--green lb-btn--block" href={book.audio.landing} target="_blank" rel="noopener noreferrer">
+          Escuchar ahora
         </a>
         <hr />
         <SaveShare book={book} />
@@ -288,6 +280,11 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
                 </Link>
               )}
             </div>
+          )}
+          {book.reserve && (
+            <a className="lb-btn lb-btn--gold lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
+              Reserva tu libro físico ahora →
+            </a>
           )}
           <p className="lb-buy__ship">
             <Truck /> {book.preorder ? 'Reserva tu ejemplar en la preventa; te confirmamos envío y pago.' : book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega antes de pagar.'}

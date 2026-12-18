@@ -19,10 +19,16 @@ export function Audiobooks() {
         <ul className="m-audio__list">
           {AUDIOBOOKS.map((item, i) => (
             <li key={item.title} className="m-audio__item" data-reveal>
-              <img className="m-audio__cover" src={item.cover} alt="" loading="lazy" width={item.img.w} height={item.img.h} />
+              <a className="m-audio__cover" href={item.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                <img src={item.cover} alt="" loading="lazy" width={item.img.w} height={item.img.h} />
+              </a>
               <div>
                 <span className="m-book__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="m-book__title">{oneLine(item.title)}</h3>
+                <h3 className="m-book__title">
+                  <a href={item.url} className="m-audio__title-link" target="_blank" rel="noopener noreferrer">
+                    {oneLine(item.title)}
+                  </a>
+                </h3>
                 <a href={item.url} className="m-more" target="_blank" rel="noopener noreferrer">
                   {AUDIOBOOKS_INTRO.cta}
                   <IconArrowRight size={16} />

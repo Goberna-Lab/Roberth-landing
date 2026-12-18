@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
+  AUDIO_HREF,
   BOOKS,
   CATEGORIES,
   COLECCION_HREF,
@@ -11,7 +12,6 @@ import {
   coverSrcSet,
   findBook,
   img,
-  listenHref,
   money,
   priceLabel,
   whatsapp,
@@ -282,7 +282,7 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
             <div className="lb-qv__buy">
               <p className="lb-qv__free">Acceso gratuito disponible</p>
               <p className="lb-qv__hint">Escúchalo gratis en {listenPlaces(book)}. Consulta las condiciones de acceso en la plataforma.</p>
-              <Link className="lb-qv__primary" href={listenHref(book.slug)}>Escuchar ahora →</Link>
+              <Link className="lb-qv__primary" href={book.audio!.landing}>Escuchar ahora</Link>
             </div>
           ) : ebook ? (
             <div className="lb-qv__buy">
@@ -558,7 +558,7 @@ function Guidance() {
             <h2>El conocimiento también se escucha.</h2>
             <p>Descubre los audiolibros y sus opciones de acceso.</p>
             <p className="lb-guide__free">Acceso gratuito disponible*</p>
-            <Link className="lb-guide__link" href={bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio')}>
+            <Link className="lb-guide__link" href={AUDIO_HREF}>
               Elegir mi audiolibro →
             </Link>
           </div>
