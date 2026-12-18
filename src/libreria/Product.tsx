@@ -277,7 +277,12 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
       ) : (
         <>
           <Price book={book} big />
-          <div className="lb-buy__row">
+          {book.preorder ? (
+            <a className="lb-btn lb-btn--green lb-btn--block" href={book.preorder} target="_blank" rel="noopener noreferrer">
+              Reservar en preventa →
+            </a>
+          ) : (
+            <div className="lb-buy__row">
               {qtyPicker}
               <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
                 Añadir a la bolsa →
@@ -288,8 +293,9 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
                 </Link>
               )}
             </div>
+          )}
           <p className="lb-buy__ship">
-            <Truck /> {book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega antes de pagar.'}
+            <Truck /> {book.preorder ? 'Reserva tu ejemplar en la preventa; te confirmamos envío y pago.' : book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega antes de pagar.'}
           </p>
         </>
       )}

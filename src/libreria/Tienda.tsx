@@ -310,9 +310,18 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
               ) : (
                 <>
                   <p className="lb-qv__price">{priceLabel(book)}</p>
-                  <Link className="lb-qv__primary" href={bookHref(book.slug)}>Ver ficha completa →</Link>
-                  <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>Añadir a la bolsa</button>
-                  <p className="lb-qv__note">{book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega.'}</p>
+                  {book.preorder ? (
+                    <>
+                      <a className="lb-qv__primary" href={book.preorder} target="_blank" rel="noopener noreferrer">Reservar en preventa →</a>
+                      <Link className="lb-qv__secondary" href={bookHref(book.slug)}>Ver ficha completa</Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link className="lb-qv__primary" href={bookHref(book.slug)}>Ver ficha completa →</Link>
+                      <button type="button" className="lb-qv__secondary" onClick={() => cart.add(book.slug)}>Añadir a la bolsa</button>
+                    </>
+                  )}
+                  <p className="lb-qv__note">{book.preorder ? 'Reserva tu ejemplar en la preventa.' : book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega.'}</p>
                 </>
               )}
             </div>
