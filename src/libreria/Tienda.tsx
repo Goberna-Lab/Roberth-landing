@@ -21,7 +21,7 @@ import {
 } from './data.ts'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
 import { AmazonButton, FormatPicker, Price, ShareButton, listenPlaces } from './Product.tsx'
-import { Bag, Chat, Chevron, Heart, Search } from './icons.tsx'
+import { Bag, Chevron, Heart, Search } from './icons.tsx'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 
 /* ---------- Hero ---------- */
@@ -532,20 +532,7 @@ function Guidance() {
       <div className="lb-wrap lb-guide">
         <article>
           <div>
-            <p className="lb-eyebrow">05 / Orientación editorial</p>
-            <h2>¿No sabes por dónde empezar?</h2>
-            <p>Te ayudamos a elegir según tus intereses y formato preferido.</p>
-            <a className="lb-btn lb-btn--navy" href={whatsapp('Hola, quiero que me ayuden a elegir un libro de Goberna Editorial.')} target="_blank" rel="noopener noreferrer">
-              Contacta un asesor →
-            </a>
-          </div>
-          <span className="lb-guide__bubble">
-            <Chat />
-          </span>
-        </article>
-        <article>
-          <div>
-            <p className="lb-eyebrow">05 / Audiolibros</p>
+            <p className="lb-eyebrow">06 / Audiolibros</p>
             <h2>El conocimiento también se escucha.</h2>
             <p>Descubre los audiolibros y sus opciones de acceso.</p>
             <p className="lb-guide__free">Acceso gratuito disponible*</p>

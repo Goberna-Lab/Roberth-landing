@@ -11,6 +11,7 @@ import {
   EXPERIENCE,
   EXPERIENCE_LAYOUT,
   FOOTER_COLUMNS,
+  footerLinkHref,
   HEADER,
   HERO,
   NAV,
@@ -814,7 +815,7 @@ function Footer() {
             <ul className="footer__links">
               {col.links.map((link) => (
                 <li key={link}>
-                  <a href={col.title === 'LIBROS' ? '#publicaciones' : '#conferencias'}>{link}</a>
+                  <a href={footerLinkHref(col.title, link)}>{link}</a>
                 </li>
               ))}
             </ul>

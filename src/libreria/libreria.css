@@ -1309,7 +1309,7 @@ body:has(.lb) {
   position: relative;
   height: 208px;
   margin: 0 19px;
-  background: #f3f5f8;
+  background: transparent;
   border-radius: 8px;
   display: block;
 }
@@ -1321,6 +1321,8 @@ body:has(.lb) {
   width: 100%;
   height: calc(100% - 8px);
   object-fit: contain;
+  /* Sin recuadro: la portada flota sobre el fondo de la página con una sombra suave. */
+  filter: drop-shadow(0 10px 12px rgba(16, 32, 64, 0.16)) drop-shadow(0 2px 3px rgba(16, 32, 64, 0.1));
   transition: transform 0.3s;
 }
 
@@ -2964,8 +2966,7 @@ body:has(.lb) {
 
 .lb-guide {
   display: grid;
-  grid-template-columns: repeat(2, 626px);
-  justify-content: space-between;
+  grid-template-columns: 1fr;
 }
 
 .lb-guide article {
@@ -2983,40 +2984,18 @@ body:has(.lb) {
 
 .lb-guide h2 {
   font-weight: 700;
-  font-size: 30px;
-  line-height: 41px;
-  width: 330px;
-  margin-top: 1px;
-}
-
-.lb-guide article + article h2 {
   font-size: 28px;
   line-height: 38px;
   width: 360px;
+  margin-top: 1px;
 }
 
 .lb-guide p:not(.lb-eyebrow) {
   font-size: 16px;
   line-height: 22px;
   color: var(--gray);
-  width: 400px;
-  margin-top: 8px;
-}
-
-.lb-guide article + article p:not(.lb-eyebrow) {
   width: 336px;
   margin-top: 7px;
-}
-
-.lb-guide .lb-btn {
-  position: absolute;
-  left: 21px;
-  top: 186px;
-  min-height: 45px;
-  padding: 0 20px;
-  border-radius: 4px;
-  font-family: 'Open Sans', sans-serif;
-  font-size: 15px;
 }
 
 .lb-guide .lb-guide__free {
@@ -3040,22 +3019,9 @@ body:has(.lb) {
   line-height: 23px;
 }
 
-.lb-guide__bubble {
-  position: absolute;
-  left: 473px;
-  top: 65px;
-  width: 124px;
-  height: 124px;
-  border-radius: 50%;
-  background: #edf2f7;
-  display: grid;
-  place-items: center;
-  color: #123b78;
-}
-
 .lb-guide__audios {
   position: absolute;
-  left: 423px;
+  right: 60px;
   top: 60px;
   display: flex;
   gap: 4px;
@@ -3851,10 +3817,8 @@ body:has(.lb) {
   .lb-collections .lb-btn,
   .lb-box img,
   .lb-box .lb-btn,
-  .lb-guide .lb-btn,
   .lb-guide .lb-guide__free,
   .lb-guide__link,
-  .lb-guide__bubble,
   .lb-guide__audios,
   .lb-course .lb-btn,
   .lb-course img {
@@ -3901,14 +3865,8 @@ body:has(.lb) {
   }
 
   .lb-guide h2,
-  .lb-guide p:not(.lb-eyebrow),
-  .lb-guide article + article h2,
-  .lb-guide article + article p:not(.lb-eyebrow) {
+  .lb-guide p:not(.lb-eyebrow) {
     width: auto;
-  }
-
-  .lb-guide .lb-btn {
-    margin-top: 18px;
   }
 
   .lb-guide .lb-guide__free {
@@ -3918,10 +3876,6 @@ body:has(.lb) {
   .lb-guide__link {
     display: inline-block;
     margin-top: 4px;
-  }
-
-  .lb-guide__bubble {
-    display: none;
   }
 
   .lb-guide__audios {
