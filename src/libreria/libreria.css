@@ -1970,9 +1970,37 @@ body:has(.lb) {
   font-size: 15px;
 }
 
-/* «Reserva tu libro físico ahora» (WhatsApp de reservas), bajo «Añadir a la bolsa». */
-.lb-buy .lb-buy__reserve {
-  margin-top: 12px;
+/* Compra de los libros con reserva: precio y dos botones, sin marco y con aire entre ellos. */
+.lb-offer {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.lb-offer__price {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 43px;
+  color: var(--ink);
+}
+
+.lb-offer .lb-buy__row {
+  margin-top: 8px;
+}
+
+.lb-offer .lb-buy__reserve {
+  min-height: 48px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 15px;
+}
+
+@media (max-width: 759.98px) {
+  .lb-offer .lb-buy__reserve {
+    padding-inline: 12px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
 }
 
 /* Dos caminos: Amazon o pedido directo a Goberna (bolsa → WhatsApp). */
@@ -2182,12 +2210,10 @@ body:has(.lb) {
 .lb-reserve__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
 }
 
 .lb-reserve__grid li {
@@ -2196,11 +2222,10 @@ body:has(.lb) {
   align-items: center;
   gap: 14px;
   padding: 26px 28px 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
   text-align: center;
-}
-
-.lb-reserve__grid li + li {
-  border-left: 1px solid var(--line);
 }
 
 .lb-reserve__mark {
@@ -2284,11 +2309,7 @@ body:has(.lb) {
 
   .lb-reserve__grid {
     grid-template-columns: 1fr;
-  }
-
-  .lb-reserve__grid li + li {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+    gap: 14px;
   }
 
   .lb-reserve__grid li {

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, reserveHref, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
-import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
+import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck, WhatsAppMark } from './icons.tsx'
 
 export function FormatTags({ book }: { book: Book }) {
   return (
@@ -261,6 +261,19 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
             </>
           )}
         </>
+      ) : book.reserve ? (
+        <div className="lb-offer">
+          <p className="lb-offer__price">{priceLabel(book)}</p>
+          <div className="lb-buy__row">
+            {qtyPicker}
+            <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
+              <Bag size={18} /> Añadir a la bolsa
+            </button>
+          </div>
+          <a className="lb-btn lb-btn--gold lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppMark size={19} /> Reserva tu libro físico ahora →
+          </a>
+        </div>
       ) : (
         <>
           <Price book={book} big />
@@ -280,11 +293,6 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
                 </Link>
               )}
             </div>
-          )}
-          {book.reserve && (
-            <a className="lb-btn lb-btn--gold lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
-              Reserva tu libro físico ahora →
-            </a>
           )}
           <p className="lb-buy__ship">
             <Truck /> {book.preorder ? 'Reserva tu ejemplar en la preventa; te confirmamos envío y pago.' : book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega antes de pagar.'}

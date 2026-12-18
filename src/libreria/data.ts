@@ -362,7 +362,7 @@ export const BOOKS: Book[] = [
     specs: [['Autor', AUTOR], ['Edición', 'Segunda edición']],
     contents: [],
     formats: ['fisico'],
-    price: null,
+    price: 28,
     reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AMAZON },
     card: portada('psyops-ii-edicion', 400),
     cover3d: portada('psyops-ii-edicion', 800),
