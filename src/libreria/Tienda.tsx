@@ -92,6 +92,18 @@ function Hero() {
       {/* hero-fondo trae al autor dibujado a la derecha; las láminas de libros van sobre la biblioteca sola. */}
       <div className={`lb-hero__bg lb-hero__bg--autor${ready && foto ? ' is-active' : ''}`} style={{ backgroundImage: `url(${img('hero-fondo')})` }} aria-hidden="true" />
       <div className={`lb-hero__bg lb-hero__bg--libros${ready && !foto ? ' is-active' : ''}`} style={{ backgroundImage: `${HERO_VELO}, url(${img('hero-biblioteca')})` }} aria-hidden="true" />
+      {/* Banners de lámina (solo en escritorio): van sobre la biblioteca y traen su propio libro. */}
+      {HERO_SLIDES.map(
+        (s, k) =>
+          s.banner && (
+            <div
+              key={k}
+              className={`lb-hero__bg lb-hero__bg--banner${ready && k === i ? ' is-active' : ''}`}
+              style={{ backgroundImage: `url(${s.banner.src}), ${s.banner.fill.startsWith('#') ? `linear-gradient(${s.banner.fill}, ${s.banner.fill})` : s.banner.fill}` }}
+              aria-hidden="true"
+            />
+          ),
+      )}
       <img className={`lb-hero__img${ready && foto ? ' is-active' : ''}`} src={img('hero-autor')} alt="" width={1288} height={930} fetchPriority="high" />
       <div className="lb-hero__in">
         {/* Todas las láminas en la misma celda: el hero toma el alto de la más alta y no salta al cambiar. */}
@@ -101,7 +113,7 @@ function Hero() {
             return (
               <div
                 key={k}
-                className={`lb-hero__slide lb-hero__slide--${s.kind}${s.images.length > 1 ? ' lb-hero__slide--dos' : ''}${k === active ? ' is-active' : ''}`}
+                className={`lb-hero__slide lb-hero__slide--${s.kind}${s.images.length > 1 ? ' lb-hero__slide--dos' : ''}${s.banner ? ' lb-hero__slide--banner' : ''}${k === active ? ' is-active' : ''}`}
                 role="group"
                 aria-roledescription="lámina"
                 aria-label={`${k + 1} de ${n}`}

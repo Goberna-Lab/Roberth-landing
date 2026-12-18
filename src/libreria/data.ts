@@ -502,6 +502,11 @@ export type HeroSlide = {
   images: { src: string; alt: string }[]
   /** precio junto al botón (o una nota, si no hay precio) */
   price?: { now?: string; was?: string; note?: string }
+  /**
+   * Banner a todo el ancho que ya trae el libro a la derecha (en escritorio reemplaza a la
+   * biblioteca y a las portadas). fill: el color del borde izquierdo, para pantallas muy anchas.
+   */
+  banner?: { src: string; fill: string }
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -523,6 +528,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     href: bookHref('la-orden-del-susurro'),
     images: [{ src: img('hero-susurro'), alt: 'Portada de La Orden del Susurro' }],
     price: { now: money(20), was: money(35) },
+    banner: { src: img('banner-susurro'), fill: 'linear-gradient(#040d13, #15212c)' },
   },
   {
     kind: 'libro',
@@ -533,6 +539,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     href: bookHref('psyops-ii-edicion'),
     images: [{ src: img('hero-psyops'), alt: 'Portada de PSYOPS, segunda edición' }],
     price: { note: 'Presentación: 19 de diciembre' },
+    banner: { src: img('banner-psyops'), fill: '#010d10' },
   },
   {
     kind: 'coleccion',
@@ -553,6 +560,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       { src: img('hero-audio-oratoria'), alt: 'Audiolibro de El poder de la oratoria e imagen política' },
       { src: img('hero-audio-inteligencia'), alt: 'Audiolibro del Manual de inteligencia y contrainteligencia' },
     ],
+    banner: { src: img('banner-audiolibros'), fill: 'linear-gradient(#070707, #0d0d0e)' },
   },
 ]
 

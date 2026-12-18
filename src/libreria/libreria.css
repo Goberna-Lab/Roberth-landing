@@ -655,6 +655,13 @@ body:has(.lb) {
     transform 1.8s var(--lb-hero-ease);
 }
 
+/* Banners: se ven enteros a lo alto, pegados a la derecha; si la pantalla es más ancha que el
+ * banner, el resto se rellena con el color de su borde izquierdo (segunda capa). */
+.lb-hero__bg--banner {
+  background-size: auto 100%, cover;
+  background-position: right center, center;
+}
+
 /* La foto en alta resolución encima, alineada con el fondo (x 776–1440 del XD). Entra desde la derecha. */
 .lb-hero__img {
   position: absolute;
@@ -876,6 +883,20 @@ body:has(.lb) {
     height: 384px;
     max-height: none;
     max-width: none;
+  }
+}
+
+/* Con banner, el libro ya viene en la imagen: las portadas sueltas no se muestran (guardan su
+ * lugar para que el texto no invada el libro). En tablet y celular, la composición de siempre. */
+@media (min-width: 1024px) {
+  .lb-hero__slide--banner .lb-hero__art {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .lb-hero__bg--banner {
+    display: none;
   }
 }
 
