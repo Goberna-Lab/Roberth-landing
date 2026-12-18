@@ -269,7 +269,7 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
           {audio ? (
             <img src={book.audio!.cover} alt={`Audiolibro de ${book.title}`} />
           ) : (
-            <img src={book.cover3d} srcSet={coverSrcSet(book)} sizes="(max-width: 1023.98px) 192px, 300px" alt={book.coverAlt} width={800} height={1000} />
+            <img className="lb-qv__cover" src={book.cover3d} srcSet={coverSrcSet(book)} sizes="(max-width: 1023.98px) 192px, 300px" alt={book.coverAlt} width={800} height={1000} />
           )}
         </div>
         <div className="lb-qv__info">

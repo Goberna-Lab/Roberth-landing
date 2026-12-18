@@ -1487,7 +1487,6 @@ body:has(.lb) {
   top: 70px;
   width: 322px;
   height: 520px;
-  background: #f3f5f8;
   border-radius: 6px;
   display: grid;
   place-items: center;
@@ -1497,6 +1496,11 @@ body:has(.lb) {
   width: 300px;
   height: 375px;
   object-fit: contain;
+}
+
+/* Sin recuadro: la portada va sobre el blanco de la ventana con una sombra suave, como en el catálogo. */
+.lb-qv__media .lb-qv__cover {
+  filter: drop-shadow(0 12px 14px rgb(16 32 64 / 0.16)) drop-shadow(0 2px 3px rgb(16 32 64 / 0.1));
 }
 
 .lb-qv__info {
