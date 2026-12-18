@@ -474,7 +474,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 /** Enlaces del menú (los mismos que usa goberna.pe). */
 const ESCUELA = 'https://goberna.pe/escuela-de-gobierno/'
 const REPORTS = 'https://grupogoberna.com/goberna-reports/'
-const CAMPUS = 'https://campus.goberna.pe/'
+const CAMPUS = 'https://campus.goberna.us/'
 
 export const NAV = [
   { label: 'Inicio', href: '/' },
