@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  AUDIO_HREF,
   BOOKS,
   CATEGORIES,
   COLECCION_HREF,
@@ -19,6 +18,7 @@ import {
   type Category,
   type Format,
 } from './data.ts'
+import { AudioPicker } from './Audiolibros.tsx'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
 import { AmazonButton, FormatPicker, Price, ShareButton, listenPlaces } from './Product.tsx'
 import { Bag, Chevron, Heart, Search } from './icons.tsx'
@@ -526,30 +526,6 @@ function Box() {
   )
 }
 
-function Guidance() {
-  return (
-    <section className="lb-guide-band">
-      <div className="lb-wrap lb-guide">
-        <article>
-          <div>
-            <p className="lb-eyebrow">06 / Audiolibros</p>
-            <h2>El conocimiento también se escucha.</h2>
-            <p>Descubre los audiolibros y sus opciones de acceso.</p>
-            <p className="lb-guide__free">Acceso gratuito disponible*</p>
-            <Link className="lb-guide__link" href={AUDIO_HREF}>
-              Elegir mi audiolibro →
-            </Link>
-          </div>
-          <div className="lb-guide__audios">
-            <img src={img('audio-inteligencia-mini')} alt="Audiolibro Manual de inteligencia y contrainteligencia" loading="lazy" />
-            <img src={img('audio-oratoria-mini')} alt="Audiolibro El poder de la oratoria e imagen política" loading="lazy" />
-          </div>
-        </article>
-      </div>
-    </section>
-  )
-}
-
 export default function Tienda() {
   return (
     <>
@@ -558,7 +534,7 @@ export default function Tienda() {
       <Catalog />
       <Collections />
       <Box />
-      <Guidance />
+      <AudioPicker />
       <AuthorBand />
       <CourseBand />
     </>

@@ -2958,84 +2958,441 @@ body:has(.lb) {
   height: 234px;
 }
 
-.lb-guide-band {
+/* ---------- Elige tu audiolibro ---------- */
+
+.lb-audio-band {
   margin-top: 40px;
-  background: #edf2f7;
-  padding-block: 32px;
+  padding-block: 72px 64px;
+  background: linear-gradient(180deg, #edf2f7 0%, #e3eaf4 100%);
+  overflow: hidden;
 }
 
-.lb-guide {
+.lb-audio {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'head stage'
+    'panel stage';
+  column-gap: 64px;
 }
 
-.lb-guide article {
+.lb-audio__head {
+  grid-area: head;
   position: relative;
-  height: 266px;
-  background: #fff;
-  border: 1px solid #e1e6ed;
-  border-radius: 8px;
-  padding: 19px 21px 0;
+  z-index: 1;
 }
 
-.lb-guide .lb-eyebrow {
-  margin: 0;
-}
-
-.lb-guide h2 {
+.lb-audio__head h2 {
+  font-family: var(--display);
   font-weight: 700;
-  font-size: 28px;
-  line-height: 38px;
-  width: 360px;
-  margin-top: 1px;
+  font-size: clamp(34px, 3.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
-.lb-guide p:not(.lb-eyebrow) {
-  font-size: 16px;
-  line-height: 22px;
-  color: var(--gray);
-  width: 336px;
-  margin-top: 7px;
-}
-
-.lb-guide .lb-guide__free {
-  position: absolute;
-  top: 194px;
-  color: #0b7a5e !important;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 13px !important;
-  line-height: 18px !important;
-  margin: 0 !important;
-}
-
-.lb-guide__link {
-  position: absolute;
-  left: 21px;
-  top: 218px;
-  color: #153b70;
-  font-weight: 700;
+.lb-audio__lead {
+  margin-top: 14px;
+  max-width: 30em;
   font-size: 17px;
-  line-height: 23px;
+  line-height: 26px;
+  color: var(--gray);
 }
 
-.lb-guide__audios {
-  position: absolute;
-  right: 60px;
-  top: 60px;
+/* Escenario: las tres portadas son las pestañas. */
+.lb-audio__stage {
+  /* --book: ancho de la caja 4:5 de la portada dentro de su tercio; --air: aire para la diadema. */
+  --book: 0.84;
+  --air: 12%;
+  --sel: 0;
+  --dir: 1;
+  grid-area: stage;
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: var(--air);
+}
+
+.lb-audio__tab {
+  position: relative;
+  z-index: 1;
   display: flex;
-  gap: 4px;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--gray);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.lb-guide__audios img {
-  width: 94px;
-  height: 138px;
+/* El foco se marca en el nombre: el contorno de todo el botón taparía la portada y los audífonos. */
+.lb .lb-audio__tab:focus-visible {
+  outline: none;
+}
+
+.lb-audio__tab:focus-visible .lb-audio__name {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+.lb-audio__book {
+  position: relative;
+  display: block;
+  width: calc(var(--book) * 100%);
+  aspect-ratio: 4 / 5;
+  transform-origin: 50% 92%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lb-audio__tab.is-on .lb-audio__book {
+  transform: scale(1.12);
+}
+
+.lb-audio__tab:not(.is-on):hover .lb-audio__book {
+  transform: translateY(-6px);
+}
+
+.lb-audio__cover {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: 6px;
+  filter: drop-shadow(0 10px 12px rgb(16 32 64 / 0.16));
 }
 
-.lb-guide__audios img:first-child {
-  background: #e4e7ec;
+/* Audífonos en dos capas: la diadema y la copa izquierda detrás de la portada, la copa derecha delante. */
+.lb-audio__book .lb-audio__hp {
+  position: absolute;
+  left: var(--hp-x);
+  top: var(--hp-y);
+  width: var(--hp-w);
+  max-width: none;
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lb-audio__hp--back {
+  z-index: 0;
+}
+
+.lb-audio__book .lb-audio__hp--front {
+  z-index: 2;
+  filter: drop-shadow(-4px 5px 6px rgb(0 0 0 / 0.3));
+}
+
+/* El salto: salen hacia el libro elegido y caen sobre él desde el anterior (--dir da el sentido). */
+.lb-audio__stage.is-seen .lb-audio__tab.is-on .lb-audio__hp {
+  opacity: 1;
+  animation: lb-hp-on 0.6s cubic-bezier(0.2, 0.75, 0.25, 1.18) 0.1s both;
+}
+
+.lb-audio__stage.is-seen .lb-audio__tab.is-off .lb-audio__hp {
+  animation: lb-hp-off 0.28s ease-in both;
+}
+
+@keyframes lb-hp-on {
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--dir) * -30%), -34%) rotate(calc(var(--dir) * -10deg));
+  }
+  55% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lb-hp-off {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--dir) * 30%), -34%) rotate(calc(var(--dir) * 10deg));
+  }
+}
+
+/* Luz de estudio y ondas de sonido: salen del libro elegido y lo siguen cuando cambias. */
+.lb-audio__rings {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lb-audio__rings::before,
+.lb-audio__rings i {
+  position: absolute;
+  top: 0;
+  left: calc((var(--sel) * 2 + 1) * 100% / 6);
+  /* centro vertical de las portadas: aire + media caja (los % de margen van contra el ancho) */
+  margin-top: calc(var(--air) + var(--book) * 20.8333%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lb-audio__rings::before {
+  content: '';
+  width: 78%;
+  background: radial-gradient(closest-side, #fff 0%, rgb(255 255 255 / 0.9) 38%, rgb(255 255 255 / 0) 100%);
+}
+
+.lb-audio__rings i {
+  width: 26%;
+  border: 1px solid rgb(18 59 120 / 0.22);
+  opacity: 0.7;
+  transform: translate(-50%, -50%) scale(1.15);
+  animation: lb-ring 4.2s linear infinite;
+}
+
+.lb-audio__rings i:nth-child(2) {
+  opacity: 0.45;
+  transform: translate(-50%, -50%) scale(1.65);
+  animation-delay: -1.4s;
+}
+
+.lb-audio__rings i:nth-child(3) {
+  border-color: rgb(224 173 74 / 0.7);
+  opacity: 0.3;
+  transform: translate(-50%, -50%) scale(2.15);
+  animation-delay: -2.8s;
+}
+
+@keyframes lb-ring {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  14% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.5);
+  }
+}
+
+.lb-audio__name {
+  margin-top: 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--gray);
+  transition: color 0.2s;
+}
+
+.lb-audio__tab.is-on .lb-audio__name,
+.lb-audio__tab:hover .lb-audio__name {
+  color: var(--ink);
+}
+
+.lb-audio__tab.is-on .lb-audio__name {
+  font-weight: 700;
+}
+
+.lb-audio__tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.lb-audio__tag--free {
+  background: #d6f2e4;
+  color: #08724c;
+}
+
+.lb-audio__tag--new {
+  background: var(--gold);
+  color: var(--navy-2);
+}
+
+.lb-audio__tab .lb-audio__tag {
+  margin-top: 6px;
+}
+
+/* Ficha del audiolibro elegido. */
+.lb-audio__panel {
+  grid-area: panel;
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid #cdd7e5;
+}
+
+.lb-audio__ficha {
+  animation: lb-audio-in 0.32s ease-out both;
+}
+
+@keyframes lb-audio-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.lb-audio__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lb-audio__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+.lb-audio__ficha h3 {
+  margin-top: 12px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lb-audio__hook {
+  margin-top: 8px;
+  max-width: 34em;
+  /* tres líneas: la ficha no cambia de alto al pasar de un audiolibro a otro */
+  min-height: 72px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--gray);
+}
+
+.lb-audio__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+
+.lb-audio__actions .lb-btn {
+  min-height: 48px;
+  padding-inline: 28px;
+  font-size: 15px;
+}
+
+/* Verde algo más profundo que el de la tienda: el texto blanco se lee mejor sobre esta banda clara. */
+.lb-audio__actions .lb-btn--green {
+  background: #0a8358;
+}
+
+.lb-audio__actions .lb-btn--green:hover {
+  background: #086e4a;
+}
+
+.lb-audio__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--blue-2);
+}
+
+.lb-audio__more:hover {
+  text-decoration: underline;
+}
+
+.lb-audio__note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--gray);
+}
+
+@media (max-width: 1023.98px) {
+  .lb-audio {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'head'
+      'stage'
+      'panel';
+  }
+
+  .lb-audio__stage {
+    width: min(620px, 100%);
+    margin-inline: auto;
+  }
+
+  .lb-audio__panel {
+    margin-top: 24px;
+  }
+}
+
+/* En tablet el texto de la ficha cabe en dos líneas. */
+@media (min-width: 760px) and (max-width: 1023.98px) {
+  .lb-audio__hook {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 759.98px) {
+  .lb-audio-band {
+    padding-block: 48px 44px;
+  }
+
+  .lb-audio__rings::before {
+    width: 120%;
+  }
+
+  .lb-audio__lead {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .lb-audio__stage {
+    --book: 0.86;
+    --air: 14%;
+  }
+
+  .lb-audio__tab {
+    padding-inline: 0;
+  }
+
+  .lb-audio__name {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  .lb-audio__ficha h3 {
+    font-size: 21px;
+    line-height: 27px;
+  }
+
+  .lb-audio__actions .lb-btn {
+    width: 100%;
+  }
 }
 
 /* ---------- Autor ---------- */
@@ -3696,7 +4053,6 @@ body:has(.lb) {
   /* Bloques de dos columnas y piezas con posición fija */
   .lb-upcoming,
   .lb-collections,
-  .lb-guide,
   .lb-quick,
   .lb-product,
   .lb-author__in,
@@ -3817,9 +4173,6 @@ body:has(.lb) {
   .lb-collections .lb-btn,
   .lb-box img,
   .lb-box .lb-btn,
-  .lb-guide .lb-guide__free,
-  .lb-guide__link,
-  .lb-guide__audios,
   .lb-course .lb-btn,
   .lb-course img {
     position: static;
@@ -3857,29 +4210,6 @@ body:has(.lb) {
     margin: 20px auto 0;
     width: min(320px, 100%);
     height: auto;
-  }
-
-  .lb-guide article {
-    height: auto;
-    padding: 22px;
-  }
-
-  .lb-guide h2,
-  .lb-guide p:not(.lb-eyebrow) {
-    width: auto;
-  }
-
-  .lb-guide .lb-guide__free {
-    margin-top: 14px !important;
-  }
-
-  .lb-guide__link {
-    display: inline-block;
-    margin-top: 4px;
-  }
-
-  .lb-guide__audios {
-    margin-top: 18px;
   }
 
   .lb-author {
