@@ -62,7 +62,7 @@ function Lines({ text }: { text: string }) {
   ))
 }
 
-/** `active`: etiqueta del menú resaltada (BLOG dentro de un artículo). */
+/** `active`: etiqueta del menú resaltada (Blog dentro de un artículo). */
 function Header({ active }: { active?: string }) {
   return (
     <header className="header">
@@ -965,7 +965,7 @@ function ArticlePage({ article }: { article: Article }) {
 
   return (
     <div className="page">
-      <Header active="BLOG" />
+      <Header active="Blog" />
       <main>
         <article className="post">
           <header className="post__head">
@@ -1037,7 +1037,7 @@ function BlogIndexPage() {
 
   return (
     <div className="page">
-      <Header active="BLOG" />
+      <Header active="Blog" />
       <main>
         <section className="blogs">
           {/* Banner con la foto de Conferencias (misma imagen y velo azul de esa sección). */}

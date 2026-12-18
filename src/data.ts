@@ -12,13 +12,13 @@ export const WHATSAPP_URL = 'https://wa.me/51956687505'
  * el botón, con la fila apoyada en el borde derecho del contenido (1720).
  */
 export const NAV = [
-  { label: 'BIOGRAFÍA', href: '#roberth', x: 796.5 },
-  { label: 'PUBLICACIONES', href: '#publicaciones', x: 957 },
+  { label: 'Biografía', href: '#roberth', x: 878.5 },
+  { label: 'Publicaciones', href: '#publicaciones', x: 1019 },
   // La tienda de Goberna Editorial (página aparte, src/libreria/).
-  { label: 'LIBRERÍA', href: '/libreria/', x: 1114 },
-  { label: 'CONFERENCIAS', href: '#conferencias', x: 1271 },
+  { label: 'Editorial', href: '/libreria/', x: 1156.5 },
+  { label: 'Conferencias', href: '#conferencias', x: 1291.5 },
   // Índice con todas las notas (página aparte, /blog/).
-  { label: 'BLOG', href: BLOG_INDEX_HREF, x: 1410 },
+  { label: 'Blog', href: BLOG_INDEX_HREF, x: 1414.5 },
 ]
 
 export const EXPERIENCE = [
