@@ -171,7 +171,7 @@ export const BOOKS: Book[] = [
     amazon: { url: AMZ + '6124885069' },
     kindle: { url: AMZ + 'B0FJZ38S3M', price: 9.9 },
     audio: {
-      cover: img('audio-oratoria-mini'),
+      cover: img('hero-audio-oratoria'),
       url: 'https://www.audible.com/es_US/pd/El-Poder-de-la-Oratoria-e-Imagen-Politica-II-Edicion-Audiolibro/B0FQJVQHZM',
       landing: AUDIO_LANDING['el-poder-de-la-oratoria-e-imagen-politica'],
       platform: 'Audible',
