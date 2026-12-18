@@ -1,4 +1,4 @@
-import { FOOTER, FOOTER_COLUMNS, SOCIALS } from '../../data.ts'
+import { FOOTER, FOOTER_COLUMNS, SOCIALS, footerLinkHref } from '../../data.ts'
 
 export function Footer() {
   return (
@@ -12,7 +12,7 @@ export function Footer() {
               <ul className="m-footer__links">
                 {col.links.map((link) => (
                   <li key={link}>
-                    <a href={FOOTER.columnHref[col.title]}>{link}</a>
+                    <a href={footerLinkHref(col.title, link)}>{link}</a>
                   </li>
                 ))}
               </ul>

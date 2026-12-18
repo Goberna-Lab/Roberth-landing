@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
-  AUDIO_HREF,
   BOOKS,
   CATEGORIES,
   COLECCION_HREF,
@@ -19,9 +18,10 @@ import {
   type Category,
   type Format,
 } from './data.ts'
+import { AudioPicker } from './Audiolibros.tsx'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
 import { AmazonButton, FormatPicker, Price, ShareButton, listenPlaces } from './Product.tsx'
-import { Bag, Chat, Chevron, Heart, Search } from './icons.tsx'
+import { Bag, Chevron, Heart, Search } from './icons.tsx'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 
 /* ---------- Hero ---------- */
@@ -269,7 +269,7 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
           {audio ? (
             <img src={book.audio!.cover} alt={`Audiolibro de ${book.title}`} />
           ) : (
-            <img src={book.cover3d} srcSet={coverSrcSet(book)} sizes="(max-width: 1023.98px) 192px, 300px" alt={book.coverAlt} width={800} height={1000} />
+            <img className="lb-qv__cover" src={book.cover3d} srcSet={coverSrcSet(book)} sizes="(max-width: 1023.98px) 192px, 300px" alt={book.coverAlt} width={800} height={1000} />
           )}
         </div>
         <div className="lb-qv__info">
@@ -535,43 +535,6 @@ function Box() {
   )
 }
 
-function Guidance() {
-  return (
-    <section className="lb-guide-band">
-      <div className="lb-wrap lb-guide">
-        <article>
-          <div>
-            <p className="lb-eyebrow">05 / Orientación editorial</p>
-            <h2>¿No sabes por dónde empezar?</h2>
-            <p>Te ayudamos a elegir según tus intereses y formato preferido.</p>
-            <a className="lb-btn lb-btn--navy" href={whatsapp('Hola, quiero que me ayuden a elegir un libro de Goberna Editorial.')} target="_blank" rel="noopener noreferrer">
-              Contacta un asesor →
-            </a>
-          </div>
-          <span className="lb-guide__bubble">
-            <Chat />
-          </span>
-        </article>
-        <article>
-          <div>
-            <p className="lb-eyebrow">05 / Audiolibros</p>
-            <h2>El conocimiento también se escucha.</h2>
-            <p>Descubre los audiolibros y sus opciones de acceso.</p>
-            <p className="lb-guide__free">Acceso gratuito disponible*</p>
-            <Link className="lb-guide__link" href={AUDIO_HREF}>
-              Elegir mi audiolibro →
-            </Link>
-          </div>
-          <div className="lb-guide__audios">
-            <img src={img('audio-inteligencia-mini')} alt="Audiolibro Manual de inteligencia y contrainteligencia" loading="lazy" />
-            <img src={img('audio-oratoria-mini')} alt="Audiolibro El poder de la oratoria e imagen política" loading="lazy" />
-          </div>
-        </article>
-      </div>
-    </section>
-  )
-}
-
 export default function Tienda() {
   return (
     <>
@@ -580,7 +543,7 @@ export default function Tienda() {
       <Catalog />
       <Collections />
       <Box />
-      <Guidance />
+      <AudioPicker />
       <AuthorBand />
       <CourseBand />
     </>

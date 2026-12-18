@@ -335,4 +335,16 @@ export const FOOTER = {
   columnHref: { CONFERENCIAS: '#conferencias', LIBROS: '#publicaciones' } as Record<string, string>,
 }
 
+/** Cada libro de la columna LIBROS del pie lleva a su ficha en la librería. */
+const FOOTER_BOOKS: Record<string, string> = {
+  'El poder de la oratoria e imagen política': LIBRO + 'el-poder-de-la-oratoria-e-imagen-politica/',
+  'Lawfare guerra jurídica en la política': LIBRO + 'lawfare-guerra-juridica-en-la-politica/',
+  'Manual de operaciones Psicológicas': LIBRO + 'psyops-ii-edicion/',
+  'Manual del consultor político': LIBRO + 'manual-del-consultor-politico/',
+}
+
+/** Destino de un enlace del pie: la ficha del libro o, si no, la sección de su columna. */
+export const footerLinkHref = (column: string, link: string) =>
+  (column === 'LIBROS' && FOOTER_BOOKS[link]) || FOOTER.columnHref[column]
+
 export const WHATSAPP_ICON = a('/img/whatsapp.webp')

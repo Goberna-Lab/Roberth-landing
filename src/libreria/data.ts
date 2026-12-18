@@ -173,7 +173,7 @@ export const BOOKS: Book[] = [
     amazon: { url: AMZ + '6124885069' },
     kindle: { url: AMZ + 'B0FJZ38S3M', price: 9.9 },
     audio: {
-      cover: img('audio-oratoria-mini'),
+      cover: img('hero-audio-oratoria'),
       url: 'https://www.audible.com/es_US/pd/El-Poder-de-la-Oratoria-e-Imagen-Politica-II-Edicion-Audiolibro/B0FQJVQHZM',
       landing: AUDIO_LANDING['el-poder-de-la-oratoria-e-imagen-politica'],
       platform: 'Audible',
@@ -390,6 +390,73 @@ export const SHIPPING = [
 export const UPCOMING = [
   { tag: 'Preventa', slug: 'la-orden-del-susurro', text: 'Descubre la nueva obra de R. J. Bazan.' },
   { tag: 'Nueva edición', slug: 'psyops-ii-edicion', text: 'Explora la publicación y su disponibilidad.' },
+]
+
+/*
+ * ---------- «Elige tu audiolibro» (portada de la librería) ----------
+ * Los audífonos son una sola imagen recortada en dos capas (del montaje del audiolibro del
+ * manual): `back` va detrás de la portada y `front`, la copa derecha, delante. Así el mismo
+ * par se le puede poner a cualquier portada 3D.
+ */
+export const HEADPHONES = { back: img('audifonos-atras'), front: img('audifonos-frente') }
+
+const AUDIBLE = 'https://www.audible.com/es_US/pd/'
+
+export type Audiobook = {
+  /** libro de la librería al que pertenece */
+  slug: string
+  /** nombre corto bajo la portada */
+  label: string
+  hook: string
+  /** duración publicada en Audible */
+  duration: string
+  /** gratis: el acceso se pide en su landing de grupogoberna.com; si no, se escucha en la plataforma */
+  free: boolean
+  tag: string
+  href: string
+  cta: string
+  note: string
+  /** Dónde calzan los audífonos sobre la portada, en % de su caja 4:5: izquierda, arriba y ancho. */
+  fit: { x: number; y: number; w: number }
+}
+
+export const AUDIOBOOKS: Audiobook[] = [
+  {
+    slug: 'manual-de-inteligencia-y-contrainteligencia',
+    label: 'Inteligencia',
+    hook: 'Aprende a recopilar y analizar información estratégica para anticipar escenarios y decidir mejor.',
+    duration: '11 h 1 min',
+    free: true,
+    tag: 'Gratis',
+    href: AUDIO_LANDING['manual-de-inteligencia-y-contrainteligencia'],
+    cta: 'Escuchar gratis',
+    note: 'Pides tu acceso gratuito en la página del audiolibro.',
+    fit: { x: -11.9, y: -17.1, w: 127.3 },
+  },
+  {
+    slug: 'el-poder-de-la-oratoria-e-imagen-politica',
+    label: 'Oratoria',
+    hook: 'Construye tu mensaje, tu oratoria y tu imagen para comunicar con autoridad en campaña.',
+    duration: '9 h 51 min',
+    free: true,
+    tag: 'Gratis',
+    href: AUDIO_LANDING['el-poder-de-la-oratoria-e-imagen-politica'],
+    cta: 'Escuchar gratis',
+    note: 'Pides tu acceso gratuito en la página del audiolibro.',
+    fit: { x: -2.6, y: -10.2, w: 107.5 },
+  },
+  {
+    slug: 'guerra-electoral-el-poder-en-las-sombras',
+    label: 'Guerra electoral',
+    hook: 'Anticipa los movimientos del adversario y responde a campañas negativas con inteligencia electoral.',
+    duration: '6 h 20 min',
+    free: false,
+    tag: 'Nuevo',
+    href: AUDIBLE + 'Guerra-electoral-El-poder-en-las-sombras-Audiolibro/B0HS5XZ49H',
+    cta: 'Escuchar en Audible',
+    note: 'En Audible se escucha con compra o membresía.',
+    fit: { x: 0, y: -10.9, w: 101.6 },
+  },
 ]
 
 /** Lecturas complementarias de la ficha (por afinidad temática). */
