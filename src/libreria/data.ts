@@ -17,8 +17,10 @@ export const bookHref = (slug: string, format?: Format) =>
 export const COLECCION_HREF = `${LIBRERIA_BASE}coleccion/`
 /** Banda «Escúchalo gratis, donde prefieras» de la ficha del audiolibro. */
 export const LISTEN_ID = 'lb-plataformas-audio'
-/** Landing general de los audiolibros (formulario de acceso gratuito en grupogoberna.com). */
-export const AUDIO_HREF = AUDIO_LANDING['manual-de-inteligencia-y-contrainteligencia']
+/** Sección «Elige tu audiolibro» de la portada de la librería. */
+export const AUDIO_ID = 'audiolibros'
+/** Entrada general a los audiolibros (barra superior, banner y pie): la sección donde se elige cuál escuchar. */
+export const AUDIO_HREF = `${LIBRERIA_BASE}#${AUDIO_ID}`
 
 export const whatsapp = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
 /** WhatsApp de reservas del libro físico (provisional: el general, hasta tener el número de Luz). */
@@ -84,6 +86,8 @@ export type Book = {
 
 const AMZ = 'https://www.amazon.com/-/es/dp/'
 const PSYOPS_AMAZON = 'https://www.amazon.com/-/es/Roberto-Baz%C3%A1n-ebook/dp/B0HWGMG637/'
+/** El audiolibro de PSYOPS II tiene su propia ficha en Amazon, distinta de la del Kindle. */
+const PSYOPS_AUDIO = AMZ + 'B0HWLFTJVT'
 const AUTOR = 'Roberto Bazan Ferrer'
 const specs = (edicion: string, anio: string, paginas: string, medidas: string, isbn: string, materia: string): Spec[] => [
   ['Autor', AUTOR],
@@ -363,7 +367,7 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: 28,
-    reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AMAZON },
+    reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AUDIO },
     card: portada('psyops-ii-edicion', 400),
     cover3d: portada('psyops-ii-edicion', 800),
     coverAlt: 'Portada de PSYOPS, segunda edición',
@@ -543,7 +547,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     eyebrow: 'La estrategia también se escucha',
     title: 'Audiolibros gratis',
     text: 'Escucha sin costo El poder de la oratoria e imagen política y el Manual de inteligencia y contrainteligencia.',
-    cta: 'Escuchar gratis →',
+    cta: 'Elegir mi audiolibro →',
     href: AUDIO_HREF,
     images: [
       { src: img('hero-audio-oratoria'), alt: 'Audiolibro de El poder de la oratoria e imagen política' },

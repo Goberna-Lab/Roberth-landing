@@ -529,7 +529,7 @@ function Box() {
             Conocer caja exclusiva
           </a>
         </div>
-        <img src={img('caja-goberna')} alt="Caja exclusiva Goberna con seis libros" loading="lazy" />
+        <img src={img('caja-goberna')} alt="Caja exclusiva Goberna con seis libros" width={804} height={524} loading="lazy" />
       </div>
     </section>
   )

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { AUDIOBOOKS, HEADPHONES, bookHref, coverSrcSet, findBook } from './data.ts'
+import { AUDIOBOOKS, AUDIO_ID, HEADPHONES, bookHref, coverSrcSet, findBook } from './data.ts'
 import { Link } from './Layout.tsx'
 import { Chevron, Headphones, Play } from './icons.tsx'
 
@@ -56,7 +56,7 @@ export function AudioPicker() {
   const dir = prev !== null && prev > sel ? -1 : 1
 
   return (
-    <section className="lb-audio-band" id="audiolibros" aria-labelledby="lb-audio-title">
+    <section className="lb-audio-band" id={AUDIO_ID} aria-labelledby="lb-audio-title">
       <div className="lb-wrap lb-audio">
         <header className="lb-audio__head">
           <p className="lb-eyebrow">06 / Audiolibros</p>
