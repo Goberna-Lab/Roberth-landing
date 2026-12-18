@@ -58,6 +58,8 @@ export type Book = {
   /** el mismo libro en Amazon (enlace y precio referencial) */
   amazon?: { url: string; price?: number }
   kindle?: { url: string; price: number }
+  /** landing de preventa (el botón de compra lleva ahí en vez de a la bolsa) */
+  preorder?: string
   /**
    * Audiolibro gratuito: url = Amazon/Audible; spotify = programa con los capítulos;
    * art = audífonos sobre la portada (banda «Escúchalo gratis, donde prefieras»).
@@ -333,6 +335,7 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: 20,
+    preorder: 'https://grupogoberna.com/la-orden-del-susurro/#preventa',
     card: portada('la-orden-del-susurro', 400),
     cover3d: portada('la-orden-del-susurro', 800),
     coverAlt: 'Portada de La Orden del Susurro',
