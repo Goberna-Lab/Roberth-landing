@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { LIBRERIA_BASE, LISTEN_ID, SHIPPING, bookHref, img, money, related, whatsapp, type Book, type Format } from './data.ts'
+import { LIBRERIA_BASE, LISTEN_ID, SHIPPING, bookHref, img, money, related, reserveHref, whatsapp, type Book, type Format } from './data.ts'
 import { AuthorBand, CourseBand, Link } from './Layout.tsx'
 import { AuthorLine, BuyBox, FormatPicker, Gallery, Price } from './Product.tsx'
-import { AmazonMark, BookOpen, External, Heart, SpotifyMark, Target, Users } from './icons.tsx'
+import { AmazonMark, BookIcon, BookOpen, External, Headphones, Heart, SpotifyMark, Target, Users } from './icons.tsx'
 import { toggleSaved, useSaved } from './cart.ts'
 
 const formatFromUrl = (b: Book): Format => {
@@ -87,6 +87,39 @@ function Platforms({ book, format }: { book: Book; format: Format }) {
       </div>
     </section>
     <p className="lb-platforms-note">Los precios, monedas y disponibilidad pueden variar según la plataforma y el país.</p>
+    </div>
+  )
+}
+
+/** «Reserva tu libro físico ahora»: las tres formas de conseguir el libro, en fila. */
+function Reserve({ book }: { book: Book }) {
+  if (!book.reserve) return null
+  const options = [
+    { name: 'Libro físico', note: 'Reserva por WhatsApp', cta: 'Reservar', href: reserveHref(book), mark: <BookIcon size={30} />, main: true },
+    { name: 'Amazon Kindle', note: 'Edición digital', cta: 'Comprar', href: book.reserve.kindle, mark: <img src={img('logo-kindle')} alt="" width={144} height={60} /> },
+    { name: 'Audiolibro', note: 'Disponible en Amazon', cta: 'Escuchar', href: book.reserve.audio, mark: <Headphones size={30} /> },
+  ]
+  return (
+    <div className="lb-wrap">
+      <section id="lb-reserva" className="lb-reserve">
+        <p className="lb-eyebrow lb-eyebrow--gold">Nueva edición</p>
+        <h2>Reserva tu libro físico ahora</h2>
+        <p>También disponible en Kindle y en audiolibro.</p>
+        <ul className="lb-reserve__grid">
+          {options.map((o) => (
+            <li key={o.name} className={o.main ? 'is-main' : undefined}>
+              <span className="lb-reserve__mark">{o.mark}</span>
+              <span className="lb-reserve__name">
+                <strong>{o.name}</strong>
+                <small>{o.note}</small>
+              </span>
+              <a className="lb-reserve__btn" href={o.href} target="_blank" rel="noopener noreferrer">
+                {o.cta}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   )
 }
@@ -265,6 +298,7 @@ export default function Ficha({ book }: { book: Book }) {
         </div>
       </section>
 
+      <Reserve book={book} />
       <Platforms book={book} format={format} />
       <Details book={book} />
       <AuthorBand />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, type Book, type Format } from './data.ts'
+import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, reserveHref, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
 import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Share, Truck } from './icons.tsx'
@@ -275,6 +275,11 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
                 </Link>
               )}
             </div>
+          {book.reserve && (
+            <a className="lb-btn lb-btn--gold lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
+              Reserva tu libro físico ahora →
+            </a>
+          )}
           <p className="lb-buy__ship">
             <Truck /> {book.price === null ? 'Te confirmamos precio, envío y pago por WhatsApp.' : 'Consulta costos y plazos de entrega antes de pagar.'}
           </p>

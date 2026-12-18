@@ -1970,6 +1970,11 @@ body:has(.lb) {
   font-size: 15px;
 }
 
+/* «Reserva tu libro físico ahora» (WhatsApp de reservas), bajo «Añadir a la bolsa». */
+.lb-buy .lb-buy__reserve {
+  margin-top: 12px;
+}
+
 /* Dos caminos: Amazon o pedido directo a Goberna (bolsa → WhatsApp). */
 .lb-buy__opt {
   display: grid;
@@ -2149,6 +2154,146 @@ body:has(.lb) {
   line-height: 20px;
   color: var(--gray);
   margin-top: 1px;
+}
+
+/* Bloque «Reserva tu libro físico ahora» (físico por WhatsApp, Kindle y audiolibro en Amazon) */
+.lb-reserve {
+  margin: 45px 0 56px;
+  padding: 28px 32px 32px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  scroll-margin-top: 100px;
+}
+
+.lb-reserve h2 {
+  margin-top: 11px;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.lb-reserve > p:not(.lb-eyebrow) {
+  margin-top: 2px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--gray);
+}
+
+.lb-reserve__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.lb-reserve__grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 28px 28px;
+  text-align: center;
+}
+
+.lb-reserve__grid li + li {
+  border-left: 1px solid var(--line);
+}
+
+.lb-reserve__mark {
+  display: grid;
+  place-items: center;
+  height: 60px;
+  color: var(--blue-2);
+}
+
+.lb-reserve__mark img {
+  width: 144px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.lb-reserve__mark svg {
+  width: 56px;
+  height: 56px;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--soft-blue);
+}
+
+.lb-reserve__name {
+  display: grid;
+}
+
+.lb-reserve__name strong {
+  font-size: 19px;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+.lb-reserve__name small {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--gray);
+}
+
+.lb-reserve__btn {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 260px;
+  height: 48px;
+  margin-top: auto;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.lb-reserve__btn:hover {
+  background: var(--blue);
+  transform: translateY(-1px);
+}
+
+.lb-reserve__grid .is-main .lb-reserve__btn {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.lb-reserve__grid .is-main .lb-reserve__btn:hover {
+  background: var(--amber);
+}
+
+@media (max-width: 759.98px) {
+  .lb-reserve {
+    padding: 22px 18px 20px;
+  }
+
+  .lb-reserve h2 {
+    font-size: 23px;
+    line-height: 30px;
+  }
+
+  .lb-reserve__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lb-reserve__grid li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .lb-reserve__grid li {
+    padding: 22px 18px;
+  }
 }
 
 /* Banda «Escúchalo gratis, donde prefieras» (ficha del audiolibro) */

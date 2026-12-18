@@ -21,6 +21,10 @@ export const LISTEN_ID = 'lb-plataformas-audio'
 export const AUDIO_HREF = AUDIO_LANDING['manual-de-inteligencia-y-contrainteligencia']
 
 export const whatsapp = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
+/** WhatsApp de reservas del libro físico (provisional: el general, hasta tener el número de Luz). */
+const RESERVA_WHATSAPP = WHATSAPP_URL
+export const reserveHref = (b: Book) =>
+  `${RESERVA_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero reservar el libro físico de "${b.title}".`)}`
 
 export type Format = 'fisico' | 'audio' | 'ebook'
 export const FORMAT_LABEL: Record<Format, string> = { fisico: 'Libro físico', audio: 'Audiolibro', ebook: 'E-book' }
@@ -64,6 +68,8 @@ export type Book = {
    * art = audífonos sobre la portada (banda «Escúchalo gratis, donde prefieras»).
    */
   audio?: { cover: string; url: string; landing: string; platform: 'Audible' | 'Amazon'; spotify?: string; art?: string }
+  /** Bloque «Reserva tu libro físico ahora»: físico por WhatsApp; Kindle y audiolibro en Amazon. */
+  reserve?: { kindle: string; audio: string }
   /** portada 3D de 400×500 (tarjetas, bolsa) */
   card: string
   /** la misma portada en 800×1000 (vista rápida, destacados, lecturas complementarias) */
@@ -75,6 +81,7 @@ export type Book = {
 }
 
 const AMZ = 'https://www.amazon.com/-/es/dp/'
+const PSYOPS_AMAZON = 'https://www.amazon.com/-/es/Roberto-Baz%C3%A1n-ebook/dp/B0HWGMG637/'
 const AUTOR = 'Roberto Bazan Ferrer'
 const specs = (edicion: string, anio: string, paginas: string, medidas: string, isbn: string, materia: string): Spec[] => [
   ['Autor', AUTOR],
@@ -353,6 +360,7 @@ export const BOOKS: Book[] = [
     contents: [],
     formats: ['fisico'],
     price: null,
+    reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AMAZON },
     card: portada('psyops-ii-edicion', 400),
     cover3d: portada('psyops-ii-edicion', 800),
     coverAlt: 'Portada de PSYOPS, segunda edición',
