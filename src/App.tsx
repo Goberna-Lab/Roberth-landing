@@ -618,7 +618,7 @@ function Audiobooks() {
             <h3 className="book__title">
               <Lines text={item.title} />
             </h3>
-            <a href={item.url} className="more-link book__link" target="_blank" rel="noopener noreferrer">
+            <a href={item.url} className="more-link book__link">
               CONOCER PUBLICACIÓN
               <img src={asset('/svg/link-conocer.svg')} alt="" width={13.18} height={10.98} />
             </a>
