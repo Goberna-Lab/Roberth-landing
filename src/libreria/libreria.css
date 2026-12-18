@@ -905,15 +905,13 @@ body:has(.lb) {
   display: none;
 }
 
-/* Colección: caja azul a la izquierda y la mesa con los nueve libros al pie. */
+/* Colección: el título directo sobre la biblioteca (sin caja), alineado con el resto de las
+ * láminas, y la mesa con los nueve libros al pie. */
 .lb-hero__box {
   position: relative;
   z-index: 1;
   width: 100%;
   max-width: 448px;
-  padding: 32px;
-  background: #1a4fc4;
-  box-shadow: 0 16px 32px rgb(7 16 31 / 0.4);
 }
 
 .lb-hero__boxtitle {
@@ -4470,10 +4468,6 @@ body:has(.lb) {
     max-height: 220px;
   }
 
-  .lb-hero__box {
-    padding: 24px;
-  }
-
   .lb-hero__boxtitle {
     font-size: 26px;
     line-height: 32px;
@@ -4601,7 +4595,6 @@ body:has(.lb) {
 
   .lb-hero__box {
     max-width: none;
-    padding: 20px;
   }
 
   .lb-hero__boxtitle {
@@ -4611,7 +4604,7 @@ body:has(.lb) {
 
   .lb-hero__slide--coleccion .lb-hero__art {
     grid-row: 1;
-    margin: 0 0 -24px;
+    margin: 0 0 16px;
   }
 
   .lb-hero__slide--coleccion .lb-hero__art img {
