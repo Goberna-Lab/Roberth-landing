@@ -2,7 +2,7 @@
  * Contenido de la librería (Goberna Editorial), según el XD "GOBERNA-EDITORIAL".
  * Precios y textos tal como figuran en el diseño. Las imágenes viven en public/libreria/.
  */
-import { WHATSAPP_URL } from '../data.ts'
+import { AUDIO_LANDING, WHATSAPP_URL } from '../data.ts'
 
 export const img = (name: string) => `${import.meta.env.BASE_URL}libreria/${name}.webp`
 /** Portada 3D normalizada (scripts/portadas.mjs): 400×500 para tarjetas y 800×1000 para la vista rápida. */
@@ -17,7 +17,8 @@ export const bookHref = (slug: string, format?: Format) =>
 export const COLECCION_HREF = `${LIBRERIA_BASE}coleccion/`
 /** Banda «Escúchalo gratis, donde prefieras» de la ficha del audiolibro. */
 export const LISTEN_ID = 'lb-plataformas-audio'
-export const listenHref = (slug: string) => `${bookHref(slug, 'audio')}#${LISTEN_ID}`
+/** Landing general de los audiolibros (formulario de acceso gratuito en grupogoberna.com). */
+export const AUDIO_HREF = AUDIO_LANDING['manual-de-inteligencia-y-contrainteligencia']
 
 export const whatsapp = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
 
@@ -62,7 +63,7 @@ export type Book = {
    * Audiolibro gratuito: url = Amazon/Audible; spotify = programa con los capítulos;
    * art = audífonos sobre la portada (banda «Escúchalo gratis, donde prefieras»).
    */
-  audio?: { cover: string; url: string; platform: 'Audible' | 'Amazon'; spotify?: string; art?: string }
+  audio?: { cover: string; url: string; landing: string; platform: 'Audible' | 'Amazon'; spotify?: string; art?: string }
   /** portada 3D de 400×500 (tarjetas, bolsa) */
   card: string
   /** la misma portada en 800×1000 (vista rápida, destacados, lecturas complementarias) */
@@ -122,6 +123,7 @@ export const BOOKS: Book[] = [
     audio: {
       cover: img('audio-inteligencia'),
       url: AMZ + 'B0F4DK5ZWG',
+      landing: AUDIO_LANDING['manual-de-inteligencia-y-contrainteligencia'],
       platform: 'Amazon',
       spotify: 'https://open.spotify.com/show/0TTkhvqbjqtsVcAyLEkWCY',
       art: img('hero-audio-inteligencia'),
@@ -164,6 +166,7 @@ export const BOOKS: Book[] = [
     audio: {
       cover: img('audio-oratoria-mini'),
       url: 'https://www.audible.com/es_US/pd/El-Poder-de-la-Oratoria-e-Imagen-Politica-II-Edicion-Audiolibro/B0FQJVQHZM',
+      landing: AUDIO_LANDING['el-poder-de-la-oratoria-e-imagen-politica'],
       platform: 'Audible',
       art: img('hero-audio-oratoria'),
     },
@@ -463,7 +466,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Audiolibros gratis',
     text: 'Escucha sin costo El poder de la oratoria e imagen política y el Manual de inteligencia y contrainteligencia.',
     cta: 'Escuchar gratis →',
-    href: bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio'),
+    href: AUDIO_HREF,
     images: [
       { src: img('hero-audio-oratoria'), alt: 'Audiolibro de El poder de la oratoria e imagen política' },
       { src: img('hero-audio-inteligencia'), alt: 'Audiolibro del Manual de inteligencia y contrainteligencia' },
@@ -490,7 +493,7 @@ export const FOOTER = [
     links: [
       { label: 'Catálogo', href: `${LIBRERIA_BASE}#libros` },
       { label: 'Colecciones', href: COLECCION_HREF },
-      { label: 'Audiolibros', href: listenHref('manual-de-inteligencia-y-contrainteligencia') },
+      { label: 'Audiolibros', href: AUDIO_HREF },
     ],
   },
   {

@@ -607,18 +607,24 @@ function Audiobooks() {
         <span className="audio__hr" />
         {AUDIOBOOKS.map((item, i) => (
           <article key={item.title} className="audio__item" style={{ top: item.top }}>
-            <img
+            <a
               className="audio__cover"
-              src={item.cover}
-              alt={item.title.replace('\n', ' ')}
-              loading="lazy"
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={-1}
+              aria-hidden="true"
               style={{ left: item.img.x, top: item.img.y - item.top, width: item.img.w, height: item.img.h }}
-            />
+            >
+              <img src={item.cover} alt="" loading="lazy" />
+            </a>
             <span className="book__num">{String(i + 1).padStart(2, '0')}</span>
             <h3 className="book__title">
-              <Lines text={item.title} />
+              <a href={item.url} className="audio__title-link" target="_blank" rel="noopener noreferrer">
+                <Lines text={item.title} />
+              </a>
             </h3>
-            <a href={item.url} className="more-link book__link">
+            <a href={item.url} className="more-link book__link" target="_blank" rel="noopener noreferrer">
               CONOCER PUBLICACIÓN
               <img src={asset('/svg/link-conocer.svg')} alt="" width={13.18} height={10.98} />
             </a>

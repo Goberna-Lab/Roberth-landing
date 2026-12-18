@@ -1,5 +1,5 @@
 import { useEffect, useState, type AnchorHTMLAttributes } from 'react'
-import { AUTHOR, COURSE, FOOTER, LIBRERIA_BASE, NAV, bookHref, img, money } from './data.ts'
+import { AUDIO_HREF, AUTHOR, COURSE, FOOTER, LIBRERIA_BASE, NAV, bookHref, img, money } from './data.ts'
 import { cart, cartCount, checkoutHref, lineBook, subtotalLabel, useCart, useCartOpen } from './cart.ts'
 import { Bag, Briefcase, Cap, Close, People, Search } from './icons.tsx'
 
@@ -51,7 +51,7 @@ export function Header() {
     <>
       {bar && (
         <div className="lb-topbar">
-          <Link href={bookHref('manual-de-inteligencia-y-contrainteligencia', 'audio')}>
+          <Link href={AUDIO_HREF}>
             Descubre nuestros audiolibros gratuitos · Explorar →
           </Link>
           <button

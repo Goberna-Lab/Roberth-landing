@@ -1452,6 +1452,27 @@
   top: 16.4px;
 }
 
+.audio__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+}
+
+.audio__cover:hover img {
+  transform: scale(1.03);
+}
+
+.audio__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.audio__title-link:hover {
+  color: var(--gold-600);
+}
+
 .audio__item .book__link {
   left: 1226px;
   top: 114.9px;
