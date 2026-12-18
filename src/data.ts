@@ -68,28 +68,28 @@ export const EXPERIENCE_LAYOUT = {
   dividerTop: [217, 331, 444, 586, 700],
 }
 
-/** Tienda donde se venden los libros. */
-const GOBERNA_STORE = 'https://grupogoberna.com/'
+/** Cada libro lleva a su ficha en la librería del sitio (/libreria/<slug>/). */
+const LIBRO = '/libreria/'
 
 export type Book = {
   title: string
   cover: string
   cta: string
-  /** página de la publicación en la tienda de Grupo Goberna */
+  /** ficha del libro en la librería del sitio */
   url: string
   /** posición horizontal dentro del carrusel (px de diseño) */
   x: number
 }
 
 export const BOOKS: Book[] = [
-  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', cover: 'libro-oratoria', url: GOBERNA_STORE + 'el-poder-de-la-oratoria-e-imagen-politica/', cta: 'CONOCER PUBLICACIÓN', x: 1 },
-  { title: 'LAWFARE GUERRA JURÍDICA\nEN LA POLÍTICA', cover: 'libro-lawfare', url: GOBERNA_STORE + 'lawfare-guerra-juridica-en-la-politica-edicion-especial/', cta: 'CONOCER PUBLICACIÓN', x: 457 },
-  { title: 'GUERRA ELECTORAL-EL PODER\nEN LAS SOMBRAS', cover: 'libro-guerra-electoral', url: GOBERNA_STORE + 'guerra-electoral-el-poder-en-las-sombras-2/', cta: 'CONOCER PUBLICACIÓN', x: 899 },
-  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', cover: 'libro-consultor', url: GOBERNA_STORE + 'manual-del-consultor-politico/', cta: 'CONOCER PUBLICACIÓN', x: 1341 },
-  { title: 'MÁQUINA\nELECTORAL', cover: 'libro-maquina-electoral', url: GOBERNA_STORE + 'maquina-electoral-aprenda-a-ganar-elecciones/', cta: 'CONOCER PUBLICACIÓN', x: 1797 },
-  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', cover: 'libro-psyops', url: GOBERNA_STORE + 'manual-de-operaciones-psicologicas-y-psicosociales/', cta: 'VER EDICIÓN', x: 2239 },
-  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', cover: 'libro-war-room', url: GOBERNA_STORE + 'war-room-en-campanas-electorales-edicion-especial/', cta: 'VER EDICIÓN', x: 2681 },
-  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', cover: 'libro-inteligencia', url: GOBERNA_STORE + 'manual-de-inteligencia-y-contrainteligencia-2da-edicion/', cta: 'VER EDICIÓN', x: 3123 },
+  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', cover: 'libro-oratoria', url: LIBRO + 'el-poder-de-la-oratoria-e-imagen-politica/', cta: 'CONOCER PUBLICACIÓN', x: 1 },
+  { title: 'LAWFARE GUERRA JURÍDICA\nEN LA POLÍTICA', cover: 'libro-lawfare', url: LIBRO + 'lawfare-guerra-juridica-en-la-politica/', cta: 'CONOCER PUBLICACIÓN', x: 457 },
+  { title: 'GUERRA ELECTORAL-EL PODER\nEN LAS SOMBRAS', cover: 'libro-guerra-electoral', url: LIBRO + 'guerra-electoral-el-poder-en-las-sombras/', cta: 'CONOCER PUBLICACIÓN', x: 899 },
+  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', cover: 'libro-consultor', url: LIBRO + 'manual-del-consultor-politico/', cta: 'CONOCER PUBLICACIÓN', x: 1341 },
+  { title: 'MÁQUINA\nELECTORAL', cover: 'libro-maquina-electoral', url: LIBRO + 'maquina-electoral/', cta: 'CONOCER PUBLICACIÓN', x: 1797 },
+  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', cover: 'libro-psyops', url: LIBRO + 'psyops-ii-edicion/', cta: 'VER EDICIÓN', x: 2239 },
+  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', cover: 'libro-war-room', url: LIBRO + 'war-room-en-campanas-electorales/', cta: 'VER EDICIÓN', x: 2681 },
+  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', cover: 'libro-inteligencia', url: LIBRO + 'manual-de-inteligencia-y-contrainteligencia/', cta: 'VER EDICIÓN', x: 3123 },
 ]
 
 /** Desplazamiento del carrusel por clic (distancia entre libros). */

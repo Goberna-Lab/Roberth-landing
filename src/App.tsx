@@ -555,12 +555,10 @@ function Books() {
           <ul className="books__track">
             {BOOKS.map((book, i) => (
               <li key={book.cover} className="book" style={{ left: book.x }} onPointerMove={tilt} onPointerLeave={untilt}>
-                {/* La portada también lleva a la tienda; para lectores de pantalla basta el enlace de abajo. */}
+                {/* La portada también lleva a la ficha; para lectores de pantalla basta el enlace de abajo. */}
                 <a
                   href={book.url}
                   className="book__media"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   tabIndex={-1}
                   aria-hidden="true"
                   style={{ '--cover': `url(${bookCover(book)})` } as React.CSSProperties}
@@ -578,7 +576,7 @@ function Books() {
                 <h3 className="book__title">
                   <Lines text={book.title} />
                 </h3>
-                <a href={book.url} className="more-link book__link" target="_blank" rel="noopener noreferrer">
+                <a href={book.url} className="more-link book__link">
                   {book.cta}
                   <img src={asset('/svg/link-conocer.svg')} alt="" width={13.18} height={10.98} />
                 </a>
