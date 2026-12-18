@@ -98,10 +98,17 @@ export const BOOK_STEP = 442
 /** Velocidad del scroll automático del carrusel (px de diseño por segundo). */
 export const BOOK_AUTOSCROLL_SPEED = 28
 
-/** Landing de cada audiolibro en grupogoberna.com, directo a la sección del formulario de acceso gratuito. */
+/*
+ * Landing de cada audiolibro en grupogoberna.com, directo a «Escúchalo gratis, donde prefieras».
+ * Esa sección todavía no tiene el ancla `acceso-audiolibro` en WordPress, así que el enlace lleva
+ * además un fragmento de texto (`:~:text=`): el navegador baja hasta el título y lo resalta.
+ * Cuando exista el ancla se puede quitar el fragmento de texto; en navegadores que no lo
+ * entienden la landing abre arriba, igual que antes.
+ */
+const ACCESO_AUDIO = '#acceso-audiolibro:~:text=Esc%C3%BAchalo%20gratis'
 export const AUDIO_LANDING = {
-  'el-poder-de-la-oratoria-e-imagen-politica': 'https://grupogoberna.com/audiolibro-oratoria/#acceso-audiolibro',
-  'manual-de-inteligencia-y-contrainteligencia': 'https://grupogoberna.com/audiolibro-manualdeinteligencia/#acceso-audiolibro',
+  'el-poder-de-la-oratoria-e-imagen-politica': 'https://grupogoberna.com/audiolibro-oratoria/' + ACCESO_AUDIO,
+  'manual-de-inteligencia-y-contrainteligencia': 'https://grupogoberna.com/audiolibro-manualdeinteligencia/' + ACCESO_AUDIO,
 }
 
 export const AUDIOBOOKS = [
