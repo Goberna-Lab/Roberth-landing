@@ -341,11 +341,11 @@ export const BOOKS: Book[] = [
     title: 'La Orden del Susurro',
     subtitle: 'Las técnicas prohibidas de la hermandad que domina la mente humana.',
     category: 'Pensamiento y teoría',
-    edition: 'Preventa · R. J. Bazan Ferrer',
+    edition: 'Preventa · R. J. Bazan',
     description:
       'Una obra sobre las técnicas de influencia en la mente humana. Presenta la historia de una hermandad que, durante siglos, ha custodiado siete puertas relacionadas con los deseos, temores y creencias de la humanidad. Una lectura dirigida a quienes sienten curiosidad por la mente humana, la influencia y los mecanismos que intervienen en la percepción y el comportamiento.',
     specs: [
-      ['Autor', 'R. J. Bazan Ferrer'],
+      ['Autor', 'R. J. Bazan'],
       ['Formato', 'Libro impreso'],
       ['Encuadernación', 'Tapa dura'],
       ['Páginas', 'Pendiente de registro'],
