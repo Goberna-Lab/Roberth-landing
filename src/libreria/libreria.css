@@ -3785,17 +3785,39 @@ body:has(.lb) {
   margin-top: 10px;
 }
 
-.lb-course .lb-btn {
+.lb-course__actions {
   position: absolute;
   left: 124px;
   top: 162px;
+  display: flex;
+  gap: 16px;
+}
+
+.lb-course .lb-btn {
   width: 240px;
   min-height: 48px;
   padding: 0;
   border-radius: 6px;
-  background: #e0ad4a;
   font-weight: 600;
   font-size: 15px;
+}
+
+.lb-course .lb-btn--gold {
+  background: #e0ad4a;
+}
+
+.lb-btn--hotmart {
+  background: #fff;
+  color: #d13c12;
+}
+
+.lb-btn--hotmart:hover {
+  background: #fdeee9;
+}
+
+.lb-btn--hotmart svg {
+  flex: none;
+  color: #f04e23;
 }
 
 .lb-course img {
@@ -4426,7 +4448,7 @@ body:has(.lb) {
   .lb-collections .lb-btn,
   .lb-box img,
   .lb-box .lb-btn,
-  .lb-course .lb-btn,
+  .lb-course__actions,
   .lb-course img {
     position: static;
   }
@@ -4487,7 +4509,9 @@ body:has(.lb) {
     padding: 28px 22px 0;
   }
 
-  .lb-course .lb-btn {
+  .lb-course__actions {
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
   }
 

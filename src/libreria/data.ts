@@ -619,6 +619,7 @@ export const COURSE = {
   title: 'Lleva tu conocimiento más allá.',
   text: 'Complementa tu lectura con formación especializada en inteligencia y análisis.',
   cta: 'Conocer programa',
-  href: 'https://goberna.pe/curso-consultor-politico/',
+  href: 'https://grupogoberna.com/curso-internacional-del-consultor-politico-gold-edition/',
+  buy: 'https://hotmart.com/es/marketplace/productos/curso-internacional-de-consultor-politico-gold-edition/J101973128R',
   image: img('laptop-consultor'),
 }
