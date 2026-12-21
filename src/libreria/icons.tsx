@@ -155,6 +155,15 @@ export const AmazonLogo = ({ size = 84, className, ink }: P & { ink?: boolean })
   </svg>
 )
 
+const HOTMART_LLAMA = 'M3038 7331 c-482 -191 -850 -603 -1132 -1267 -50 -119 -87 -214 -227 -598 -64 -177 -127 -296 -169 -324 -39 -27 -89 -25 -121 4 -65 59 -45 271 50 502 23 57 26 74 16 82 -33 27 -374 -408 -552 -705 -433 -721 -668 -1496 -667 -2200 0 -300 37 -526 130 -805 235 -703 769 -1277 1450 -1559 531 -220 1115 -257 1669 -105 912 250 1623 995 1829 1916 77 342 86 770 26 1199 -74 531 -259 1107 -509 1584 -142 272 -215 371 -201 275 3 -19 5 -78 5 -130 0 -72 -5 -103 -18 -128 -26 -47 -72 -72 -135 -72 -74 0 -122 27 -154 87 -30 56 -37 84 -78 305 -51 280 -108 437 -216 599 -86 129 -318 349 -368 349 -20 0 -20 4 4 -82 60 -216 17 -444 -94 -501 -193 -100 -460 179 -573 601 -24 89 -27 114 -27 292 -1 173 2 206 23 290 32 126 62 206 122 318 27 51 49 97 49 102 0 18 -33 10 -132 -29z m-103 -3316 c44 -3 121 -16 171 -29 337 -91 602 -306 759 -618 88 -175 125 -334 125 -537 0 -512 -321 -958 -808 -1121 -237 -79 -516 -81 -747 -4 -418 138 -726 494 -801 925 -22 127 -15 380 15 490 134 510 551 861 1066 899 50 3 101 5 115 4 14 -2 61 -6 105 -9z'
+
+/** Llama de Hotmart en el color del texto. */
+export const HotmartMark = ({ size = 24, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 560 760" className={className} aria-hidden="true" focusable="false">
+    <path transform="matrix(.1 0 0 -.1 0 760)" fill="currentColor" d={HOTMART_LLAMA} />
+  </svg>
+)
+
 /**
  * Logo de WhatsApp (glifo de simple-icons): a color, globo verde con el aro y el teléfono en blanco;
  * con `mono`, solo el glifo en el color del texto (para fondos verdes).

@@ -1,7 +1,7 @@
 import { useEffect, useState, type AnchorHTMLAttributes } from 'react'
 import { AUDIO_HREF, AUTHOR, COURSE, FOOTER, LIBRERIA_BASE, NAV, bookHref, img, money } from './data.ts'
 import { cart, cartCount, checkoutHref, lineBook, subtotalLabel, useCart, useCartOpen } from './cart.ts'
-import { Bag, Briefcase, Cap, Close, People, Search } from './icons.tsx'
+import { Bag, Briefcase, Cap, Close, HotmartMark, People, Search } from './icons.tsx'
 
 /* ---------- Navegación interna (SPA) ---------- */
 
@@ -251,9 +251,14 @@ export function CourseBand() {
           <p className="lb-eyebrow lb-eyebrow--gold">{COURSE.eyebrow}</p>
           <h2>{COURSE.title}</h2>
           <p>{COURSE.text}</p>
-          <Link href={COURSE.href} className="lb-btn lb-btn--gold">
-            {COURSE.cta} →
-          </Link>
+          <div className="lb-course__actions">
+            <Link href={COURSE.href} className="lb-btn lb-btn--gold">
+              {COURSE.cta} →
+            </Link>
+            <Link href={COURSE.buy} className="lb-btn lb-btn--hotmart" aria-label="Comprar en Hotmart">
+              <HotmartMark size={26} /> Comprar →
+            </Link>
+          </div>
         </div>
         <img src={COURSE.image} alt="Laptop con el Curso Internacional del Consultor Político" width={359} height={238} loading="lazy" />
       </div>
