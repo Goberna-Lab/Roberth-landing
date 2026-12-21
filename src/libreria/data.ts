@@ -34,8 +34,8 @@ export const reserveHref = (b: Book) =>
   `${RESERVA_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero reservar el libro físico de "${b.title}".`)}`
 
 export type Format = 'fisico' | 'audio' | 'ebook'
-export const FORMAT_LABEL: Record<Format, string> = { fisico: 'Libro físico', audio: 'Audiolibro', ebook: 'E-book' }
-export const FORMAT_SHORT: Record<Format, string> = { fisico: 'Físico', audio: 'Audiolibro', ebook: 'E-book' }
+export const FORMAT_LABEL: Record<Format, string> = { fisico: 'Libro físico', audio: 'Audiolibro', ebook: 'Libro digital' }
+export const FORMAT_SHORT: Record<Format, string> = { fisico: 'Físico', audio: 'Audiolibro', ebook: 'Digital' }
 
 export const CATEGORIES = [
   'Inteligencia y seguridad',
@@ -375,7 +375,7 @@ export const BOOKS: Book[] = [
     description: 'La nueva edición del manual de operaciones psicológicas y psicosociales. Explora la publicación y su disponibilidad.',
     specs: [['Autor', AUTOR], ['Edición', 'Segunda edición']],
     contents: [],
-    formats: ['fisico'],
+    formats: ['fisico', 'ebook', 'audio'],
     price: 28,
     reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AUDIO },
     card: portada('psyops-ii-edicion', 400),

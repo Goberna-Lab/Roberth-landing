@@ -290,7 +290,15 @@ function QuickView({ book, format, onFormat, onClose }: { book: Book; format: Fo
           <p className="lb-qv__ed">{book.edition}</p>
           <p className="lb-qv__desc">{first}</p>
           <FormatPicker book={book} format={format} onChange={onFormat} />
-          {audio ? (
+          {book.reserve && format !== 'fisico' ? (
+            <div className="lb-qv__buy">
+              <p className="lb-qv__digital">{format === 'ebook' ? 'Libro digital en Amazon Kindle' : 'Audiolibro en Amazon'}</p>
+              <p className="lb-qv__hint">El precio y la moneda pueden variar según el país.</p>
+              <a className="lb-qv__primary" href={format === 'ebook' ? book.reserve.kindle : book.reserve.audio} target="_blank" rel="noopener noreferrer">
+                Comprar en Amazon →
+              </a>
+            </div>
+          ) : audio ? (
             <div className="lb-qv__buy">
               <p className="lb-qv__free">Acceso gratuito disponible</p>
               <p className="lb-qv__hint">Escúchalo gratis en {listenPlaces(book)}. Consulta las condiciones de acceso en la plataforma.</p>

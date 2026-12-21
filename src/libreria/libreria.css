@@ -395,6 +395,56 @@ body:has(.lb) {
   border-radius: 2px;
 }
 
+/* ---------- WhatsApp flotante (como el de la portada) ---------- */
+
+.lb-whatsapp {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  z-index: 30;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.25s,
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.lb-whatsapp.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.9);
+}
+
+.lb-whatsapp img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 86px;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+
+.lb-whatsapp:hover {
+  transform: scale(1.06);
+}
+
+@media (max-width: 640px) {
+  .lb-whatsapp {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .lb-whatsapp img {
+    width: 76px;
+  }
+}
+
 /* ---------- Bolsa ---------- */
 
 /* XD 2: panel de 510 bajo la cabecera, a la derecha */
@@ -2111,11 +2161,14 @@ body:has(.lb) {
   font-size: 15px;
 }
 
-/* Compra de los libros con reserva: precio y dos botones, sin marco y con aire entre ellos. */
+/* Compra de los libros con reserva: una acción principal (la bolsa, en dorado) y Amazon con borde,
+   del mismo alto y ancho; al pasar el mouse toma el azul oscuro de Amazon. */
 .lb-offer {
   display: grid;
-  gap: 16px;
+  gap: 14px;
   margin-top: 8px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
 }
 
 .lb-offer__price {
@@ -2126,90 +2179,60 @@ body:has(.lb) {
   color: var(--ink);
 }
 
+.lb-offer__price--sm {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.lb-offer__note {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--gray);
+}
+
 .lb-offer .lb-buy__row {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
-/* Bolsa y Amazon lado a lado: cantidad más angosta y el verde cede espacio. */
-.lb-buy__row--amazon {
-  gap: 12px;
-}
-
-@media (min-width: 640.02px) {
-  .lb-buy__row--amazon .lb-qty {
-    width: 124px;
-    padding-inline: 16px;
-  }
-}
-
-.lb-buy__row--amazon .lb-btn {
-  padding-inline: 14px;
-  white-space: nowrap;
-}
-
-.lb-btn--whatsapp {
-  background: #1da851;
-  color: #fff;
-}
-
-.lb-btn--whatsapp:hover {
-  background: #178a43;
-}
-
-.lb-btn--amazon-dark {
-  background: #232f3e;
-  color: #fff;
-  box-shadow: inset 0 -2px 0 rgba(255, 153, 0, 0.55);
-}
-
-.lb-btn--amazon-dark:hover {
-  background: #131a22;
-}
-
-.lb-btn__amz {
-  display: grid;
-  justify-items: start;
-  line-height: 1;
-}
-
-.lb-btn__amz small {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #d5dbe1;
-}
-
-.lb-btn__amz svg {
-  margin-top: 3px;
-}
-
-.lb-offer .lb-buy__reserve {
+.lb-offer .lb-btn {
   min-height: 48px;
   font-family: 'Open Sans', sans-serif;
   font-size: 15px;
-  gap: 10px;
 }
 
-/* En escritorio, al ancho de su texto y centrado bajo la fila de compra;
-   con cantidad, entre la bolsa y Amazon (salta el selector: 124px + 12px de hueco). */
-@media (min-width: 640.02px) {
-  .lb-offer .lb-buy__reserve {
-    justify-self: center;
-    width: auto;
-    padding-inline: 26px;
-  }
-
-  .lb-offer:has(.lb-qty) .lb-buy__reserve {
-    margin-left: 136px;
-  }
+.lb-btn--line {
+  background: #fff;
+  border-color: var(--blue-2);
+  color: var(--ink);
 }
 
-@media (max-width: 759.98px) {
-  .lb-offer .lb-buy__reserve {
-    padding-inline: 12px;
-    font-size: 14px;
-    white-space: nowrap;
-  }
+.lb-offer__amazon {
+  gap: 9px;
+  font-weight: 600;
+}
+
+.lb-offer__amazon:hover {
+  background: #232f3e;
+  border-color: #232f3e;
+  color: #fff;
+}
+
+/* Baja el logo para que «amazon» comparta línea base con «Comprar en». */
+.lb-offer__amazon svg:first-of-type {
+  flex: none;
+  position: relative;
+  top: 3.5px;
+}
+
+.lb-offer__amazon svg:last-of-type {
+  flex: none;
+  color: var(--blue-2);
+  transition: color 0.2s;
+}
+
+.lb-offer__amazon:hover svg:last-of-type {
+  color: #fff;
 }
 
 /* Dos caminos: Amazon o pedido directo a Goberna (bolsa → WhatsApp). */

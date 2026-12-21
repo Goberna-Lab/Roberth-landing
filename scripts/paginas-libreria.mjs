@@ -48,7 +48,7 @@ const paginas = [
   {
     path: '/libreria/',
     title: 'Librería | Goberna Editorial',
-    description: 'Los libros de R. J. Bazan: inteligencia, estrategia, comunicación política y Lawfare. En físico, e-book y audiolibro.',
+    description: 'Los libros de R. J. Bazan: inteligencia, estrategia, comunicación política y Lawfare. En físico, digital y audiolibro.',
   },
   {
     path: '/libreria/coleccion/',

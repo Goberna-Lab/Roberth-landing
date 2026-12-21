@@ -125,6 +125,9 @@ export const Speaker = ({ size = 22, className }: P) =>
     <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
   </>)
 
+/** Flecha diagonal ↗ de enlace externo. */
+export const ExternalArrow = ({ size = 16, className }: P) => svg(size, className, '0 0 24 24', <path d="M7 17 17 7M8 7h9v9" />)
+
 export const Check = ({ size = 14, className }: P) => svg(size, className, '0 0 24 24', <path d="m5 12 5 5L19 7" />)
 
 export const FORMAT_ICON = { fisico: BookIcon, ebook: Tablet, audio: Headphones } as const
@@ -141,10 +144,10 @@ export const AmazonMark = ({ size = 28, className }: P) => (
   </svg>
 )
 
-/** Logotipo «amazon» en blanco con la sonrisa naranja de la «a» a la «z». */
-export const AmazonLogo = ({ size = 84, className }: P) => (
+/** Logotipo «amazon» con la sonrisa naranja de la «a» a la «z»; en blanco, o con `ink` en el color del texto. */
+export const AmazonLogo = ({ size = 84, className, ink }: P & { ink?: boolean }) => (
   <svg width={size} height={size * 0.3} viewBox="0 0 100 30" className={className} aria-hidden="true" focusable="false">
-    <text x="1" y="19" textLength="97" lengthAdjust="spacingAndGlyphs" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="25" fill="#fff">
+    <text x="1" y="19" textLength="97" lengthAdjust="spacingAndGlyphs" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="25" fill={ink ? 'currentColor' : '#fff'}>
       amazon
     </text>
     <path d="M6 22.5c17 7.4 39 7.4 57 0.6" fill="none" stroke="#ff9900" strokeWidth="3" strokeLinecap="round" />

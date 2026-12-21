@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, reserveHref, type Book, type Format } from './data.ts'
+import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
-import { AmazonLogo, AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Play, Share, Truck, WhatsAppMark } from './icons.tsx'
+import { AmazonLogo, AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Play, Share, Truck, ExternalArrow } from './icons.tsx'
 
 export function FormatTags({ book }: { book: Book }) {
   return (
@@ -195,6 +195,16 @@ export function AmazonButton({ url, className = 'lb-btn lb-btn--amazon lb-btn--b
   )
 }
 
+/** Botón con borde «Comprar en amazon ↗»; al pasar el mouse toma el azul oscuro de Amazon. */
+export function AmazonLine({ url, label = 'Comprar en' }: { url: string; label?: string }) {
+  return (
+    <a className="lb-btn lb-btn--line lb-btn--block lb-offer__amazon" href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} Amazon (se abre en otra pestaña)`}>
+      {label} <AmazonLogo size={70} ink />
+      <ExternalArrow />
+    </a>
+  )
+}
+
 /**
  * Bloque de compra según el formato:
  *  - físico: precio Goberna, cantidad (en la ficha), añadir a la bolsa; y el enlace de Amazon
@@ -203,6 +213,25 @@ export function AmazonButton({ url, className = 'lb-btn lb-btn--amazon lb-btn--b
  */
 export function BuyBox({ book, format, mode }: { book: Book; format: Format; mode: 'page' | 'inline' }) {
   const [qty, setQty] = useState(1)
+
+  // Libros con reserva: el digital y el audiolibro se compran en Amazon (sin precio fijo en el sitio).
+  if (book.reserve && format !== 'fisico') {
+    const ebook = format === 'ebook'
+    return (
+      <div className="lb-buy">
+        <div className="lb-offer">
+          <div>
+            <p className="lb-offer__price lb-offer__price--sm">Precio en Amazon</p>
+            <p className="lb-offer__note">
+              {ebook ? 'Edición Kindle: léelo al instante en tu dispositivo o en la app de Kindle.' : 'Audiolibro disponible en Amazon.'} El precio puede variar según el país.
+            </p>
+          </div>
+          <AmazonLine url={ebook ? book.reserve.kindle : book.reserve.audio} />
+        </div>
+        <SaveShare book={book} />
+      </div>
+    )
+  }
 
   if (format === 'audio' && book.audio) {
     return (
@@ -275,23 +304,17 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
           )}
         </>
       ) : book.reserve ? (
+        // Físico: la bolsa (dorado) y debajo Amazon con borde, del mismo alto y ancho;
+        // WhatsApp queda en el botón flotante.
         <div className="lb-offer">
           <p className="lb-offer__price">{priceLabel(book)}</p>
-          <div className="lb-buy__row lb-buy__row--amazon">
+          <div className="lb-buy__row">
             {qtyPicker}
             <button type="button" className="lb-btn lb-btn--gold lb-btn--grow" onClick={add}>
               <Bag size={18} /> Añadir a la bolsa
             </button>
-            <a className="lb-btn lb-btn--amazon-dark lb-btn--grow" href={book.reserve.kindle} target="_blank" rel="noopener noreferrer" aria-label="Disponible en Amazon">
-              <span className="lb-btn__amz">
-                <small>Disponible en</small>
-                <AmazonLogo />
-              </span>
-            </a>
           </div>
-          <a className="lb-btn lb-btn--whatsapp lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
-            <WhatsAppMark size={22} mono /> Reserva tu libro físico ahora →
-          </a>
+          <AmazonLine url={book.reserve.kindle} />
         </div>
       ) : (
         <>
@@ -321,7 +344,7 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
       <SaveShare book={book} />
       {mode === 'page' && book.kindle && (
         <Link className="lb-buy__ebook" href={bookHref(book.slug, 'ebook')}>
-          <em>¿Prefieres leer en digital? Selecciona E-book.</em>
+          <em>¿Prefieres leerlo en tu pantalla? Elige Libro digital.</em>
           <Chevron />
         </Link>
       )}

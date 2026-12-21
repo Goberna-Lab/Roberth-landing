@@ -4,7 +4,8 @@ import '@fontsource/open-sans/600.css'
 import '@fontsource/open-sans/700.css'
 import '@fontsource/open-sans/400-italic.css'
 import '@fontsource/open-sans/700-italic.css'
-import { LIBRERIA_BASE, findBook } from './data.ts'
+import { WHATSAPP_ICON, WHATSAPP_URL } from '../data.ts'
+import { LIBRERIA_BASE, findBook, reserveHref } from './data.ts'
 import { Footer, Header, Link } from './Layout.tsx'
 import Tienda from './Tienda.tsx'
 import Ficha from './Ficha.tsx'
@@ -69,6 +70,36 @@ export default function Libreria() {
         <Page route={route} />
       </main>
       <Footer />
+      <WhatsAppFloat route={route} />
     </div>
+  )
+}
+
+/**
+ * WhatsApp flotante, como el de la portada; en la ficha de un libro con reserva abre el chat de reservas.
+ * Se oculta al llegar al pie para no tapar sus enlaces.
+ */
+function WhatsAppFloat({ route }: { route: string }) {
+  const book = route ? findBook(route) : undefined
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => {
+    const foot = document.querySelector('.lb-footer')
+    if (!foot) return
+    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting))
+    io.observe(foot)
+    return () => io.disconnect()
+  }, [route])
+  return (
+    <a
+      className={`lb-whatsapp${hidden ? ' is-hidden' : ''}`}
+      href={book?.reserve ? reserveHref(book) : WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escríbenos por WhatsApp"
+      tabIndex={hidden ? -1 : undefined}
+      aria-hidden={hidden || undefined}
+    >
+      <img src={WHATSAPP_ICON} alt="" width={108} height={108} />
+    </a>
   )
 }
