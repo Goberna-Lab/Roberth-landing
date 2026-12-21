@@ -2190,12 +2190,17 @@ body:has(.lb) {
   gap: 10px;
 }
 
-/* En escritorio, al ancho de su texto y centrado bajo la fila de compra. */
+/* En escritorio, al ancho de su texto y centrado bajo la fila de compra;
+   con cantidad, entre la bolsa y Amazon (salta el selector: 124px + 12px de hueco). */
 @media (min-width: 640.02px) {
   .lb-offer .lb-buy__reserve {
     justify-self: center;
     width: auto;
     padding-inline: 26px;
+  }
+
+  .lb-offer:has(.lb-qty) .lb-buy__reserve {
+    margin-left: 136px;
   }
 }
 
