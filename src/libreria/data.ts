@@ -28,8 +28,8 @@ export const AUDIO_ID = 'audiolibros'
 export const AUDIO_HREF = `${LIBRERIA_BASE}#${AUDIO_ID}`
 
 export const whatsapp = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`
-/** WhatsApp de reservas del libro físico (provisional: el general, hasta tener el número de Luz). */
-const RESERVA_WHATSAPP = WHATSAPP_URL
+/** WhatsApp de reservas del libro físico: +51 970 356 062. */
+const RESERVA_WHATSAPP = 'https://wa.me/51970356062'
 export const reserveHref = (b: Book) =>
   `${RESERVA_WHATSAPP}?text=${encodeURIComponent(`Hola, quiero reservar el libro físico de "${b.title}".`)}`
 
