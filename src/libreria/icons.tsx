@@ -141,10 +141,30 @@ export const AmazonMark = ({ size = 28, className }: P) => (
   </svg>
 )
 
-/** Marca de WhatsApp (glifo de simple-icons), en el color del texto. */
-export const WhatsAppMark = ({ size = 20, className }: P) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true" focusable="false">
-    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z" />
+/** Logotipo «amazon» en blanco con la sonrisa naranja de la «a» a la «z». */
+export const AmazonLogo = ({ size = 84, className }: P) => (
+  <svg width={size} height={size * 0.3} viewBox="0 0 100 30" className={className} aria-hidden="true" focusable="false">
+    <text x="1" y="19" textLength="97" lengthAdjust="spacingAndGlyphs" fontFamily="Arial, Helvetica, sans-serif" fontWeight="700" fontSize="25" fill="#fff">
+      amazon
+    </text>
+    <path d="M6 22.5c17 7.4 39 7.4 57 0.6" fill="none" stroke="#ff9900" strokeWidth="3" strokeLinecap="round" />
+    <path d="M57.5 20.4l6.2 2.4-2.6 5.9" fill="none" stroke="#ff9900" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+/**
+ * Logo de WhatsApp (glifo de simple-icons): a color, globo verde con el aro y el teléfono en blanco;
+ * con `mono`, solo el glifo en el color del texto (para fondos verdes).
+ */
+export const WhatsAppMark = ({ size = 20, className, mono }: P & { mono?: boolean }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false">
+    {!mono && (
+      <>
+        <circle cx="12.05" cy="11.9" r="11.8" fill="#25d366" />
+        <path d="M1.9 17.6.06 24l6.5-1.7Z" fill="#25d366" />
+      </>
+    )}
+    <path fill={mono ? 'currentColor' : '#fff'} d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z" />
   </svg>
 )
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { FORMAT_LABEL, FORMAT_SHORT, bookHref, img, money, priceLabel, reserveHref, type Book, type Format } from './data.ts'
 import { cart, toggleSaved, useSaved } from './cart.ts'
 import { Link } from './Layout.tsx'
-import { AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Play, Share, Truck, WhatsAppMark } from './icons.tsx'
+import { AmazonLogo, AmazonMark, Bag, Chevron, FORMAT_ICON, Headphones, Heart, Play, Share, Truck, WhatsAppMark } from './icons.tsx'
 
 export function FormatTags({ book }: { book: Book }) {
   return (
@@ -277,14 +277,20 @@ export function BuyBox({ book, format, mode }: { book: Book; format: Format; mod
       ) : book.reserve ? (
         <div className="lb-offer">
           <p className="lb-offer__price">{priceLabel(book)}</p>
-          <div className="lb-buy__row">
+          <div className="lb-buy__row lb-buy__row--amazon">
             {qtyPicker}
-            <button type="button" className="lb-btn lb-btn--green lb-btn--grow" onClick={add}>
+            <button type="button" className="lb-btn lb-btn--gold lb-btn--grow" onClick={add}>
               <Bag size={18} /> Añadir a la bolsa
             </button>
+            <a className="lb-btn lb-btn--amazon-dark lb-btn--grow" href={book.reserve.kindle} target="_blank" rel="noopener noreferrer" aria-label="Disponible en Amazon">
+              <span className="lb-btn__amz">
+                <small>Disponible en</small>
+                <AmazonLogo />
+              </span>
+            </a>
           </div>
-          <a className="lb-btn lb-btn--gold lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
-            <WhatsAppMark size={19} /> Reserva tu libro físico ahora →
+          <a className="lb-btn lb-btn--whatsapp lb-btn--block lb-buy__reserve" href={reserveHref(book)} target="_blank" rel="noopener noreferrer">
+            <WhatsAppMark size={22} mono /> Reserva tu libro físico ahora →
           </a>
         </div>
       ) : (

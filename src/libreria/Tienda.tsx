@@ -355,7 +355,8 @@ function Catalog() {
   const [cat, setCat] = useState<Category | null>(null)
   const [q, setQ] = useState('')
   const [focus, setFocus] = useState(false)
-  const [page, setPage] = useState(0)
+  const [view, setView] = useState({ first: 0, per: PAGE, end: false })
+  const track = useRef<HTMLDivElement>(null)
   const [quick, setQuick] = useState<{ slug: string; format: Format } | null>(null)
 
   const list = useMemo(() => {
@@ -375,9 +376,45 @@ function Catalog() {
     return out
   }, [q])
 
-  const pages = Math.max(1, Math.ceil(list.length / PAGE))
-  const p = Math.min(page, pages - 1)
-  const visible = list.slice(p * PAGE, p * PAGE + PAGE)
+  // Carrusel deslizante: la posición sale del scroll de la pista (flechas, rueda o el dedo).
+  const metrics = () => {
+    const el = track.current
+    const card = el?.firstElementChild as HTMLElement | null
+    if (!el || !card) return null
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+    return { el, step: card.offsetWidth + gap, gap }
+  }
+  const measure = () => {
+    const m = metrics()
+    if (!m) return
+    const { el, step, gap } = m
+    const first = Math.round(el.scrollLeft / step)
+    const per = Math.max(1, Math.floor((el.clientWidth + gap + 2) / step)) // tarjetas completas a la vista
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
+    setView((v) => (v.first === first && v.per === per && v.end === end ? v : { first, per, end }))
+  }
+  // Saltos por páginas completas (1–4, 5–8…); la última se ajusta al final de la lista.
+  const goTo = (page: number) => {
+    const m = metrics()
+    if (!m) return
+    const k = Math.max(0, Math.min(page * view.per, list.length - view.per))
+    m.el.scrollTo({ left: k * m.step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  const slide = (dir: 1 | -1) => goTo(dir > 0 ? Math.floor(view.first / view.per) + 1 : Math.ceil(view.first / view.per) - 1)
+
+  // Al cambiar el filtro o la búsqueda, el carrusel vuelve al inicio.
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    el.scrollLeft = 0
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [list])
+
+  const pages = Math.ceil(list.length / view.per)
+  const page = view.end ? pages - 1 : Math.floor(view.first / view.per)
   const sel = quick ? findBook(quick.slug) : null
 
   const openQuick = (slug: string, format: Format = 'fisico') => {
@@ -400,10 +437,7 @@ function Catalog() {
                 role="tab"
                 aria-selected={cat === c}
                 className={cat === c ? 'is-active' : undefined}
-                onClick={() => {
-                  setCat(cat === c ? null : c)
-                  setPage(0)
-                }}
+                onClick={() => setCat(cat === c ? null : c)}
               >
                 {c}
               </button>
@@ -419,10 +453,7 @@ function Catalog() {
                 placeholder="Buscar tu próxima lectura…"
                 aria-label="Buscar tu próxima lectura"
                 autoComplete="off"
-                onChange={(e) => {
-                  setQ(e.target.value)
-                  setPage(0)
-                }}
+                onChange={(e) => setQ(e.target.value)}
                 onFocus={() => setFocus(true)}
                 onBlur={() => setTimeout(() => setFocus(false), 150)}
                 onKeyDown={(e) => e.key === 'Escape' && setQ('')}
@@ -454,9 +485,8 @@ function Catalog() {
             </div>
             <p className="lb-catalog__count">
               <span>{list.length} publicaciones</span>
-              {list.length > 0 && <span>{p * PAGE + 1}–{p * PAGE + visible.length} de {list.length}</span>}
               {(cat || q) && (
-                <button type="button" onClick={() => { setCat(null); setQ(''); setPage(0) }}>
+                <button type="button" onClick={() => { setCat(null); setQ('') }}>
                   Mostrar todas
                 </button>
               )}
@@ -469,18 +499,25 @@ function Catalog() {
               <a href={whatsapp(`Hola, busco un libro sobre: ${q}`)} target="_blank" rel="noopener noreferrer">Pregúntale a un asesor</a>.
             </p>
           ) : (
-            <div className="lb-carousel">
-              <button type="button" className="lb-arrow" aria-label="Anteriores" disabled={p === 0} onClick={() => setPage(p - 1)}>
+            <div className="lb-carousel" role="region" aria-roledescription="carrusel" aria-label="Libros">
+              <button type="button" className="lb-arrow" aria-label="Anteriores" disabled={view.first === 0} onClick={() => slide(-1)}>
                 <Chevron dir="left" />
               </button>
-              <div className="lb-grid">
-                {visible.map((b) => (
+              <div ref={track} className="lb-grid" onScroll={measure}>
+                {list.map((b) => (
                   <BookCard key={b.slug} book={b} active={quick?.slug === b.slug} onQuick={() => openQuick(b.slug)} />
                 ))}
               </div>
-              <button type="button" className="lb-arrow" aria-label="Siguientes" disabled={p >= pages - 1} onClick={() => setPage(p + 1)}>
+              <button type="button" className="lb-arrow" aria-label="Siguientes" disabled={view.end} onClick={() => slide(1)}>
                 <Chevron />
               </button>
+              {pages > 1 && (
+                <div className="lb-dots">
+                  {Array.from({ length: pages }, (_, k) => (
+                    <button key={k} type="button" className={k === page ? 'is-active' : undefined} aria-label={`Página ${k + 1} de ${pages}`} aria-current={k === page} onClick={() => goTo(k)} />
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </div>
