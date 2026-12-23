@@ -222,12 +222,33 @@ const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
 type Match = { book: Book; format: Format; title: string; price: string }
 
 function BookCard({ book, active, onQuick }: { book: Book; active: boolean; onQuick: () => void }) {
+  // Compra directa: el físico en Amazon; si no lo hay, el Kindle (PSYOPS). La preventa va a su landing.
+  const amazon = book.amazon?.url ?? book.reserve?.kindle ?? book.kindle?.url
+  const buy = amazon ?? book.preorder
+  const cover = (
+    <>
+      {book.badge && <span className="lb-chip lb-chip--navy">{book.badge}</span>}
+      <img src={book.card} srcSet={coverSrcSet(book)} sizes="160px" alt={book.coverAlt} width={400} height={500} loading="lazy" />
+    </>
+  )
   return (
     <article className={`lb-card${active ? ' is-active' : ''}`}>
-      <button type="button" className="lb-card__cover" onClick={onQuick} aria-label={`Vista rápida de ${book.title}`}>
-        {book.badge && <span className="lb-chip lb-chip--navy">{book.badge}</span>}
-        <img src={book.card} srcSet={coverSrcSet(book)} sizes="160px" alt={book.coverAlt} width={400} height={500} loading="lazy" />
-      </button>
+      {/* La portada lleva a comprar (Amazon o la preventa); «Vista rápida» sigue abriendo el detalle. */}
+      {buy ? (
+        <a
+          className="lb-card__cover"
+          href={buy}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${amazon ? `Comprar ${book.title} en Amazon` : `Reservar ${book.title} en preventa`} (se abre en otra pestaña)`}
+        >
+          {cover}
+        </a>
+      ) : (
+        <button type="button" className="lb-card__cover" onClick={onQuick} aria-label={`Vista rápida de ${book.title}`}>
+          {cover}
+        </button>
+      )}
       <p className="lb-card__cat">{book.category}</p>
       <h3 className="lb-card__title">
         <Link href={bookHref(book.slug)}>{book.title}</Link>
@@ -236,6 +257,13 @@ function BookCard({ book, active, onQuick }: { book: Book; active: boolean; onQu
       <button type="button" className="lb-btn lb-btn--navy" onClick={onQuick} aria-haspopup="dialog">
         Vista rápida
       </button>
+      {amazon ? (
+        <AmazonButton url={amazon} className="lb-btn lb-btn--amazon lb-card__amazon" />
+      ) : book.preorder ? (
+        <a className="lb-btn lb-btn--outline lb-card__amazon" href={book.preorder} target="_blank" rel="noopener noreferrer">
+          Reservar preventa
+        </a>
+      ) : null}
     </article>
   )
 }

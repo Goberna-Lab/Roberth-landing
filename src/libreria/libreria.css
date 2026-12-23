@@ -1483,6 +1483,18 @@ body:has(.lb) {
   font-size: 15px;
 }
 
+/* Compra directa en Amazon (o la preventa) bajo «Vista rápida». */
+.lb-card > .lb-card__amazon {
+  margin-top: 8px;
+  min-height: 44px;
+  gap: 8px;
+}
+
+.lb-card__amazon svg {
+  width: 22px;
+  height: auto;
+}
+
 .lb-formats {
   display: flex;
   flex-wrap: wrap;
@@ -4630,6 +4642,17 @@ body:has(.lb) {
   .lb-grid .lb-card > .lb-btn {
     padding-inline: 8px;
     white-space: nowrap;
+  }
+
+  /* En la tarjeta angosta el texto manda: sin la marca y en dos líneas si no cabe. */
+  .lb-grid .lb-card > .lb-card__amazon {
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .lb-card__amazon svg {
+    display: none;
   }
 
   .lb-upcoming__card {
