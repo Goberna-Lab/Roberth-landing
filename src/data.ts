@@ -115,17 +115,23 @@ export const AUDIO_LANDING = {
   'manual-de-inteligencia-y-contrainteligencia': 'https://grupogoberna.com/audiolibro-manualdeinteligencia/' + ACCESO_AUDIO,
 }
 
+/** Ficha de cada audiolibro en Amazon (sin los parámetros de búsqueda): la abre el bloque de audiolibros de la landing. */
+export const AUDIO_AMAZON = {
+  'el-poder-de-la-oratoria-e-imagen-politica': 'https://www.amazon.com/-/es/Poder-Oratoria-Imagen-Pol%C3%ADtica-Edici%C3%B3n/dp/B0FQJZQYKZ',
+  'manual-de-inteligencia-y-contrainteligencia': 'https://www.amazon.com/-/es/Manual-Inteligencia-Contrainteligencia-Edici%C3%B3n-elecciones/dp/B0F4DK5ZWG',
+}
+
 export const AUDIOBOOKS = [
   {
     title: 'AUDIOLIBRO EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA',
-    url: AUDIO_LANDING['el-poder-de-la-oratoria-e-imagen-politica'],
+    url: AUDIO_AMAZON['el-poder-de-la-oratoria-e-imagen-politica'],
     cover: a('/img/audio-oratoria.webp'),
     img: { x: 960, y: 90, w: 175, h: 219 },
     top: 134.5,
   },
   {
     title: 'AUDIOLIBRO MANUAL DE INTELIGENCIA\nY CONTRAINTELIGENCIA',
-    url: AUDIO_LANDING['manual-de-inteligencia-y-contrainteligencia'],
+    url: AUDIO_AMAZON['manual-de-inteligencia-y-contrainteligencia'],
     cover: a('/img/audio-inteligencia.webp'),
     img: { x: 960, y: 370, w: 185, h: 277 },
     top: 455.5,
