@@ -1364,7 +1364,12 @@
   }
 }
 
+.m-book__buy {
+  display: block;
+}
+
 .m-book__cover {
+  display: block;
   width: 100%;
   aspect-ratio: 634 / 879;
   object-fit: cover;

@@ -556,12 +556,13 @@ function Books() {
           <ul className="books__track">
             {BOOKS.map((book, i) => (
               <li key={book.cover} className="book" style={{ left: book.x }} onPointerMove={tilt} onPointerLeave={untilt}>
-                {/* La portada también lleva a la ficha; para lectores de pantalla basta el enlace de abajo. */}
+                {/* La portada compra el libro en Amazon; el enlace de abajo sigue llevando a la ficha. */}
                 <a
-                  href={book.url}
+                  href={book.amazon}
                   className="book__media"
-                  tabIndex={-1}
-                  aria-hidden="true"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Comprar ${book.title.replace('\n', ' ').toLowerCase()} en Amazon (se abre en otra pestaña)`}
                   style={{ '--cover': `url(${bookCover(book)})` } as React.CSSProperties}
                 >
                   <img

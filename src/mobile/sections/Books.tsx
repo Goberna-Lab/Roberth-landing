@@ -108,7 +108,10 @@ export function Books() {
       <ul className="m-carousel" ref={track} aria-label="Libros" data-reveal>
         {BOOKS.map((book, i) => (
           <li key={book.cover} className="m-book">
-            <img className="m-book__cover" src={bookCover(book)} alt="" loading="lazy" width={634} height={879} />
+            {/* La portada compra el libro en Amazon; «Conocer publicación» sigue llevando a la ficha. */}
+            <a className="m-book__buy" href={book.amazon} target="_blank" rel="noopener noreferrer" aria-label={`Comprar ${oneLine(book.title).toLowerCase()} en Amazon`}>
+              <img className="m-book__cover" src={bookCover(book)} alt="" loading="lazy" width={634} height={879} />
+            </a>
             <span className="m-book__num">{pad(i + 1)}</span>
             <h3 className="m-book__title">{oneLine(book.title)}</h3>
             <a href={book.url} className="m-more" target="_blank" rel="noopener noreferrer">

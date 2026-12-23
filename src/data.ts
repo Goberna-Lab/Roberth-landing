@@ -70,6 +70,8 @@ export const EXPERIENCE_LAYOUT = {
 
 /** Cada libro lleva a su ficha en la librería del sitio (/libreria/<slug>/). */
 const LIBRO = '/libreria/'
+/** La portada compra en Amazon: los mismos enlaces que la librería (src/libreria/data.ts). */
+const AMZ = 'https://www.amazon.com/-/es/dp/'
 
 export type Book = {
   title: string
@@ -77,19 +79,21 @@ export type Book = {
   cta: string
   /** ficha del libro en la librería del sitio */
   url: string
+  /** el libro en Amazon (la portada lleva ahí; PSYOPS, a su Kindle) */
+  amazon: string
   /** posición horizontal dentro del carrusel (px de diseño) */
   x: number
 }
 
 export const BOOKS: Book[] = [
-  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', cover: 'libro-oratoria', url: LIBRO + 'el-poder-de-la-oratoria-e-imagen-politica/', cta: 'CONOCER PUBLICACIÓN', x: 1 },
-  { title: 'LAWFARE GUERRA JURÍDICA\nEN LA POLÍTICA', cover: 'libro-lawfare', url: LIBRO + 'lawfare-guerra-juridica-en-la-politica/', cta: 'CONOCER PUBLICACIÓN', x: 457 },
-  { title: 'GUERRA ELECTORAL-EL PODER\nEN LAS SOMBRAS', cover: 'libro-guerra-electoral', url: LIBRO + 'guerra-electoral-el-poder-en-las-sombras/', cta: 'CONOCER PUBLICACIÓN', x: 899 },
-  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', cover: 'libro-consultor', url: LIBRO + 'manual-del-consultor-politico/', cta: 'CONOCER PUBLICACIÓN', x: 1341 },
-  { title: 'MÁQUINA\nELECTORAL', cover: 'libro-maquina-electoral', url: LIBRO + 'maquina-electoral/', cta: 'CONOCER PUBLICACIÓN', x: 1797 },
-  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', cover: 'libro-psyops', url: LIBRO + 'psyops-ii-edicion/', cta: 'VER EDICIÓN', x: 2239 },
-  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', cover: 'libro-war-room', url: LIBRO + 'war-room-en-campanas-electorales/', cta: 'VER EDICIÓN', x: 2681 },
-  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', cover: 'libro-inteligencia', url: LIBRO + 'manual-de-inteligencia-y-contrainteligencia/', cta: 'VER EDICIÓN', x: 3123 },
+  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', cover: 'libro-oratoria', url: LIBRO + 'el-poder-de-la-oratoria-e-imagen-politica/', amazon: AMZ + '6124885069', cta: 'CONOCER PUBLICACIÓN', x: 1 },
+  { title: 'LAWFARE GUERRA JURÍDICA\nEN LA POLÍTICA', cover: 'libro-lawfare', url: LIBRO + 'lawfare-guerra-juridica-en-la-politica/', amazon: AMZ + '612488500X', cta: 'CONOCER PUBLICACIÓN', x: 457 },
+  { title: 'GUERRA ELECTORAL-EL PODER\nEN LAS SOMBRAS', cover: 'libro-guerra-electoral', url: LIBRO + 'guerra-electoral-el-poder-en-las-sombras/', amazon: AMZ + '6124885018', cta: 'CONOCER PUBLICACIÓN', x: 899 },
+  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', cover: 'libro-consultor', url: LIBRO + 'manual-del-consultor-politico/', amazon: AMZ + '6124807521', cta: 'CONOCER PUBLICACIÓN', x: 1341 },
+  { title: 'MÁQUINA\nELECTORAL', cover: 'libro-maquina-electoral', url: LIBRO + 'maquina-electoral/', amazon: AMZ + '6124807556', cta: 'CONOCER PUBLICACIÓN', x: 1797 },
+  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', cover: 'libro-psyops', url: LIBRO + 'psyops-ii-edicion/', amazon: 'https://www.amazon.com/-/es/Roberto-Baz%C3%A1n-ebook/dp/B0HWGMG637/', cta: 'VER EDICIÓN', x: 2239 },
+  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', cover: 'libro-war-room', url: LIBRO + 'war-room-en-campanas-electorales/', amazon: AMZ + '6124807564', cta: 'VER EDICIÓN', x: 2681 },
+  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', cover: 'libro-inteligencia', url: LIBRO + 'manual-de-inteligencia-y-contrainteligencia/', amazon: AMZ + '6124885050', cta: 'VER EDICIÓN', x: 3123 },
 ]
 
 /** Desplazamiento del carrusel por clic (distancia entre libros). */
