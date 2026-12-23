@@ -1479,9 +1479,11 @@
   color: var(--gold-600);
 }
 
-.audio__item .book__link {
+/* «Comprar en Amazon» donde iba «Conocer publicación» (centrado en la misma línea). */
+.audio__item .audio__amazon {
+  position: absolute;
   left: 1226px;
-  top: 114.9px;
+  top: 104px;
 }
 
 /* ---------- Conferencias ---------- */

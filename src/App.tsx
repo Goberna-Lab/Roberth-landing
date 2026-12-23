@@ -630,10 +630,7 @@ function Audiobooks() {
                 <Lines text={item.title} />
               </a>
             </h3>
-            <a href={item.url} className="more-link book__link" target="_blank" rel="noopener noreferrer">
-              CONOCER PUBLICACIÓN
-              <img src={asset('/svg/link-conocer.svg')} alt="" width={13.18} height={10.98} />
-            </a>
+            <AmazonBuy url={item.url} title={item.title.replace('\n', ' ').toLowerCase()} className="audio__amazon" />
           </article>
         ))}
       </div>

@@ -1,5 +1,5 @@
 import { AUDIOBOOKS, AUDIOBOOKS_INTRO } from '../../data.ts'
-import { IconArrowRight } from '../icons.tsx'
+import { AmazonBuy } from '../../shared/AmazonBuy.tsx'
 import { oneLine } from '../text.ts'
 
 export function Audiobooks() {
@@ -29,10 +29,7 @@ export function Audiobooks() {
                     {oneLine(item.title)}
                   </a>
                 </h3>
-                <a href={item.url} className="m-more" target="_blank" rel="noopener noreferrer">
-                  {AUDIOBOOKS_INTRO.cta}
-                  <IconArrowRight size={16} />
-                </a>
+                <AmazonBuy url={item.url} title={oneLine(item.title).toLowerCase()} className="m-book__amazon" />
               </div>
             </li>
           ))}
