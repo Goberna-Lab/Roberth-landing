@@ -1115,6 +1115,15 @@ body:has(.lb) {
   font-size: 15px;
 }
 
+/* Tarjeta con imagen de fondo: el libro está en la imagen (a la derecha); el texto, sobre la zona oscura. */
+.lb-upcoming__card--banner {
+  overflow: hidden;
+  background-color: #091526;
+  background-size: cover;
+  background-position: 80% center;
+  background-repeat: no-repeat;
+}
+
 .lb-upcoming__card img {
   position: absolute;
   left: 432px;
@@ -4664,6 +4673,12 @@ body:has(.lb) {
     height: 130px;
   }
 
+  /* el libro del fondo, pegado a la derecha para que no pise el texto */
+  .lb-upcoming__card--banner {
+    padding-right: 150px;
+    background-position: 69% center;
+  }
+
   .lb-tabpanel ol {
     columns: 1;
   }
@@ -4866,5 +4881,13 @@ body:has(.lb) {
   .lb *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Teléfonos angostos: el título de la tarjeta de preventa pasa a tres líneas, la tarjeta crece
+   y el libro del fondo con ella; se corre un poco más para que no quede cortado a la derecha. */
+@media (max-width: 380px) {
+  .lb-upcoming__card--banner {
+    background-position: 74% center;
   }
 }

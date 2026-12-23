@@ -196,7 +196,11 @@ function Upcoming() {
         {UPCOMING.map((u) => {
           const b = findBook(u.slug)!
           return (
-            <article key={u.slug} className="lb-upcoming__card">
+            <article
+              key={u.slug}
+              className={`lb-upcoming__card${u.banner ? ' lb-upcoming__card--banner' : ''}`}
+              style={u.banner ? { backgroundImage: `url(${u.banner})` } : undefined}
+            >
               <div>
                 <p className="lb-eyebrow lb-eyebrow--amber">{u.tag}</p>
                 <h3>{b.title}</h3>
@@ -205,7 +209,9 @@ function Upcoming() {
                   Conocer obra
                 </Link>
               </div>
-              <img src={b.card} srcSet={coverSrcSet(b)} sizes="160px" alt={b.coverAlt} width={400} height={500} loading="lazy" />
+              {!u.banner && (
+                <img src={b.card} srcSet={coverSrcSet(b)} sizes="160px" alt={b.coverAlt} width={400} height={500} loading="lazy" />
+              )}
             </article>
           )
         })}
