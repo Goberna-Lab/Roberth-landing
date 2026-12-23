@@ -40,6 +40,8 @@ import { QuoteModal } from './shared/QuoteModal.tsx'
 import { RichText } from './shared/RichText.tsx'
 import { ShareMenu } from './shared/ShareMenu.tsx'
 import { useArticleRoute } from './shared/useArticleRoute.ts'
+import { onHomeLinkClick } from './shared/homeLink.ts'
+import { useCleanAnchors } from './shared/cleanAnchors.ts'
 import { useIsMobile } from './shared/useIsMobile.ts'
 import { useSusurroPact } from './shared/useSusurroPact.ts'
 import { Words } from './shared/Words.tsx'
@@ -68,7 +70,7 @@ function Header({ active }: { active?: string }) {
   return (
     <header className="header">
       <div className="stage">
-        <a href="#inicio" className="header__logo">
+        <a href="/" onClick={onHomeLinkClick} className="header__logo">
           Roberth Estratega
         </a>
         <nav aria-label="Principal">
@@ -1138,7 +1140,7 @@ function DesktopApp() {
       <main>
         <Hero />
         <About />
-        <Regret />
+        {REGRET.visible && <Regret />}
         <Experience />
         <Susurro />
         <Books />
@@ -1162,6 +1164,7 @@ function DesktopApp() {
 export default function App() {
   const { article, blogIndex } = useArticleRoute()
   const isMobile = useIsMobile()
+  useCleanAnchors()
   // Título de la pestaña del índice /blog/ (escritorio y mobile).
   useEffect(() => {
     if (!blogIndex) return

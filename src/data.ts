@@ -210,6 +210,8 @@ export const ABOUT = {
  * respeta los cortes y mobile los une.
  */
 export const REGRET = {
+  /** Oculta (escritorio y mobile): `true` la vuelve a mostrar tal cual. */
+  visible: false,
   label: 'PENSAMIENTO ESTRATÉGICO · REGRET THEORY',
   titleLight: 'El precio de no',
   titleGold: 'arriesgarse',

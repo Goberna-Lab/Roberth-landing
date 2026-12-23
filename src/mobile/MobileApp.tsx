@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { Article as ArticleData } from '../blog.ts'
 import { MobileHeader } from './MobileHeader.tsx'
+import { REGRET } from '../data.ts'
 import { useArticles } from '../bravo.ts'
 import { useMobileMotion } from './useMobileMotion.ts'
 import { Hero } from './sections/Hero.tsx'
@@ -41,7 +42,7 @@ export default function MobileApp({ article, blogIndex }: { article: ArticleData
             <>
               <Hero />
               <About />
-              <Regret />
+              {REGRET.visible && <Regret />}
               <Experience />
               <Susurro />
               <Books />

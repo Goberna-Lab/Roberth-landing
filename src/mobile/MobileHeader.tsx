@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { HEADER, NAV, QUOTE, SOCIALS } from '../data.ts'
 import { goToAnchor } from './anchors.ts'
 import { onArticleLinkClick } from '../shared/articleLink.ts'
+import { onHomeLinkClick } from '../shared/homeLink.ts'
 import { IconClose, IconMenu } from './icons.tsx'
 
 type Props = {
@@ -15,7 +16,7 @@ export function MobileHeader({ menuOpen, onMenuChange }: Props) {
   return (
     <>
       <header className="m-header" inert={menuOpen}>
-        <a href="#inicio" className="m-header__logo">
+        <a href="/" onClick={onHomeLinkClick} className="m-header__logo">
           {HEADER.logo}
         </a>
         <button

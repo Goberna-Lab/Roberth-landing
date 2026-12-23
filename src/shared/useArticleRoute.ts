@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ARTICLE_PREFIX } from '../blog.ts'
 import { useArticles } from '../bravo.ts'
+import { clearAnchorHash } from './cleanAnchors.ts'
 
 const PATH_RE = /^\/blog\/([a-z0-9-]+)\/?$/
 const INDEX_RE = /^\/blog\/?$/
@@ -71,7 +72,11 @@ export function useArticleRoute() {
     }
     const hash = location.hash
     if (hash.length < 2 || hash.startsWith('#/')) return
-    const raf = requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' }))
+    // Baja hasta el ancla y la quita de la barra (la URL queda roberthestratega.com, sin #).
+    const raf = requestAnimationFrame(() => {
+      document.querySelector(hash)?.scrollIntoView({ behavior: 'instant' })
+      clearAnchorHash()
+    })
     return () => cancelAnimationFrame(raf)
   }, [article, blogIndex])
 
