@@ -85,7 +85,8 @@ export function SaveShare({ book, extra }: { book: Book; extra?: React.ReactNode
 }
 
 export function FormatPicker({ book, format, onChange }: { book: Book; format: Format; onChange: (f: Format) => void }) {
-  const all: Format[] = ['fisico', 'audio', 'ebook']
+  // Sin audiolibro no se ofrece el botón; el digital sí se muestra, desactivado, si no lo hay.
+  const all: Format[] = (['fisico', 'audio', 'ebook'] as Format[]).filter((f) => f !== 'audio' || book.formats.includes('audio'))
   return (
     <fieldset className="lb-picker">
       <legend>Selecciona el formato</legend>
