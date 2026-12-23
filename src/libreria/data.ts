@@ -4,9 +4,15 @@
  */
 import { AUDIO_LANDING, WHATSAPP_URL } from '../data.ts'
 
-export const img = (name: string) => `${import.meta.env.BASE_URL}libreria/${name}.webp`
+/**
+ * Versión de las imágenes que se reemplazaron conservando el nombre: el navegador las guarda 4 h
+ * (Cache-Control del servidor), así que al cambiar una se sube su número y la URL cambia.
+ */
+const VERSION: Record<string, number> = { 'banner-susurro': 2, 'hero-susurro': 2, 'hero-coleccion': 2, 'portadas/la-orden-del-susurro': 2 }
+const v = (key: string) => (VERSION[key] ? `?v=${VERSION[key]}` : '')
+export const img = (name: string) => `${import.meta.env.BASE_URL}libreria/${name}.webp${v(name)}`
 /** Portada 3D normalizada (scripts/portadas.mjs): 400×500 para tarjetas y 800×1000 para la vista rápida. */
-const portada = (slug: string, size: 400 | 800) => `${import.meta.env.BASE_URL}libreria/portadas/${slug}-${size}.webp`
+const portada = (slug: string, size: 400 | 800) => `${import.meta.env.BASE_URL}libreria/portadas/${slug}-${size}.webp${v(`portadas/${slug}`)}`
 /** Videos de la galería: el .mp4 y su póster (.webp) con el mismo nombre en libreria/videos/. */
 const video = (name: string, label: string): GalleryImage => {
   const base = `${import.meta.env.BASE_URL}libreria/videos/${name}`
@@ -109,6 +115,24 @@ const specs = (edicion: string, anio: string, paginas: string, medidas: string, 
 ]
 
 export const BOOKS: Book[] = [
+  {
+    slug: 'psyops-ii-edicion',
+    title: 'PSYOPS · II edición',
+    subtitle: 'Manual de operaciones psicológicas y psicosociales.',
+    category: 'Inteligencia y seguridad',
+    edition: 'Nueva edición · Goberna Editorial',
+    description: 'La nueva edición del manual de operaciones psicológicas y psicosociales. Explora la publicación y su disponibilidad.',
+    specs: [['Autor', AUTOR], ['Edición', 'Segunda edición']],
+    contents: [],
+    formats: ['fisico', 'ebook', 'audio'],
+    price: 28,
+    reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AUDIO },
+    card: portada('psyops-ii-edicion', 400),
+    cover3d: portada('psyops-ii-edicion', 800),
+    coverAlt: 'Portada de PSYOPS, segunda edición',
+    gallery: [{ src: portada('psyops-ii-edicion', 800), label: 'Portada' }],
+    badge: 'Nueva edición',
+  },
   {
     slug: 'manual-de-inteligencia-y-contrainteligencia',
     title: 'Manual de inteligencia y contrainteligencia',
@@ -365,24 +389,6 @@ export const BOOKS: Book[] = [
       video('susurro-video-2', 'Tráiler'),
     ],
     badge: 'Preventa',
-  },
-  {
-    slug: 'psyops-ii-edicion',
-    title: 'PSYOPS · II edición',
-    subtitle: 'Manual de operaciones psicológicas y psicosociales.',
-    category: 'Inteligencia y seguridad',
-    edition: 'Nueva edición · Goberna Editorial',
-    description: 'La nueva edición del manual de operaciones psicológicas y psicosociales. Explora la publicación y su disponibilidad.',
-    specs: [['Autor', AUTOR], ['Edición', 'Segunda edición']],
-    contents: [],
-    formats: ['fisico', 'ebook', 'audio'],
-    price: 28,
-    reserve: { kindle: PSYOPS_AMAZON, audio: PSYOPS_AUDIO },
-    card: portada('psyops-ii-edicion', 400),
-    cover3d: portada('psyops-ii-edicion', 800),
-    coverAlt: 'Portada de PSYOPS, segunda edición',
-    gallery: [{ src: portada('psyops-ii-edicion', 800), label: 'Portada' }],
-    badge: 'Nueva edición',
   },
 ]
 

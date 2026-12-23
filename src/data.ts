@@ -298,7 +298,9 @@ export const susurroOrderUrl = (format: string) =>
   `${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, quiero comprar en preventa "La Orden del Susurro" en formato ${format}.`)}`
 
 /** Portada de un libro del carrusel. */
-export const bookCover = (book: Book) => a(`/img/${book.cover}.webp`)
+/** Versión de las portadas reemplazadas con el mismo nombre (el navegador las guarda 4 h): cambia la URL. */
+const COVER_VERSION: Record<string, number> = { 'libro-psyops': 2 }
+export const bookCover = (book: Book) => a(`/img/${book.cover}.webp`) + (COVER_VERSION[book.cover] ? `?v=${COVER_VERSION[book.cover]}` : '')
 
 export const AUDIOBOOKS_INTRO = {
   label: 'PUBLICACIONES · AUDIOLIBROS',
