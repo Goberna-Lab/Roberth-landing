@@ -27,11 +27,45 @@ const PRECARGA_TIENDA = ['hero-fondo', 'hero-autor']
   .map((n) => `  <link rel="preload" as="image" href="/libreria/${n}.webp" fetchpriority="high" />\n  `)
   .join('')
 
-function pagina({ path, title, description }) {
+// index.html trae el JSON-LD de La Orden del Susurro (preventa de la portada): en la librería
+// se quita, y cada ficha lleva el de su propio libro.
+const JSON_LD = /\s*<!--[^>]*?-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>|\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g
+
+const dato = (b, k) => b.specs.find(([n]) => n === k)?.[1]
+const absoluta = (u) => (/^https?:\/\//i.test(u) ? u : `${SITE}/${String(u).replace(/^\//, '')}`)
+
+/** Datos estructurados (schema.org Book) de la ficha: autor, ISBN, portada y enlace a Amazon. */
+function libroLd(b) {
+  const isbn = dato(b, 'ISBN-13')
+  const paginas = Number(dato(b, 'Páginas'))
+  const anio = dato(b, 'Año de publicación')
+  const comprar = b.amazon?.url ?? b.reserve?.kindle
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Book',
+    '@id': `${SITE}/libreria/${b.slug}/#libro`,
+    name: b.title,
+    url: `${SITE}/libreria/${b.slug}/`,
+    image: absoluta(b.cover3d),
+    description: b.description,
+    author: { '@type': 'Person', '@id': `${SITE}/#persona`, name: 'R.J. Bazan', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', name: 'Goberna Editorial' },
+    inLanguage: 'es',
+    ...(isbn ? { isbn } : {}),
+    ...(paginas ? { numberOfPages: paginas } : {}),
+    ...(anio ? { datePublished: anio } : {}),
+    ...(comprar ? { sameAs: comprar } : {}),
+  }
+  return `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n  `
+}
+
+function pagina({ path, title, description, book }) {
   const url = `${SITE}${path}`
   const t = esc(title)
   const d = esc(corto(description))
   return html
+    .replace(JSON_LD, '')
+    .replace('</head>', `${book ? libroLd(book) : ''}</head>`)
     .replace(PRECARGA_PORTADA, '')
     .replace('</head>', `${path === '/libreria/' ? PRECARGA_TIENDA : ''}</head>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
@@ -59,6 +93,7 @@ const paginas = [
     path: `/libreria/${b.slug}/`,
     title: `${b.title} | Goberna Editorial`,
     description: b.description,
+    book: b,
   })),
 ]
 

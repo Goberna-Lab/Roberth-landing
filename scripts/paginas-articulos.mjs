@@ -191,19 +191,54 @@ function prepararBase(html) {
 
 const base = prepararBase(crudo)
 
-/** WebSite + Person de la portada (nombre del sitio, redes y logo de Bravo). El JSON-LD del libro no se toca. */
-function grafoSitio() {
+/**
+ * Datos estructurados de la portada: el sitio, la página de perfil, R.J. Bazan y sus libros
+ * (de src/libreria/data.ts, con ISBN y enlace a Amazon). Las redes salen de Bravo; si Bravo no
+ * tiene ninguna, las del pie de la landing (SOCIALS en src/data.ts). El JSON-LD de La Orden del
+ * Susurro (preventa) sigue en index.html.
+ */
+function grafoSitio(data, libros, descripcion) {
   const persona = {
     '@type': 'Person',
     '@id': `${SITE}/#persona`,
     name: AUTOR,
+    alternateName: 'Roberto Bazan Ferrer',
     url: `${SITE}/`,
+    image: `${SITE}/img/roberto-retrato.webp`,
     jobTitle: 'Consultor político y asesor legal',
-    ...(seo.same_as.length ? { sameAs: seo.same_as } : {}),
-    ...(seo.org_logo_url ? { image: seo.org_logo_url } : {}),
+    description: descripcion,
+    worksFor: { '@type': 'Organization', name: 'Grupo Goberna', url: 'https://grupogoberna.com/' },
+    knowsAbout: ['Estrategia política', 'Campañas electorales', 'Inteligencia y contrainteligencia', 'Operaciones psicológicas', 'Oratoria política', 'Lawfare'],
+    sameAs: seo.same_as.length ? seo.same_as : data.SOCIALS.map((s) => s.href),
   }
   const web = { '@type': 'WebSite', '@id': `${SITE}/#sitio`, url: `${SITE}/`, name: SITE_NAME, inLanguage: 'es', publisher: { '@id': persona['@id'] } }
-  return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [web, persona] }).replace(/</g, '\\u003c')}</script>`
+  const perfil = { '@type': 'ProfilePage', '@id': `${SITE}/#perfil`, url: `${SITE}/`, isPartOf: { '@id': web['@id'] }, mainEntity: { '@id': persona['@id'] }, inLanguage: 'es' }
+  const dato = (b, k) => b.specs.find(([n]) => n === k)?.[1]
+  const obras = libros
+    .filter((b) => b.slug !== 'la-orden-del-susurro')
+    .map((b) => {
+      const isbn = dato(b, 'ISBN-13')
+      const paginas = Number(dato(b, 'Páginas'))
+      const anio = dato(b, 'Año de publicación')
+      const comprar = b.amazon?.url ?? b.reserve?.kindle
+      return {
+        '@type': 'Book',
+        '@id': `${SITE}/libreria/${b.slug}/#libro`,
+        name: b.title,
+        url: `${SITE}/libreria/${b.slug}/`,
+        image: absoluta(b.cover3d),
+        description: b.description,
+        author: { '@id': persona['@id'] },
+        publisher: { '@type': 'Organization', name: 'Goberna Editorial' },
+        inLanguage: 'es',
+        ...(isbn ? { isbn } : {}),
+        ...(paginas ? { numberOfPages: paginas } : {}),
+        ...(anio ? { datePublished: anio } : {}),
+        ...(comprar ? { sameAs: comprar } : {}),
+      }
+    })
+  const grafo = { '@context': 'https://schema.org', '@graph': [web, perfil, persona, ...obras] }
+  return `<script type="application/ld+json">${JSON.stringify(grafo).replace(/</g, '\\u003c')}</script>`
 }
 
 /** El index.html de la portada, sin sus etiquetas de vista previa. */
@@ -421,8 +456,9 @@ function paginaIndice(articulos, blog) {
 
 const dia = (iso) => (iso ? String(iso).slice(0, 10) : '')
 
-function sitemap(articulos) {
-  const urls = [`  <url><loc>${SITE}/</loc></url>`, `  <url><loc>${SITE}/blog/</loc></url>`]
+function sitemap(articulos, libros) {
+  const urls = [`  <url><loc>${SITE}/</loc></url>`, `  <url><loc>${SITE}/blog/</loc></url>`, `  <url><loc>${SITE}/libreria/</loc></url>`]
+  for (const b of libros) urls.push(`  <url><loc>${SITE}/libreria/${b.slug}/</loc></url>`)
   for (const a of articulos) {
     if (a.noindex) continue
     const lm = dia(a.fecha)
@@ -465,10 +501,11 @@ writeFileSync('dist/blog/index.html', paginaIndice(todas.filter((a) => !a.noinde
 // Portada: mismo index.html, con el texto de respaldo (las páginas de nota ya salieron de `base`).
 const descripcion = /<meta\s+name="description"\s+content="([^"]*)"/i.exec(base)?.[1] ?? ''
 const data = await cargar('src/data.ts')
-const portada = base.replace(/<\/head>/i, `    ${grafoSitio()}\n  </head>`)
+const libros = (await cargar('src/libreria/data.ts')).BOOKS
+const portada = base.replace(/<\/head>/i, `    ${grafoSitio(data, libros, descripcion.replace(/&amp;/g, '&'))}\n  </head>`)
 writeFileSync('dist/index.html', enRoot(portada, textoPortada(todas, data, descripcion.replace(/&amp;/g, '&'))))
 
-writeFileSync('dist/sitemap.xml', sitemap(todas))
+writeFileSync('dist/sitemap.xml', sitemap(todas, libros))
 writeFileSync('dist/robots.txt', ROBOTS)
 
 const deBravoUsado = Object.entries({
@@ -490,5 +527,5 @@ for (const k of ['gtm_id', 'meta_pixel_id']) {
 }
 console.log(
   `[paginas-articulos] ${total} páginas (${remotos.length} de Bravo, ${total - remotos.length} locales) + índice /blog/, ` +
-    `sitemap con ${todas.filter((a) => !a.noindex).length + 2} URLs y robots.txt`,
+    `sitemap con ${todas.filter((a) => !a.noindex).length + 3 + libros.length} URLs y robots.txt`,
 )
