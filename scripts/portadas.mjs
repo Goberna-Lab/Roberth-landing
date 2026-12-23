@@ -1,6 +1,7 @@
 // Genera las portadas 3D de la librería en public/libreria/portadas/<slug>-400.webp y -800.webp.
 //
-//   node scripts/portadas.mjs
+//   node scripts/portadas.mjs                        (todos)
+//   node scripts/portadas.mjs la-orden-del-susurro   (solo esos slugs)
 //
 // Todas salen con el mismo lienzo 4:5 y el libro con el mismo alto y centrado igual, para que se
 // vean alineadas en el catálogo, en "Próximas lecturas" y en la vista rápida.
@@ -161,7 +162,11 @@ async function webp(img, size) {
 }
 
 mkdirSync(OUT, { recursive: true })
+// `node scripts/portadas.mjs <slug> [<slug>…]` regenera solo esos libros; sin argumentos, todos.
+const SOLO = process.argv.slice(2)
+for (const slug of SOLO) if (!FUENTES[slug]) throw new Error(`slug desconocido: ${slug}`)
 for (const [slug, fuente] of Object.entries(FUENTES)) {
+  if (SOLO.length && !SOLO.includes(slug)) continue
   const { data, info } = await sharp(await original(slug, fuente)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const { px, caja } = fuente.file ? conAlfa(data, info.width, info.height) : quitarFondo(data, info.width, info.height)
 
