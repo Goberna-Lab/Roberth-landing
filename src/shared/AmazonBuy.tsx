@@ -11,7 +11,7 @@ export function AmazonBuy({ url, title, className = '' }: { url: string; title: 
       rel="noopener noreferrer"
       aria-label={`Comprar ${title} en Amazon (se abre en otra pestaña)`}
     >
-      <AmazonMark size={26} />
+      <AmazonMark size={20} />
       <span>Comprar en Amazon</span>
     </a>
   )
