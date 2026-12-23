@@ -3770,6 +3770,23 @@ body:has(.lb) {
   font-weight: 700;
   font-size: 15px;
   line-height: 20px;
+  transition: color 0.2s ease;
+}
+
+/* Hover: el texto se aclara y la flecha avanza a la derecha */
+.lb-author__link span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.lb-author__link:hover,
+.lb-author__link:focus-visible {
+  color: #e2c28f;
+}
+
+.lb-author__link:hover span,
+.lb-author__link:focus-visible span {
+  transform: translateX(5px);
 }
 
 /* ---------- Curso ---------- */

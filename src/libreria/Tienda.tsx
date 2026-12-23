@@ -260,13 +260,14 @@ function BookCard({ book, active, onQuick }: { book: Book; active: boolean; onQu
         <Link href={bookHref(book.slug)}>{book.title}</Link>
       </h3>
       <Price book={book} />
-      <button type="button" className="lb-btn lb-btn--navy" onClick={onQuick} aria-haspopup="dialog">
+      {/* Vista rápida va lineal (borde azul); la acción de compra queda como botón lleno. */}
+      <button type="button" className="lb-btn lb-btn--outline" onClick={onQuick} aria-haspopup="dialog">
         Vista rápida
       </button>
       {amazon ? (
         <AmazonButton url={amazon} className="lb-btn lb-btn--amazon lb-card__amazon" />
       ) : book.preorder ? (
-        <a className="lb-btn lb-btn--outline lb-card__amazon" href={book.preorder} target="_blank" rel="noopener noreferrer">
+        <a className="lb-btn lb-btn--navy lb-card__amazon" href={book.preorder} target="_blank" rel="noopener noreferrer">
           Reservar preventa
         </a>
       ) : null}

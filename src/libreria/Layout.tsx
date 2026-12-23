@@ -236,7 +236,9 @@ export function AuthorBand() {
               )
             })}
           </ul>
-          <a href={AUTHOR.href} className="lb-author__link">Conoce su trayectoria →</a>
+          <a href={AUTHOR.href} className="lb-author__link">
+            Conoce su trayectoria <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
