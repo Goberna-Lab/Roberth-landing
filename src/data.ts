@@ -86,14 +86,14 @@ export type Book = {
 }
 
 export const BOOKS: Book[] = [
-  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', cover: 'libro-oratoria', url: LIBRO + 'el-poder-de-la-oratoria-e-imagen-politica/', amazon: AMZ + '6124885069', cta: 'CONOCER PUBLICACIÓN', x: 1 },
-  { title: 'LAWFARE GUERRA JURÍDICA\nEN LA POLÍTICA', cover: 'libro-lawfare', url: LIBRO + 'lawfare-guerra-juridica-en-la-politica/', amazon: AMZ + '612488500X', cta: 'CONOCER PUBLICACIÓN', x: 457 },
-  { title: 'GUERRA ELECTORAL-EL PODER\nEN LAS SOMBRAS', cover: 'libro-guerra-electoral', url: LIBRO + 'guerra-electoral-el-poder-en-las-sombras/', amazon: AMZ + '6124885018', cta: 'CONOCER PUBLICACIÓN', x: 899 },
-  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', cover: 'libro-consultor', url: LIBRO + 'manual-del-consultor-politico/', amazon: AMZ + '6124807521', cta: 'CONOCER PUBLICACIÓN', x: 1341 },
-  { title: 'MÁQUINA\nELECTORAL', cover: 'libro-maquina-electoral', url: LIBRO + 'maquina-electoral/', amazon: AMZ + '6124807556', cta: 'CONOCER PUBLICACIÓN', x: 1797 },
-  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', cover: 'libro-psyops', url: LIBRO + 'psyops-ii-edicion/', amazon: 'https://www.amazon.com/-/es/Roberto-Baz%C3%A1n-ebook/dp/B0HWGMG637/', cta: 'VER EDICIÓN', x: 2239 },
-  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', cover: 'libro-war-room', url: LIBRO + 'war-room-en-campanas-electorales/', amazon: AMZ + '6124807564', cta: 'VER EDICIÓN', x: 2681 },
-  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', cover: 'libro-inteligencia', url: LIBRO + 'manual-de-inteligencia-y-contrainteligencia/', amazon: AMZ + '6124885050', cta: 'VER EDICIÓN', x: 3123 },
+  { title: 'MANUAL DE OPERACIONES\nPSICOLÓGICAS Y PSICOSOCIALES', cover: 'libro-psyops', url: LIBRO + 'psyops-ii-edicion/', amazon: 'https://www.amazon.com/-/es/Roberto-Baz%C3%A1n-ebook/dp/B0HWGMG637/', cta: 'VER EDICIÓN', x: 1 },
+  { title: 'MANUAL DE INTELIGENCIA Y\nCONTRA INTELIGENCIA', cover: 'libro-inteligencia', url: LIBRO + 'manual-de-inteligencia-y-contrainteligencia/', amazon: AMZ + '6124885050', cta: 'VER EDICIÓN', x: 457 },
+  { title: 'EL PODER DE LA ORATORIA E\nIMAGEN POLÍTICA', cover: 'libro-oratoria', url: LIBRO + 'el-poder-de-la-oratoria-e-imagen-politica/', amazon: AMZ + '6124885069', cta: 'CONOCER PUBLICACIÓN', x: 899 },
+  { title: 'LAWFARE GUERRA JURÍDICA\nEN LA POLÍTICA', cover: 'libro-lawfare', url: LIBRO + 'lawfare-guerra-juridica-en-la-politica/', amazon: AMZ + '612488500X', cta: 'CONOCER PUBLICACIÓN', x: 1341 },
+  { title: 'GUERRA ELECTORAL-EL PODER\nEN LAS SOMBRAS', cover: 'libro-guerra-electoral', url: LIBRO + 'guerra-electoral-el-poder-en-las-sombras/', amazon: AMZ + '6124885018', cta: 'CONOCER PUBLICACIÓN', x: 1797 },
+  { title: 'MANUAL DEL CONSULTOR\nPOLÍTICO', cover: 'libro-consultor', url: LIBRO + 'manual-del-consultor-politico/', amazon: AMZ + '6124807521', cta: 'CONOCER PUBLICACIÓN', x: 2239 },
+  { title: 'MÁQUINA\nELECTORAL', cover: 'libro-maquina-electoral', url: LIBRO + 'maquina-electoral/', amazon: AMZ + '6124807556', cta: 'CONOCER PUBLICACIÓN', x: 2681 },
+  { title: 'WAR ROOM EN CAMPAÑAS\nELECTORALES', cover: 'libro-war-room', url: LIBRO + 'war-room-en-campanas-electorales/', amazon: AMZ + '6124807564', cta: 'VER EDICIÓN', x: 3123 },
 ]
 
 /** Desplazamiento del carrusel por clic (distancia entre libros). */
