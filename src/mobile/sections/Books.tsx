@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BOOKS, BOOKS_INTRO, bookCover } from '../../data.ts'
 import { IconArrowLeft, IconArrowRight } from '../icons.tsx'
 import { oneLine } from '../text.ts'
+import { AmazonBuy } from '../../shared/AmazonBuy.tsx'
 
 /** Cada cuánto avanza solo el carrusel (ms). */
 const AUTOPLAY_EVERY = 4500
@@ -118,6 +119,7 @@ export function Books() {
               {book.cta}
               <IconArrowRight size={16} />
             </a>
+            <AmazonBuy url={book.amazon} title={oneLine(book.title).toLowerCase()} className="m-book__amazon" />
           </li>
         ))}
       </ul>

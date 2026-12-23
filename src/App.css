@@ -1200,7 +1200,7 @@
 /* ---------- Libros ---------- */
 
 .books {
-  height: 1127px;
+  height: 1191px;
   overflow: hidden;
   background: var(--paper);
 }
@@ -1215,7 +1215,8 @@
   left: -100px;
   top: -7px;
   width: 2120px;
-  height: 1133.6px;
+  height: 1197.6px;
+  object-fit: cover;
 }
 
 .books__bg::after {
@@ -1278,7 +1279,7 @@
   left: 291px;
   top: 352px;
   width: 1336px;
-  height: 656px;
+  height: 720px;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
@@ -1298,7 +1299,7 @@
   position: absolute !important;
   top: 36px;
   width: 400px;
-  height: 620px;
+  height: 684px;
   margin-left: 40px;
 }
 
@@ -1406,6 +1407,13 @@
 .book__link {
   left: 12px;
   top: 583.4px;
+}
+
+/* «Comprar en Amazon» bajo «Conocer publicación», al ancho de la portada. */
+.book__amazon {
+  left: 12px;
+  top: 622px;
+  width: 293px;
 }
 
 /* ---------- Audiolibros ---------- */

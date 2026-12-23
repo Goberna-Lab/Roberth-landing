@@ -27,6 +27,7 @@ import {
 import { BLOG, BLOG_INDEX, BLOG_INDEX_HREF, articleHref, searchArticles, type Article } from './blog.ts'
 import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
+import { AmazonBuy } from './shared/AmazonBuy.tsx'
 import { Comments } from './shared/Comments.tsx'
 import { Subscribe } from './shared/Subscribe.tsx'
 import { NewsletterBand } from './shared/NewsletterBand.tsx'
@@ -582,6 +583,7 @@ function Books() {
                   {book.cta}
                   <img src={asset('/svg/link-conocer.svg')} alt="" width={13.18} height={10.98} />
                 </a>
+                <AmazonBuy url={book.amazon} title={book.title.replace('\n', ' ').toLowerCase()} className="book__amazon" />
               </li>
             ))}
           </ul>

@@ -1401,6 +1401,11 @@
   margin-top: 4px;
 }
 
+.m-book__amazon {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
 .m-carousel__controls {
   display: flex;
   align-items: center;

@@ -1,0 +1,30 @@
+/* Botón «Comprar en Amazon» (como .lb-btn--amazon de la librería). */
+.amazon-buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: #f5c443;
+  color: #111;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.amazon-buy:hover {
+  background: #ecb52a;
+  transform: translateY(-1px);
+}
+
+.amazon-buy svg {
+  flex: none;
+}
