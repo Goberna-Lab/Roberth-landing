@@ -404,7 +404,7 @@ export const SHIPPING = [
 export const UPCOMING: { tag: string; slug: string; text: string; banner?: string }[] = [
   /* banner: la tarjeta lleva esa imagen de fondo (con el libro ya dentro) en lugar de la portada suelta */
   { tag: 'Preventa', slug: 'la-orden-del-susurro', text: 'Descubre la nueva obra de R. J. Bazan.', banner: img('proxima-susurro') },
-  { tag: 'Nueva edición', slug: 'psyops-ii-edicion', text: 'Explora la publicación y su disponibilidad.' },
+  { tag: 'Nueva edición', slug: 'psyops-ii-edicion', text: 'Explora la publicación y su disponibilidad.', banner: img('proxima-psyops') },
 ]
 
 /*
