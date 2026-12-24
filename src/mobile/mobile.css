@@ -524,15 +524,42 @@
  * El ::after ocupa una fila entera y, con order, cae entre el 2.º y el 3.º.
  */
 @media (max-width: 639.98px) {
-  /* XD mobile: la foto sube 110px de 932 y deja abajo el fondo oscuro. */
-  .m-hero__bg {
-    inset: auto 0;
-    top: calc(-11.8% - 18px);
-    height: calc(100% + 36px);
+  /*
+   * Unas cuatro quintas partes de la pantalla (no la pantalla entera): la firma arriba, los
+   * botones abajo y en medio el ventanal con la ciudad. --m-hero-extra suma la lista de temas.
+   */
+  .m-hero {
+    min-height: 0;
+    max-height: none;
+    height: calc(clamp(560px, 80vh, 720px) + var(--m-hero-extra, 0px));
+    height: calc(clamp(560px, 80svh, 720px) + var(--m-hero-extra, 0px));
   }
 
+  .m-hero__head {
+    padding-top: calc(var(--m-header) + var(--m-safe-t) + clamp(36px, 10vw, 56px));
+  }
+
+
+  .m-hero__ctas {
+    padding-top: 0;
+    padding-bottom: calc(clamp(56px, 16vw, 80px) + var(--m-safe-b));
+  }
+
+  /* La foto cubre todo el hero, encuadrada en el ventanal con la ciudad y el globo. */
   .m-hero__bg img {
-    object-position: 50% 0;
+    object-position: 50% 72%;
+  }
+
+  /* Velo: oscuro arriba (firma) y abajo (botones), y al pie se funde con el fondo #0d0b09. */
+  .m-hero__shade {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(13, 11, 9, 0.62) 0%,
+      rgba(13, 11, 9, 0.28) 42%,
+      rgba(13, 11, 9, 0.5) 72%,
+      #0d0b09 100%
+    );
   }
 
   /* Botones de 300px centrados. */
@@ -1750,6 +1777,8 @@
   top: 50%;
   width: 76px;
   max-width: none;
+  /* el alto lo da el ancho: con el height del atributo (108) el ícono se estiraba */
+  height: auto;
   transform: translate(-50%, -50%);
 }
 

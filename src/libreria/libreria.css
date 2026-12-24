@@ -450,6 +450,8 @@ body:has(.lb) {
   top: 50%;
   width: 86px;
   max-width: none;
+  /* el alto lo da el ancho: con el height del atributo (108) el ícono se estiraba */
+  height: auto;
   transform: translate(-50%, -50%);
 }
 
