@@ -429,8 +429,10 @@ export type Audiobook = {
   /** nombre corto bajo la portada */
   label: string
   hook: string
-  /** duración publicada en Audible */
-  duration: string
+  /** duración publicada en Audible (sin ella, la ficha no muestra el tiempo) */
+  duration?: string
+  /** portada propia para esta sección, si no es la del catálogo (400×500 y 800×1000) */
+  cover?: { card: string; cover3d: string }
   /** gratis: el acceso se pide en su landing de grupogoberna.com; si no, se escucha en la plataforma */
   free: boolean
   tag: string
@@ -442,6 +444,18 @@ export type Audiobook = {
 }
 
 export const AUDIOBOOKS: Audiobook[] = [
+  {
+    slug: 'psyops-ii-edicion',
+    label: 'PSYOPS',
+    hook: 'Domina las operaciones psicológicas y psicosociales para influir en campañas, gobiernos y organizaciones.',
+    free: false,
+    tag: 'Nuevo',
+    href: PSYOPS_AUDIO,
+    cta: 'Escuchar en Audible',
+    note: 'En Audible se escucha con compra o membresía.',
+    cover: { card: portada('psyops-audio', 400), cover3d: portada('psyops-audio', 800) },
+    fit: { x: -7.8, y: -13.2, w: 118.2 },
+  },
   {
     slug: 'manual-de-inteligencia-y-contrainteligencia',
     label: 'Inteligencia',

@@ -4,7 +4,7 @@ import { Link } from './Layout.tsx'
 import { Chevron, Headphones, Play } from './icons.tsx'
 
 /**
- * «Elige tu audiolibro»: las tres portadas son las opciones y los audífonos saltan a la que
+ * «Elige tu audiolibro»: las portadas son las opciones y los audífonos saltan a la que
  * elijas. A la izquierda queda la ficha de la elegida con su botón para escuchar.
  * Es un juego de pestañas (flechas ← → para cambiar), no un reproductor.
  */
@@ -61,7 +61,7 @@ export function AudioPicker() {
         <header className="lb-audio__head">
           <p className="lb-eyebrow">06 / Audiolibros</p>
           <h2 id="lb-audio-title">Elige tu audiolibro</h2>
-          <p className="lb-audio__lead">Tres obras de R. J. Bazan para escuchar donde estés. Elige un libro y ponle los audífonos.</p>
+          <p className="lb-audio__lead">Cuatro obras de R. J. Bazan para escuchar donde estés. Elige un libro y ponle los audífonos.</p>
         </header>
 
         <div
@@ -69,7 +69,7 @@ export function AudioPicker() {
           className={`lb-audio__stage${seen ? ' is-seen' : ''}`}
           role="tablist"
           aria-label="Audiolibros"
-          style={{ '--sel': sel, '--dir': dir } as CSSProperties}
+          style={{ '--sel': sel, '--dir': dir, '--n': AUDIOBOOKS.length } as CSSProperties}
         >
           <span className="lb-audio__rings" aria-hidden="true">
             <i />
@@ -103,9 +103,9 @@ export function AudioPicker() {
                   <img className="lb-audio__hp lb-audio__hp--back" src={HEADPHONES.back} alt="" width={885} height={872} loading="lazy" />
                   <img
                     className="lb-audio__cover"
-                    src={b.card}
-                    srcSet={coverSrcSet(b)}
-                    sizes="(max-width: 759.98px) 30vw, 260px"
+                    src={ab.cover?.card ?? b.card}
+                    srcSet={ab.cover ? `${ab.cover.card} 400w, ${ab.cover.cover3d} 800w` : coverSrcSet(b)}
+                    sizes="(max-width: 759.98px) 24vw, 200px"
                     alt=""
                     width={400}
                     height={500}
@@ -125,9 +125,11 @@ export function AudioPicker() {
           <div key={current.slug} className="lb-audio__ficha">
             <p className="lb-audio__meta">
               <span className={`lb-audio__tag lb-audio__tag--${current.free ? 'free' : 'new'}`}>{current.tag}</span>
-              <span className="lb-audio__time">
-                <Headphones size={17} /> {current.duration}
-              </span>
+              {current.duration && (
+                <span className="lb-audio__time">
+                  <Headphones size={17} /> {current.duration}
+                </span>
+              )}
             </p>
             <h3>{book.title}</h3>
             <p className="lb-audio__hook">{current.hook}</p>

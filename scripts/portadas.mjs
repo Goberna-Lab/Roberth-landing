@@ -31,6 +31,8 @@ const FUENTES = {
   // El mockup de la web es la 1.ª edición (sin el "II"): se usa la portada del hero.
   'psyops-ii-edicion': { file: 'public/libreria/hero-psyops.webp' },
   'la-orden-del-susurro': { file: 'public/libreria/hero-susurro.webp' },
+  // Tapa dura de PSYOPS II para «Elige tu audiolibro» (PNG con transparencia, en tmp/, no se versiona).
+  'psyops-audio': { file: `${TMP}/psyops-audio.png` },
 }
 
 const W = 800

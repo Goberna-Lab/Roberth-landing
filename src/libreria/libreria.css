@@ -3274,11 +3274,12 @@ body:has(.lb) {
   color: var(--gray);
 }
 
-/* Escenario: las tres portadas son las pestañas. */
+/* Escenario: las portadas son las pestañas (--n: cuántas, lo pone el componente). */
 .lb-audio__stage {
-  /* --book: ancho de la caja 4:5 de la portada dentro de su tercio; --air: aire para la diadema. */
+  /* --book: ancho de la caja 4:5 de la portada dentro de su columna; --air: aire para la diadema. */
+  --n: 3;
   --book: 0.84;
-  --air: 12%;
+  --air: calc(36% / var(--n));
   --sel: 0;
   --dir: 1;
   grid-area: stage;
@@ -3286,7 +3287,7 @@ body:has(.lb) {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   padding-top: var(--air);
 }
 
@@ -3411,9 +3412,9 @@ body:has(.lb) {
 .lb-audio__rings i {
   position: absolute;
   top: 0;
-  left: calc((var(--sel) * 2 + 1) * 100% / 6);
+  left: calc((var(--sel) * 2 + 1) * 100% / (var(--n) * 2));
   /* centro vertical de las portadas: aire + media caja (los % de margen van contra el ancho) */
-  margin-top: calc(var(--air) + var(--book) * 20.8333%);
+  margin-top: calc(var(--air) + var(--book) * 62.5% / var(--n));
   aspect-ratio: 1;
   border-radius: 50%;
   transform: translate(-50%, -50%);
@@ -3422,12 +3423,12 @@ body:has(.lb) {
 
 .lb-audio__rings::before {
   content: '';
-  width: 78%;
+  width: calc(234% / var(--n));
   background: radial-gradient(closest-side, #fff 0%, rgb(255 255 255 / 0.9) 38%, rgb(255 255 255 / 0) 100%);
 }
 
 .lb-audio__rings i {
-  width: 26%;
+  width: calc(78% / var(--n));
   border: 1px solid rgb(18 59 120 / 0.22);
   opacity: 0.7;
   transform: translate(-50%, -50%) scale(1.15);
@@ -3636,7 +3637,7 @@ body:has(.lb) {
   }
 
   .lb-audio__rings::before {
-    width: 120%;
+    width: calc(360% / var(--n));
   }
 
   .lb-audio__lead {
@@ -3646,7 +3647,7 @@ body:has(.lb) {
 
   .lb-audio__stage {
     --book: 0.86;
-    --air: 14%;
+    --air: calc(42% / var(--n));
   }
 
   .lb-audio__tab {
