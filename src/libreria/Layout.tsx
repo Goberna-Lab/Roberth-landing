@@ -1,7 +1,7 @@
 import { useEffect, useState, type AnchorHTMLAttributes } from 'react'
 import { AUDIO_HREF, AUTHOR, COURSE, FOOTER, LIBRERIA_BASE, NAV, bookHref, img, money } from './data.ts'
 import { cart, cartCount, checkoutHref, lineBook, subtotalLabel, useCart, useCartOpen } from './cart.ts'
-import { Bag, Briefcase, Cap, Close, HotmartMark, People, Search } from './icons.tsx'
+import { Bag, Briefcase, Cap, Close, Headphones, HotmartMark, People, Search } from './icons.tsx'
 
 /* ---------- Navegación interna (SPA) ---------- */
 
@@ -51,8 +51,12 @@ export function Header() {
     <>
       {bar && (
         <div className="lb-topbar">
-          <Link href={AUDIO_HREF}>
-            Descubre nuestros audiolibros gratuitos · Explorar →
+          {/* En celular: versión corta en una línea, con los audífonos y «Explorar» destacado. */}
+          <Link href={AUDIO_HREF} className="lb-topbar__link">
+            <Headphones size={15} className="lb-topbar__icon" />
+            <span className="lb-topbar__long">Descubre nuestros audiolibros gratuitos ·</span>
+            <span className="lb-topbar__short">Audiolibros gratuitos</span>
+            <span className="lb-topbar__cta">Explorar →</span>
           </Link>
           <button
             type="button"

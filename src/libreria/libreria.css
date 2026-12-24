@@ -272,6 +272,29 @@ body:has(.lb) {
   padding-inline: 44px;
 }
 
+.lb-topbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* Audífonos: desde tablet hacia abajo; versión corta del texto: solo en celular. */
+.lb-topbar__icon,
+.lb-topbar__short {
+  display: none;
+}
+
+@media (max-width: 759.98px) {
+  .lb .lb-topbar__long {
+    display: none;
+  }
+
+  .lb .lb-topbar__short {
+    display: inline;
+  }
+}
+
 .lb-topbar button {
   position: absolute;
   right: 87px;
@@ -4282,10 +4305,25 @@ body:has(.lb) {
   }
 
   .lb-topbar {
-    font-size: 12px;
-    height: auto;
-    min-height: 38px;
-    padding-block: 8px;
+    font-size: 13px;
+    height: 38px;
+  }
+
+  .lb-topbar__icon {
+    display: inline;
+  }
+
+  .lb-topbar__icon {
+    flex: none;
+    color: var(--gold);
+  }
+
+  /* «Explorar» como enlace: dorado y subrayado, separado del texto. */
+  .lb-topbar__cta {
+    margin-left: 4px;
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .lb-topbar button {
