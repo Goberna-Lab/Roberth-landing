@@ -59,6 +59,16 @@ function useDesignZoom() {
 export default function Libreria() {
   const route = useRoute()
   useDesignZoom()
+  // Las imágenes no se arrastran con el ratón (ni sueltas ni dentro de un enlace). En el documento,
+  // para cubrir también la vista rápida; el CSS (-webkit-user-drag) lo hace en Chrome y Safari.
+  useEffect(() => {
+    const noDrag = (e: DragEvent) => {
+      const t = e.target
+      if (t instanceof HTMLImageElement || (t instanceof HTMLAnchorElement && t.querySelector('img'))) e.preventDefault()
+    }
+    document.addEventListener('dragstart', noDrag)
+    return () => document.removeEventListener('dragstart', noDrag)
+  }, [])
   useEffect(() => {
     if (!route) document.title = 'Librería | Goberna Editorial'
     else if (route !== 'coleccion' && !findBook(route)) document.title = 'Libro no encontrado | Goberna Editorial'

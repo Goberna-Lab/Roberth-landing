@@ -39,6 +39,8 @@ body:has(.lb) {
 
 .lb img {
   max-width: 100%;
+  /* no se arrastran con el ratón (Firefox: el dragstart de Libreria.tsx) */
+  -webkit-user-drag: none;
 }
 
 .lb-wrap {
@@ -4795,34 +4797,64 @@ body:has(.lb) {
     padding-top: 40px;
   }
 
-  /* Libro y autor: antetítulo y botón a todo el ancho; título y texto junto a la imagen. */
-  .lb-hero__slide--libro,
-  .lb-hero__slide--foto {
-    grid-template-columns: minmax(0, 1fr) 112px;
-    column-gap: 16px;
+  /* Todas las láminas con la misma composición: la imagen arriba, sobre la biblioteca, y el texto
+   * abajo, sobre un velo azul noche que sube desde el pie del hero (::after). Así el texto nunca
+   * queda sobre los libros de colores del fondo y todas las láminas se leen igual. */
+  .lb-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(11 23 43 / 0) 0%, rgb(11 23 43 / 0) 30%, rgb(11 23 43 / 0.86) 52%, #0b172b 68%);
   }
 
-  .lb-hero__slide--libro .lb-hero__copy,
-  .lb-hero__slide--foto .lb-hero__copy {
-    display: contents;
+  /* Libro: la portada centrada en el espacio de arriba; el texto, pegado a los controles. */
+  .lb-hero__slide--libro {
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-top: 24px;
   }
 
-  .lb-hero__slide--libro .lb-eyebrow,
-  .lb-hero__slide--libro .lb-hero__actions,
-  .lb-hero__slide--foto .lb-eyebrow,
-  .lb-hero__slide--foto .lb-hero__actions {
-    grid-column: 1 / 3;
+  .lb-hero__slide--libro .lb-hero__art {
+    grid-row: 1;
+    align-self: center;
+    margin: 0 0 20px;
   }
 
-  .lb-hero__slide--libro .lb-hero__art,
-  .lb-hero__slide--foto .lb-hero__art {
-    grid-area: 2 / 2 / 4;
+  .lb-hero__slide--libro .lb-hero__art img {
+    max-height: 204px;
+  }
+
+  .lb-hero__slide--libro .lb-hero__copy {
+    grid-row: 2;
+  }
+
+  .lb-hero__slide--libro .lb-hero__title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  /* Colección: igual, la imagen centrada arriba y el título con su botón abajo. */
+  .lb-hero__slide--coleccion {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .lb-hero__slide--coleccion .lb-hero__art {
     align-self: center;
   }
 
-  /* La foto del autor va en un recuadro y el fondo es siempre la biblioteca sola,
-   * así el autor no aparece dos veces (hero-fondo ya lo trae dibujado). */
-  .lb-hero__img,
+  /* Texto y botón a todo el ancho; el botón, al alcance del pulgar. */
+  .lb-hero__copy {
+    align-items: stretch;
+  }
+
+  .lb-hero .lb-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* El fondo es siempre la biblioteca sola: hero-fondo trae al autor dibujado a la derecha,
+   * que en una pantalla angosta queda cortado. */
   .lb-hero__bg--autor {
     display: none;
   }
@@ -4832,28 +4864,32 @@ body:has(.lb) {
     transform: none;
   }
 
-  .lb-hero__slide--foto .lb-hero__art--foto {
-    display: block;
-    align-self: stretch;
-    min-height: 168px;
-    max-height: 220px;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 12px 24px rgb(0 0 0 / 0.4);
+  /* Autor: la foto opaca en la parte de arriba (no deja ver la biblioteca a través) y fundida
+   * hacia abajo con el velo. */
+  .lb-hero__img {
+    width: 100%;
+    height: 72%;
+    object-fit: cover;
+    object-position: 72% 0;
+    mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
   }
 
-  .lb-hero__art--foto img {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    object-position: 62% 20%;
-    filter: none;
+  .lb-hero__slide--foto {
+    align-content: end;
+    padding-top: 168px;
+  }
+
+  .lb-hero__slide--foto .lb-hero__art--foto {
+    display: none;
+  }
+
+  .lb-hero__slide--foto .lb-hero__actions {
+    margin-top: 20px;
   }
 
   .lb-hero__actions {
     flex-direction: column-reverse;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 12px;
     margin-top: 24px;
   }
@@ -4890,6 +4926,8 @@ body:has(.lb) {
     display: block;
     max-width: 440px;
     margin-inline: auto;
+    /* la base blanca de la mesa termina en un corte recto: se funde con el fondo */
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
   }
 }
 
