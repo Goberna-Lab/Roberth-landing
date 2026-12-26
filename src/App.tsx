@@ -343,7 +343,7 @@ function Susurro() {
   )
 
   return (
-    <section className="susurro" id="susurro" ref={sectionRef} aria-label={`Preventa de ${SUSURRO.title}`}>
+    <section className="susurro" id="susurro" ref={sectionRef} aria-label={SUSURRO.title}>
       <div className="stage">
         <img className="susurro__bg" src={SUSURRO.background} alt="" width={1920} height={900} loading="lazy" />
         <div className="susurro__aura" aria-hidden="true" />

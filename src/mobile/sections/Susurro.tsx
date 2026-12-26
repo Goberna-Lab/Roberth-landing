@@ -39,7 +39,7 @@ export function Susurro() {
   const fog = { backgroundImage: `url(${SUSURRO.fog})` }
 
   return (
-    <section className="m-susurro m-section" id="susurro" ref={root} aria-label={`Preventa de ${SUSURRO.title}`}>
+    <section className="m-susurro m-section" id="susurro" ref={root} aria-label={SUSURRO.title}>
       <figure className="m-susurro__books" data-reveal>
         <img className="m-susurro__bg" src={SUSURRO.backgroundMobile} alt="" width={1040} height={933} loading="lazy" />
         <div className="m-susurro__aura" aria-hidden="true" />

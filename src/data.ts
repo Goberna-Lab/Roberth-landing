@@ -270,7 +270,7 @@ export const BOOKS_INTRO = {
 }
 
 /**
- * Banner de preventa de "La Orden del Susurro" (LANDING-RB-1920X1080, XD del
+ * Banner de venta de "La Orden del Susurro" (LANDING-RB-1920X1080, XD del
  * 25/11), entre Experiencia y Publicaciones. La compra va por WhatsApp con el
  * formato ya elegido, y solo después de aceptar la condición.
  */
@@ -279,8 +279,8 @@ export const SUSURRO = {
   price: 'US$ 20',
   oldPrice: 'US$ 35',
   details: [
-    'Preventa del 15 al 30 de noviembre · Libro\u00a0físico · Entrega 15 de diciembre Incluye',
-    'las siete cartas y tu número de iniciado · Alumnos de Goberna: audiolibro gratis',
+    'Ya disponible · Libro\u00a0físico · Incluye las siete cartas',
+    'y tu número de iniciado · Alumnos de Goberna: audiolibro gratis',
   ],
   pact: ['Acepto este conocimiento con una sola condición: no dañar', 'jamás a otro.'],
   pactHint: 'Acepta la condición para continuar con tu compra.',
@@ -303,7 +303,7 @@ export const SUSURRO = {
 
 /** Mensaje de WhatsApp para comprar La Orden del Susurro en el formato dado. */
 export const susurroOrderUrl = (format: string) =>
-  `${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, quiero comprar en preventa "La Orden del Susurro" en formato ${format}.`)}`
+  `${WHATSAPP_URL}?text=${encodeURIComponent(`Hola, quiero comprar "La Orden del Susurro" en formato ${format}.`)}`
 
 /** Portada de un libro del carrusel. */
 /** Versión de las portadas reemplazadas con el mismo nombre (el navegador las guarda 4 h): cambia la URL. */
