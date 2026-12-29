@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ArticleImage } from '../../shared/ArticleImage.tsx'
 import { BLOG, BLOG_INDEX, BLOG_INDEX_HREF, articleHref, searchArticles, type Article as ArticleData } from '../../blog.ts'
 import { useArticles } from '../../bravo.ts'
 import { TALKS } from '../../data.ts'
@@ -35,12 +36,7 @@ function Card({ article, reveal = true }: { article: ArticleData; reveal?: boole
   return (
     <li className="m-blog__card" data-reveal={reveal || undefined}>
       <a href={href} onClick={onArticleLinkClick} className="m-blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
-        <img
-          src={article.card ?? article.imageMobile}
-          alt=""
-          loading="lazy"
-          style={article.frame?.card ? { objectPosition: article.frame.card } : undefined}
-        />
+        <ArticleImage article={article} src={article.card ?? article.imageMobile} position={article.frame?.card} lazy />
       </a>
       <p className="m-blog__day">{article.day}</p>
       <h3 className="m-blog__title">
@@ -168,11 +164,7 @@ export function Article({ article }: { article: ArticleData }) {
         </div>
       </header>
       <div className="m-post__hero" data-tint={article.tint}>
-        <img
-          src={article.imageMobile}
-          alt=""
-          style={article.frame?.cover ? { objectPosition: article.frame.cover } : undefined}
-        />
+        <ArticleImage article={article} src={article.imageMobile} position={article.frame?.cover} />
       </div>
       <div className="m-wrap m-post__body">
         <p className="m-post__lead">{article.lead}</p>

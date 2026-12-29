@@ -27,6 +27,7 @@ import {
 import { BLOG, BLOG_INDEX, BLOG_INDEX_HREF, articleHref, searchArticles, type Article } from './blog.ts'
 import { useArticles } from './bravo.ts'
 import { CarouselArrow } from './icons.tsx'
+import { ArticleImage } from './shared/ArticleImage.tsx'
 import { AmazonBuy } from './shared/AmazonBuy.tsx'
 import { Comments } from './shared/Comments.tsx'
 import { Subscribe } from './shared/Subscribe.tsx'
@@ -907,7 +908,7 @@ function Blog() {
               style={{ left: 200 + i * 519, transitionDelay: `${i * 120}ms` }}
             >
               <a href={href} onClick={onArticleLinkClick} className="blog__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
-                <img src={article.card ?? article.image} alt="" loading="lazy" style={{ objectPosition: article.cardPosition }} />
+                <ArticleImage article={article} src={article.card ?? article.image} position={article.cardPosition} lazy />
               </a>
               <p className="blog__day">{article.day}</p>
               <h3 className={`blog__card-title${article.cardCompact ? ' blog__card-title--compact' : ''}`}>
@@ -982,10 +983,8 @@ function ArticlePage({ article }: { article: Article }) {
             </h1>
             <ArticleMeta article={article} className="post__meta" />
           </header>
-          {/* Las notas de Bravo traen `html`; las locales tienen su foto hecha a la medida de la franja. */}
-          <div className={`post__hero${article.html !== undefined ? ' post__hero--full' : ''}`} data-tint={article.tint}>
-            {article.html !== undefined && <img className="post__hero-fill" src={article.image} alt="" aria-hidden="true" />}
-            <img src={article.image} alt="" style={article.html === undefined ? { objectPosition: article.imagePosition } : undefined} />
+          <div className="post__hero" data-tint={article.tint}>
+            <ArticleImage article={article} src={article.image} position={article.imagePosition} />
           </div>
           <div className="post__body">
             <p className="post__lead">{article.lead}</p>
@@ -1111,7 +1110,7 @@ function BlogIndexCard({ article }: { article: Article }) {
   return (
     <article className="blogs__card">
       <a href={href} onClick={onArticleLinkClick} className="blogs__img" data-tint={article.tint} tabIndex={-1} aria-hidden="true">
-        <img src={article.card ?? article.image} alt="" loading="lazy" style={{ objectPosition: article.cardPosition }} />
+        <ArticleImage article={article} src={article.card ?? article.image} position={article.cardPosition} lazy />
       </a>
       <p className="blogs__day">{article.day}</p>
       <h2 className="blogs__card-title">

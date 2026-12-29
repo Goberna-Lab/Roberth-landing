@@ -1,0 +1,16 @@
+/* Foto entera sobre su propia copia desenfocada (ver ArticleImage.tsx). El contenedor ya va
+   posicionado y con overflow oculto; [class] gana a los `object-fit: cover` de cada marco. */
+[class] > img.article-image__full {
+  position: relative;
+  object-fit: contain;
+}
+
+[class] > img.article-image__fill {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  max-width: none;
+  object-fit: cover;
+  filter: blur(36px) brightness(0.55);
+}
