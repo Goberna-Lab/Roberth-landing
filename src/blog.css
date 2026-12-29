@@ -22,12 +22,15 @@
 
 /* ---------- Sección Blog (XD: 1079px de alto, tarjetas en x 200/719/1238) ---------- */
 
+/* La foto de la tarjeta va en 16:9 (482×271), la proporción en que se suben las portadas:
+   en el 4:3 del XD (482×362) se cortaban los lados. Lo que va debajo sube esos 91px. */
+
 /* Por encima de Conversemos: el panel de "Compartir" sobresale por abajo.
    101px más que el XD para el botón «Ver todos los artículos» bajo las tarjetas. */
 .blog {
   position: relative;
   z-index: 2;
-  height: 1180px;
+  height: 1089px;
   background: #fff;
 }
 
@@ -78,7 +81,7 @@
   left: 0;
   top: 375px;
   width: 482px;
-  height: 362px;
+  height: 271px;
   overflow: hidden;
   background: var(--navy-700);
 }
@@ -95,7 +98,7 @@
 }
 
 .blog__day {
-  top: 743px;
+  top: 652px;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: 14px;
@@ -104,7 +107,7 @@
 }
 
 .blog__card-title {
-  top: 789px;
+  top: 698px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 22px;
@@ -134,7 +137,7 @@
 }
 
 .blog__excerpt {
-  top: 854px;
+  top: 763px;
   width: 483px;
   font-weight: 300;
   font-size: 16px;
@@ -150,7 +153,7 @@
 }
 
 .blog__rule {
-  top: 934px;
+  top: 843px;
   width: 482px;
   height: 1px;
   background: #bcbcbc;
@@ -159,7 +162,7 @@
 .blog__date,
 .blog__share,
 .blog__more {
-  top: 953.6px;
+  top: 862.6px;
 }
 
 .blog__date {
@@ -198,7 +201,7 @@
 /* «Ver todos los artículos»: centrado bajo las tarjetas, con el borde dorado del header. */
 .blog__all {
   left: 790px;
-  top: 1027px;
+  top: 936px;
   gap: 12px;
   width: 340px;
   height: 56px;
@@ -381,7 +384,7 @@
 .blogs__img {
   position: relative;
   display: block;
-  height: 362px;
+  height: 271px;
   overflow: hidden;
   background: var(--navy-700);
 }
@@ -536,6 +539,22 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Portadas de Bravo (16:9): la franja de 1920×650 les cortaba casi la mitad del alto.
+   La foto va entera al centro y la misma foto, desenfocada, rellena los lados. */
+.post__hero--full img {
+  position: relative;
+  object-fit: contain;
+}
+
+.post__hero--full .post__hero-fill {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  object-fit: cover;
+  filter: blur(36px) brightness(0.55);
 }
 
 .post__body {

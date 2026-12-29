@@ -65,10 +65,10 @@ const toArticle = (post: BravoArticle): Article => {
     excerpt: post.excerpt ?? '',
     minutes: Math.max(1, Math.round(words / 220)),
     image,
-    // Móvil: la cabecera del artículo usa la portada (16:10); la tarjeta, su imagen propia.
+    // Móvil: la cabecera del artículo usa la portada (16:9); la tarjeta, su imagen propia.
     imageMobile: image,
     card: post.card_image_url ?? image,
-    // 15% desde arriba: la franja es muy apaisada (1920×650) y centrar corta las cabezas.
+    // En escritorio la portada va entera; el encuadre solo cuenta en móvil si la foto no es 16:9.
     imagePosition: post.cover_position ?? 'center 15%',
     cardPosition: post.card_position ?? 'center',
     frame: { cover: post.cover_position ?? undefined, card: post.card_position ?? undefined },
