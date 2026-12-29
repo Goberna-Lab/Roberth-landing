@@ -541,22 +541,6 @@
   object-fit: cover;
 }
 
-/* Portadas de Bravo (16:9): la franja de 1920×650 les cortaba casi la mitad del alto.
-   La foto va entera al centro y la misma foto, desenfocada, rellena los lados. */
-.post__hero--full img {
-  position: relative;
-  object-fit: contain;
-}
-
-.post__hero--full .post__hero-fill {
-  position: absolute;
-  inset: -60px;
-  width: calc(100% + 120px);
-  height: calc(100% + 120px);
-  object-fit: cover;
-  filter: blur(36px) brightness(0.55);
-}
-
 .post__body {
   width: 1053px;
   margin: 70px auto 0;

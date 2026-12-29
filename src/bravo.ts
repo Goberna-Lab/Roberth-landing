@@ -68,7 +68,7 @@ const toArticle = (post: BravoArticle): Article => {
     // Móvil: la cabecera del artículo usa la portada (16:9); la tarjeta, su imagen propia.
     imageMobile: image,
     card: post.card_image_url ?? image,
-    // En escritorio la portada va entera; el encuadre solo cuenta en móvil si la foto no es 16:9.
+    // Las fotos de Bravo van enteras en todas las vistas (shared/ArticleImage.tsx): el encuadre no se aplica.
     imagePosition: post.cover_position ?? 'center 15%',
     cardPosition: post.card_position ?? 'center',
     frame: { cover: post.cover_position ?? undefined, card: post.card_position ?? undefined },
