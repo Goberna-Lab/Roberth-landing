@@ -982,8 +982,10 @@ function ArticlePage({ article }: { article: Article }) {
             </h1>
             <ArticleMeta article={article} className="post__meta" />
           </header>
-          <div className="post__hero" data-tint={article.tint}>
-            <img src={article.image} alt="" style={{ objectPosition: article.imagePosition }} />
+          {/* Las notas de Bravo traen `html`; las locales tienen su foto hecha a la medida de la franja. */}
+          <div className={`post__hero${article.html !== undefined ? ' post__hero--full' : ''}`} data-tint={article.tint}>
+            {article.html !== undefined && <img className="post__hero-fill" src={article.image} alt="" aria-hidden="true" />}
+            <img src={article.image} alt="" style={article.html === undefined ? { objectPosition: article.imagePosition } : undefined} />
           </div>
           <div className="post__body">
             <p className="post__lead">{article.lead}</p>

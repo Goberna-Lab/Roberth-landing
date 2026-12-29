@@ -27,7 +27,7 @@
 .m-blog__img {
   position: relative;
   display: block;
-  aspect-ratio: 482 / 362;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--navy-700);
 }
@@ -275,7 +275,7 @@
 
 .m-post__hero {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--navy-700);
 }
